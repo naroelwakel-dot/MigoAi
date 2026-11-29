@@ -2764,6 +2764,17 @@ window.addEventListener('load', function() {
                 b.style.paddingTop = '145%';
                 b.setAttribute('data-tile-img', '1');
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
+                var img = b.querySelector('img');
+                if (img) {
+                    var bg = img.cloneNode();
+                    bg.removeAttribute('data-anim');
+                    bg.style.objectFit = 'cover';
+                    bg.style.filter = 'blur(16px) brightness(.55)';
+                    bg.style.transform = 'scale(1.25)';
+                    img.removeAttribute('data-anim');
+                    img.style.objectFit = 'contain';
+                    b.insertBefore(bg, img);
+                }
                 tile.appendChild(b);
             }
             var nm = document.createElement('div');
