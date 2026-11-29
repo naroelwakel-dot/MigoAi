@@ -14,12 +14,17 @@ const gamesData = [
     apiServiceId: "pubg_mobile",
     idPlaceholder: "أدخل معرّف اللاعب (Player ID)",
     packages: [
-      { id: "pubg_60", name: "60 UC", price: 62 },
-      { id: "pubg_325", name: "325 UC", price: 310 },
-      { id: "pubg_660", name: "660 UC", price: 620 },
-      { id: "pubg_1800", name: "1800 UC", price: 1550 },
-      { id: "pubg_3850", name: "3850 UC", price: 3100 },
-      { id: "pubg_8100", name: "8100 UC", price: 6200 }
+      { id: "pubg_10", name: "10 UC", price: 10 },
+      { id: "pubg_60", name: "60 UC", price: 58 },
+      { id: "pubg_325", name: "325 UC", price: 292 },
+      { id: "pubg_660", name: "660 UC", price: 583 },
+      { id: "pubg_1800", name: "1800 UC", price: 1458 },
+      { id: "pubg_3850", name: "3850 UC", price: 2916 },
+      { id: "pubg_8100", name: "8100 UC", price: 5832 },
+      { id: "pubg_16200", name: "16200 UC", price: 11664 },
+      { id: "pubg_24300", name: "24300 UC", price: 17496 },
+      { id: "pubg_32400", name: "32400 UC", price: 23328 },
+      { id: "pubg_40500", name: "40500 UC", price: 29160 }
     ]
   },
   {
