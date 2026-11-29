@@ -2760,9 +2760,10 @@ window.addEventListener('load', function() {
                 var b = banner.cloneNode(true);
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
-                b.style.height = '96px';
-                var h3 = b.querySelector('h3');
-                if (h3) h3.remove();
+                b.style.height = '';
+                b.style.aspectRatio = '1 / 1.2';
+                b.style.maxHeight = '240px';
+                Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
                 tile.appendChild(b);
             }
             var nm = document.createElement('div');
