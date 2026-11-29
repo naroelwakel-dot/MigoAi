@@ -2738,3 +2738,80 @@ window.addEventListener('load', function() {
 });
 
 
+
+// ===== Migo tile layout: homepage grids show image+name tiles; the full card opens in a product view =====
+(function () {
+    var CONTAINERS = ['gamesCardsContainer', 'liveAppsContainer', 'aiCardsContainer', 'productivityContainer', 'entertainmentCardsContainer', 'vccCardsContainer'];
+    var busy = false;
+    function store() { return document.getElementById('cardStore'); }
+    function transform(container) {
+        var s = store();
+        if (!container || !s) return;
+        Array.prototype.slice.call(container.children).forEach(function (card, i) {
+            if (!card.classList || !card.classList.contains('sky-card') || card.classList.contains('migo-tile')) return;
+            var key = container.id + '__' + i;
+            card.setAttribute('data-migo-key', key);
+            var banner = card.children[0];
+            var nameEl = card.querySelector('h3');
+            var tile = document.createElement('div');
+            tile.className = 'migo-tile sky-card border rounded-2xl overflow-hidden cursor-pointer shadow-lg bg-slate-900/60';
+            tile.setAttribute('data-migo-key', key);
+            if (banner) {
+                var b = banner.cloneNode(true);
+                b.removeAttribute('onclick');
+                b.classList.remove('h-24', 'h-28', 'sm:h-32');
+                b.style.height = '96px';
+                var h3 = b.querySelector('h3');
+                if (h3) h3.remove();
+                tile.appendChild(b);
+            }
+            var nm = document.createElement('div');
+            nm.className = 'px-1.5 py-2 text-center font-extrabold text-[11px] leading-tight text-white';
+            nm.textContent = nameEl ? nameEl.textContent.trim() : '';
+            tile.appendChild(nm);
+            tile.addEventListener('click', function () { openProductView(key); });
+            container.replaceChild(tile, card);
+            s.appendChild(card);
+        });
+    }
+    function applyAll() {
+        if (busy) return;
+        busy = true;
+        CONTAINERS.forEach(function (id) { transform(document.getElementById(id)); });
+        busy = false;
+    }
+    window.openProductView = function (key) {
+        var s = store();
+        if (!s) return;
+        var card = s.querySelector('[data-migo-key="' + key + '"]');
+        var body = document.getElementById('productViewBody');
+        var view = document.getElementById('productView');
+        if (!card || !body || !view) return;
+        body.innerHTML = '';
+        body.appendChild(card);
+        view.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        var sc = view.querySelector('.pv-scroll');
+        if (sc) sc.scrollTop = 0;
+    };
+    window.closeProductView = function () {
+        var body = document.getElementById('productViewBody');
+        var view = document.getElementById('productView');
+        var s = store();
+        if (body && s) {
+            Array.prototype.slice.call(body.children).forEach(function (n) { s.appendChild(n); });
+        }
+        if (view) view.classList.add('hidden');
+        document.body.style.overflow = '';
+    };
+    function boot() {
+        applyAll();
+        var obs = new MutationObserver(function () { applyAll(); });
+        CONTAINERS.forEach(function (id) {
+            var c = document.getElementById(id);
+            if (c) obs.observe(c, { childList: true });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();

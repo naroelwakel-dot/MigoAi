@@ -275,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">شحن مباشر لحسابك</span>
     </div>
-    <div id="liveAppsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="liveAppsContainer" class="grid grid-cols-3 lg:grid-cols-4 gap-3"></div>
    </section>
    <!-- Section 3: VCC Cards Engine -->
    <!-- Section 4: Game Top-up (16 T -->
@@ -287,7 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Official Player ID Fulfillment</span>
     </div>
-    <div id="gamesCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="gamesCardsContainer" class="grid grid-cols-3 lg:grid-cols-4 gap-3"></div>
    </section>
    <!-- Section 5: Software & Produc -->
    <section id="sec-productivity" class="sky-surface p-5 sm:p-6 scroll-mt-24">
@@ -298,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Full Warranty Guaranteed</span>
     </div>
-    <div id="productivityContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <div id="productivityContainer" class="grid grid-cols-3 lg:grid-cols-5 gap-3"></div>
    </section>
    <!-- Section 6: Comprehensive 18- -->
    <section id="sec-social" class="sky-surface p-5 sm:p-6 scroll-mt-24">
@@ -370,14 +370,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="pill-badge font-mono-code">ENTERTAINMENT</span>
         <h2 class="text-lg font-bold text-white mt-1">اشتراكات الترفيه والبث</h2>
       </div>
-      <div id="entertainmentCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="entertainmentCardsContainer" class="grid grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
     <section id="sec-ai" class="sky-surface p-5 sm:p-6 scroll-mt-24">
       <div class="mb-4">
         <span class="pill-badge font-mono-code">AI & WORKFLOW</span>
         <h2 class="text-lg font-bold text-white mt-1">الذكاء الاصطناعي والـ APIs</h2>
       </div>
-      <div id="aiCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+      <div id="aiCardsContainer" class="grid grid-cols-3 lg:grid-cols-4 gap-3 mb-5"></div>
     </section>
    </div>
    
@@ -537,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Instant Delivery via WhatsApp & Email</span>
     </div>
-    <div id="vccCardsContainer" class="grid grid-cols-1 gap-3 max-w-xl mx-auto"></div>
+    <div id="vccCardsContainer" class="grid grid-cols-3 gap-3 max-w-4xl mx-auto"></div>
    </section>
     </div>
    </aside>
@@ -1933,5 +1933,16 @@ else window.addEventListener('load', function () { __wrapRecorder(0); });
     };
     window.addEventListener('load', function() { if (window.__installWalletPay) window.__installWalletPay(); });
   </script>
+
+<!-- Migo product view: a tile tap opens the full product card here -->
+<div id="productView" class="fixed inset-0 z-40 hidden" style="background:rgba(4,5,9,.94)">
+  <div class="pv-scroll h-full overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-md mx-auto pt-2 pb-16">
+      <button type="button" onclick="closeProductView()" class="mb-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2 rounded-xl border border-slate-600 cursor-pointer">✕ إغلاق</button>
+      <div id="productViewBody"></div>
+    </div>
+  </div>
+</div>
+<div id="cardStore" class="hidden"></div>
 </body>
 </html>
