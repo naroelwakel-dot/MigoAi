@@ -2760,9 +2760,8 @@ window.addEventListener('load', function() {
                 var b = banner.cloneNode(true);
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
-                b.style.height = '';
-                b.style.aspectRatio = '1 / 1.45';
-                b.style.maxHeight = '280px';
+                b.style.height = '150px';
+                b.setAttribute('data-tile-img', '1');
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
                 tile.appendChild(b);
             }
@@ -2775,6 +2774,8 @@ window.addEventListener('load', function() {
             tile.appendChild(nm);
             tile.addEventListener('click', function () { openProductView(key); });
             container.replaceChild(tile, card);
+            var bw = b ? b.clientWidth : 0;
+            if (b && bw) b.style.height = Math.round(bw * 1.45) + 'px';
             s.appendChild(card);
         });
     }
