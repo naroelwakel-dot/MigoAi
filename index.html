@@ -115,6 +115,13 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
    .dragon-hero .dh-slide{padding-inline:18px}
   }
 </style>
+<style>
+/* migo-grid-fix: in the 3-per-row mobile grids, stack each card's two action buttons so both labels stay fully visible */
+@media (max-width: 1023px){
+ #gamesCardsContainer div:has(> .sky-btn), #liveAppsContainer div:has(> .sky-btn), #aiCardsContainer div:has(> .sky-btn), #productivityContainer div:has(> .sky-btn), #entertainmentCardsContainer div:has(> .sky-btn), #vccCardsContainer div:has(> .sky-btn){flex-direction:column}
+ #gamesCardsContainer .sky-btn, #liveAppsContainer .sky-btn, #aiCardsContainer .sky-btn, #productivityContainer .sky-btn, #entertainmentCardsContainer .sky-btn, #vccCardsContainer .sky-btn{width:100%}
+}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3228415635545815" crossorigin="anonymous"></script>
 <script src="client-error-reporter.js"></script>
 </head>
