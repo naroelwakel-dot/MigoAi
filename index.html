@@ -1935,9 +1935,9 @@ else window.addEventListener('load', function () { __wrapRecorder(0); });
   </script>
 
 <!-- Migo product view: a tile tap opens the full product card here -->
-<div id="productView" class="fixed inset-0 z-40 hidden" style="background:rgba(4,5,9,.94)">
+<div id="productView" class="fixed inset-0 z-[60] hidden" style="background:rgba(4,5,9,.94)">
   <div class="pv-scroll h-full overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-md mx-auto pt-2 pb-16">
+    <div class="pv-wrap max-w-md mx-auto pt-6 pb-16">
       <button type="button" onclick="closeProductView()" class="mb-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-2 rounded-xl border border-slate-600 cursor-pointer">✕ إغلاق</button>
       <div id="productViewBody"></div>
     </div>

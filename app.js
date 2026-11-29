@@ -2805,6 +2805,18 @@ window.addEventListener('load', function() {
         document.body.style.overflow = '';
     };
     function boot() {
+        var view = document.getElementById('productView');
+        if (view) {
+            view.addEventListener('click', function (e) {
+                if (e.target === view || e.target.classList.contains('pv-scroll') || e.target.classList.contains('pv-wrap')) closeProductView();
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                var v = document.getElementById('productView');
+                if (v && !v.classList.contains('hidden')) closeProductView();
+            }
+        });
         applyAll();
         var obs = new MutationObserver(function () { applyAll(); });
         CONTAINERS.forEach(function (id) {
