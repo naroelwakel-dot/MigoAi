@@ -2761,13 +2761,16 @@ window.addEventListener('load', function() {
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
                 b.style.height = '';
-                b.style.aspectRatio = '1 / 1.2';
-                b.style.maxHeight = '240px';
+                b.style.aspectRatio = '1 / 1.45';
+                b.style.maxHeight = '280px';
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
                 tile.appendChild(b);
             }
             var nm = document.createElement('div');
-            nm.className = 'px-1.5 py-2 text-center font-extrabold text-[11px] leading-tight text-white';
+            nm.className = 'px-1 py-1.5 text-center font-bold text-[11px] text-white';
+            nm.style.whiteSpace = 'nowrap';
+            nm.style.overflow = 'hidden';
+            nm.style.textOverflow = 'ellipsis';
             nm.textContent = nameEl ? nameEl.textContent.trim() : '';
             tile.appendChild(nm);
             tile.addEventListener('click', function () { openProductView(key); });
