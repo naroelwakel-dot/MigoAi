@@ -115,13 +115,6 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
    .dragon-hero .dh-slide{padding-inline:18px}
   }
 </style>
-<style>
-/* migo-grid-fix: in the 3-per-row mobile grids, stack each card's two action buttons so both labels stay fully visible */
-@media (max-width: 1023px){
- #gamesCardsContainer div:has(> .sky-btn), #liveAppsContainer div:has(> .sky-btn), #aiCardsContainer div:has(> .sky-btn), #productivityContainer div:has(> .sky-btn), #entertainmentCardsContainer div:has(> .sky-btn), #vccCardsContainer div:has(> .sky-btn){flex-direction:column}
- #gamesCardsContainer .sky-btn, #liveAppsContainer .sky-btn, #aiCardsContainer .sky-btn, #productivityContainer .sky-btn, #entertainmentCardsContainer .sky-btn, #vccCardsContainer .sky-btn{width:100%}
-}
-</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3228415635545815" crossorigin="anonymous"></script>
 <script src="client-error-reporter.js"></script>
 </head>
@@ -282,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">شحن مباشر لحسابك</span>
     </div>
-    <div id="liveAppsContainer" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+    <div id="liveAppsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
    </section>
    <!-- Section 3: VCC Cards Engine -->
    <!-- Section 4: Game Top-up (16 T -->
@@ -294,7 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Official Player ID Fulfillment</span>
     </div>
-    <div id="gamesCardsContainer" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+    <div id="gamesCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
    </section>
    <!-- Section 5: Software & Produc -->
    <section id="sec-productivity" class="sky-surface p-5 sm:p-6 scroll-mt-24">
@@ -305,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Full Warranty Guaranteed</span>
     </div>
-    <div id="productivityContainer" class="grid grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    <div id="productivityContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
    </section>
    <!-- Section 6: Comprehensive 18- -->
    <section id="sec-social" class="sky-surface p-5 sm:p-6 scroll-mt-24">
@@ -377,14 +370,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="pill-badge font-mono-code">ENTERTAINMENT</span>
         <h2 class="text-lg font-bold text-white mt-1">اشتراكات الترفيه والبث</h2>
       </div>
-      <div id="entertainmentCardsContainer" class="grid grid-cols-3 gap-3"></div>
+      <div id="entertainmentCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
     <section id="sec-ai" class="sky-surface p-5 sm:p-6 scroll-mt-24">
       <div class="mb-4">
         <span class="pill-badge font-mono-code">AI & WORKFLOW</span>
         <h2 class="text-lg font-bold text-white mt-1">الذكاء الاصطناعي والـ APIs</h2>
       </div>
-      <div id="aiCardsContainer" class="grid grid-cols-3 gap-3 mb-5"></div>
+      <div id="aiCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
     </section>
    </div>
    
@@ -544,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <span class="text-xs text-slate-400 font-mono-code">Instant Delivery via WhatsApp & Email</span>
     </div>
-    <div id="vccCardsContainer" class="grid grid-cols-2 gap-3 max-w-4xl mx-auto"></div>
+    <div id="vccCardsContainer" class="grid grid-cols-1 gap-3 max-w-xl mx-auto"></div>
    </section>
     </div>
    </aside>
