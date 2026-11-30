@@ -113,7 +113,7 @@ const aiProducts = [
         desc: 'اشتراك رسمي متكامل مع وصول دائم لأحدث النماذج المتقدمة.',
         packages: [
             { id: 'gemini_18m', name: 'Gemini AI Pro — 18 شهر — 1032 ج.م', duration: '18 شهر', price: 1032 },
-            { id: 'gemini_ai_pro_12m', name: 'Google AI Pro — 12 شهر (FW) — 63 ج.م', duration: '12 شهر (FW)', price: 63 },
+            { id: 'gemini_ai_pro_12m', name: 'Google AI Pro — 12 شهر (FW) — نفد المخزون', duration: '12 شهر (FW)', price: 63, oos: true },
             { id: 'gemini_ai_plus_3m', name: 'Google AI Plus — 3 شهور (FW) — 41 ج.م', duration: '3 شهور (FW)', price: 41 }
         ]
     },
@@ -273,7 +273,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
     var p0 = calculateAutoPrice(pkgs[0].price);
     var banner = a.banner || (CDN + '426e107c076a407fbd71e30b58253a4c.webp');
     var opts = pkgs.map(function (pkg, i) {
-      return '<option value="' + i + '" data-price="' + pkg.price + '">' + pkg.name + '</option>';
+      return '<option value="' + i + '" data-price="' + pkg.price + '"' + (pkg.oos ? ' disabled' : '') + '>' + pkg.name + '</option>';
     }).join('');
     return '<div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">' +
       '<div class="h-28 sm:h-32 relative bg-cover bg-center" style="background-image: url(\'' + banner + '\');" ' + (a.bannerAnim ? 'data-anim="' + a.bannerAnim + '" onclick="playBgAnim(this)"' : '') + '>' + (a.bannerAnim ? ANIM_BADGE : '') +
