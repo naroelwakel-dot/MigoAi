@@ -2757,7 +2757,7 @@ window.addEventListener('load', function() {
             tile.className = 'migo-tile sky-card border rounded-2xl overflow-hidden cursor-pointer shadow-lg bg-slate-900/60 flex flex-col';
             tile.setAttribute('data-migo-key', key);
             if (banner) {
-                var iconArt = (container.id === 'productivityContainer');
+                var iconArt = true;
                 var b = banner.cloneNode(true);
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
@@ -2782,7 +2782,7 @@ window.addEventListener('load', function() {
                         img.style.transform = 'scale(1.25)';
                         [bg, img].forEach(function (el) {
                             var orig = el.getAttribute('src') || '';
-                            if (orig && /images\/subs\//.test(orig) && !/-sq\./.test(orig)) {
+                            if (orig && /images\/(subs|games|live|ai|smm)\//.test(orig) && !/-sq\./.test(orig)) {
                                 el.onerror = function () { el.onerror = null; el.src = orig; };
                                 el.src = orig.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '-sq$1');
                             }
