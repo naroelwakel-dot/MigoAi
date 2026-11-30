@@ -2779,6 +2779,7 @@ window.addEventListener('load', function() {
                     img.style.setProperty('padding', '0px', 'important');
                     if (iconArt) {
                         img.style.setProperty('object-fit', 'cover', 'important');
+                        img.style.transform = 'scale(1.25)';
                     } else {
                         img.classList.remove('object-cover');
                         img.classList.add('object-contain');
