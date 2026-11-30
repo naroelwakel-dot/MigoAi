@@ -2793,6 +2793,17 @@ window.addEventListener('load', function() {
                         img.style.setProperty('object-fit', 'contain', 'important');
                     }
                     b.insertBefore(bg, img);
+                } else {
+                    // Background-image banners (the AI section renders its banner as a
+                    // bg-image div with no <img>): point the background at the square
+                    // -sq version and force cover, so the art fills the square tile
+                    // instead of shrinking into a centered strip.
+                    var bgUrl = (b.style.backgroundImage || '').replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+                    if (bgUrl && /images\/(subs|games|live|ai|smm)\//.test(bgUrl) && !/-sq\./.test(bgUrl)) {
+                        b.style.backgroundImage = 'url("' + bgUrl.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '-sq$1') + '")';
+                    }
+                    b.style.setProperty('background-size', 'cover', 'important');
+                    b.style.setProperty('background-position', 'center', 'important');
                 }
                 tile.appendChild(b);
             }
