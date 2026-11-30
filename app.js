@@ -2761,7 +2761,7 @@ window.addEventListener('load', function() {
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
                 b.style.setProperty('height', '0px', 'important');
-                b.style.setProperty('padding-top', '145%', 'important');
+                b.style.setProperty('padding-top', '80%', 'important');
                 b.style.setProperty('aspect-ratio', 'auto', 'important');
                 b.setAttribute('data-tile-img', '1');
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
