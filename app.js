@@ -2754,15 +2754,17 @@ window.addEventListener('load', function() {
             var banner = card.children[0];
             var nameEl = card.querySelector('h3');
             var tile = document.createElement('div');
-            tile.className = 'migo-tile sky-card border rounded-2xl overflow-hidden cursor-pointer shadow-lg bg-slate-900/60';
+            tile.className = 'migo-tile sky-card border rounded-2xl overflow-hidden cursor-pointer shadow-lg bg-slate-900/60 flex flex-col';
             tile.setAttribute('data-migo-key', key);
             if (banner) {
+                var iconArt = (container.id === 'productivityContainer');
                 var b = banner.cloneNode(true);
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
                 b.style.setProperty('height', '0px', 'important');
-                b.style.setProperty('padding-top', '37.5%', 'important');
+                b.style.setProperty('padding-top', iconArt ? '100%' : '37.5%', 'important');
                 b.style.setProperty('aspect-ratio', 'auto', 'important');
+                b.style.flex = 'none';
                 b.setAttribute('data-tile-img', '1');
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
                 var img = b.querySelector('img');
@@ -2770,21 +2772,26 @@ window.addEventListener('load', function() {
                     var bg = img.cloneNode();
                     bg.removeAttribute('data-anim');
                     bg.style.setProperty('object-fit', 'cover', 'important');
+                    bg.style.setProperty('padding', '0px', 'important');
                     bg.style.filter = 'blur(16px) brightness(.55)';
                     bg.style.transform = 'scale(1.25)';
                     img.removeAttribute('data-anim');
-                    img.classList.remove('object-cover');
-                    img.classList.add('object-contain');
-                    img.style.setProperty('object-fit', 'contain', 'important');
+                    img.style.setProperty('padding', '0px', 'important');
+                    if (iconArt) {
+                        img.style.setProperty('object-fit', 'cover', 'important');
+                    } else {
+                        img.classList.remove('object-cover');
+                        img.classList.add('object-contain');
+                        img.style.setProperty('object-fit', 'contain', 'important');
+                    }
                     b.insertBefore(bg, img);
                 }
                 tile.appendChild(b);
             }
             var nm = document.createElement('div');
-            nm.className = 'px-1 py-1.5 text-center font-bold text-[11px] text-white';
-            nm.style.whiteSpace = 'nowrap';
-            nm.style.overflow = 'hidden';
-            nm.style.textOverflow = 'ellipsis';
+            nm.className = 'px-1 py-1.5 text-center font-bold text-[11px] text-white flex items-center justify-center';
+            nm.style.flex = '1';
+            nm.style.lineHeight = '1.35';
             nm.textContent = nameEl ? nameEl.textContent.trim() : '';
             tile.appendChild(nm);
             tile.addEventListener('click', function () { openProductView(key); });
