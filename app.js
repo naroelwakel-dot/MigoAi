@@ -2760,19 +2760,22 @@ window.addEventListener('load', function() {
                 var b = banner.cloneNode(true);
                 b.removeAttribute('onclick');
                 b.classList.remove('h-24', 'h-28', 'sm:h-32');
-                b.style.height = '0px';
-                b.style.paddingTop = '145%';
+                b.style.setProperty('height', '0px', 'important');
+                b.style.setProperty('padding-top', '145%', 'important');
+                b.style.setProperty('aspect-ratio', 'auto', 'important');
                 b.setAttribute('data-tile-img', '1');
                 Array.prototype.slice.call(b.children).forEach(function (ch) { if (ch.tagName !== 'IMG') ch.remove(); });
                 var img = b.querySelector('img');
                 if (img) {
                     var bg = img.cloneNode();
                     bg.removeAttribute('data-anim');
-                    bg.style.objectFit = 'cover';
+                    bg.style.setProperty('object-fit', 'cover', 'important');
                     bg.style.filter = 'blur(16px) brightness(.55)';
                     bg.style.transform = 'scale(1.25)';
                     img.removeAttribute('data-anim');
-                    img.style.objectFit = 'contain';
+                    img.classList.remove('object-cover');
+                    img.classList.add('object-contain');
+                    img.style.setProperty('object-fit', 'contain', 'important');
                     b.insertBefore(bg, img);
                 }
                 tile.appendChild(b);
