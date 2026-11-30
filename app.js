@@ -2780,6 +2780,13 @@ window.addEventListener('load', function() {
                     if (iconArt) {
                         img.style.setProperty('object-fit', 'cover', 'important');
                         img.style.transform = 'scale(1.25)';
+                        [bg, img].forEach(function (el) {
+                            var orig = el.getAttribute('src') || '';
+                            if (orig && /images\/subs\//.test(orig) && !/-sq\./.test(orig)) {
+                                el.onerror = function () { el.onerror = null; el.src = orig; };
+                                el.src = orig.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '-sq$1');
+                            }
+                        });
                     } else {
                         img.classList.remove('object-cover');
                         img.classList.add('object-contain');
