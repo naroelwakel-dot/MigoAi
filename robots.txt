@@ -87,6 +87,20 @@ User-agent: ICC-Crawler
 Allow: /
 User-agent: Twitterbot
 Allow: /
+User-agent: OAI-AdsBot
+Allow: /
+User-agent: Google-CloudVertexBot
+Allow: /
+User-agent: meta-webindexer
+Allow: /
+User-agent: Amzn-SearchBot
+Allow: /
+User-agent: Amzn-User
+Allow: /
+User-agent: MistralAI-Index
+Allow: /
+User-agent: MistralAI-Training
+Allow: /
 
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
