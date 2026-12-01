@@ -4780,7 +4780,7 @@ function startChatPolling(){
     if (!chatState.openRef) { stopChatPolling(); return; }
     if ($("chatsMain").classList.contains("hidden")) { stopChatPolling(); return; }
     refreshChatHistory();
-  }, 5000);
+  }, 30000);
 }
 function stopChatPolling(){
   if (chatState.pollTimer) { clearInterval(chatState.pollTimer); chatState.pollTimer = null; }
