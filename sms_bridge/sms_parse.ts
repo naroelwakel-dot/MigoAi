@@ -77,6 +77,9 @@ export const OFFICIAL_SMS_SENDERS: readonly string[] = [
   "Etisalat Cash",
   "InstaPay",
   "Telda",
+  // 2026-12-06: هوية بنك المشرق كما تظهر فعليًا على خط المالك
+  // (Mashreq NEO) — رسائل تحويلات IPN الواردة على حسابه البنكي.
+  "Mashreq NEO",
 ];
 
 /**
