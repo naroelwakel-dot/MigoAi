@@ -43,6 +43,10 @@ export async function handleControlGeminiRequest(
       method: "GET",
       botPath: "/api/control/gemini-action-status",
     },
+    "/control/bot-gemini-gateway": {
+      method: "GET",
+      botPath: "/api/control/gemini-gateway",
+    },
     "/control/bot-gemini-action": {
       method: "POST",
       botPath: "/api/control/gemini-action",

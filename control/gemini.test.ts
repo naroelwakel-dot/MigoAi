@@ -82,6 +82,7 @@ const GET_ROUTES: [string, string][] = [
     "/control/bot-gemini-action-status",
     "/api/control/gemini-action-status",
   ],
+  ["/control/bot-gemini-gateway", "/api/control/gemini-gateway"],
 ];
 
 Deno.test("gemini: مسارات القراءة بتعدّي بمسارها واستعلامها", async () => {

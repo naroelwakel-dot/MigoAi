@@ -544,6 +544,13 @@
       <button class="btn secondary" id="gemReloadBtn" type="button">تحديث</button>
     </div>
   </section>
+
+  <section class="card">
+    <h2>بوابة التفعيل وأكواد CDK</h2>
+    <div class="sub" id="gemGatewayLine" style="color:var(--muted); font-size:12px;">بيحمّل حالة البوابة…</div>
+    <div class="sub" id="gemLahaLine" style="color:var(--muted); font-size:12px; margin-top:4px;"></div>
+    <div id="gemKeys" style="margin-top:8px;"></div>
+  </section>
 </main>
 
 <!-- sheet-scroll-fix: 2026-11-25 -->
@@ -6151,6 +6158,15 @@ function geminiOrderWho(o){
   if (o.chat_id) return "محادثة " + o.chat_id;
   return "—";
 }
+function geminiGatewayLine(g){
+  if (!g || !g.pool) return "—";
+  var line = "أكواد جاهزة: " + (g.pool.free_uses || 0) + " استخدام في " +
+    (g.pool.free_keys || 0) + " كود من " + (g.pool.total_keys || 0);
+  var q = (g.gateway && g.gateway.queue) || null;
+  if (q) line += " · طابور البوابة: " + q.queued + " في الانتظار و" + q.subscribing + " بيتنفّذ دلوقتي";
+  else line += " · طابور البوابة: مش متاح دلوقتي";
+  return line;
+}
 /*PURE-GEMINI-END*/
 function ensureGeminiLoaded(){
   if (geminiState.loaded) return;
@@ -6182,6 +6198,7 @@ function loadGeminiOrders(offset){
     $("gemOrders").innerHTML = '<div class="msg err">' + esc(errText(e, "gemini")) + "</div>";
   });
   loadGeminiPending();
+  loadGeminiGateway();
 }
 function loadGeminiPending(){
   api("/control/bot-gemini-orders?status=awaiting_admin&limit=50").then(function(d){
@@ -6254,6 +6271,36 @@ function renderGemini(d){
   }
   $("gemPrevBtn").disabled = geminiState.offset <= 0;
   $("gemNextBtn").disabled = geminiState.offset + geminiState.limit >= geminiState.total;
+}
+function loadGeminiGateway(){
+  api("/control/bot-gemini-gateway").then(function(d){
+    renderGeminiGateway(d);
+  }).catch(function(e){
+    $("gemGatewayLine").textContent = "حالة البوابة مش متاحة: " + errText(e, "gemini");
+  });
+}
+function renderGeminiGateway(d){
+  $("gemGatewayLine").textContent = geminiGatewayLine(d);
+  var laha = d.laha || {};
+  $("gemLahaLine").textContent = laha.ok
+    ? "رصيد Laha الحي: " + (laha.points != null ? laha.points : "—") + " نقطة · كريديت: " + (laha.credit != null ? laha.credit : "—")
+    : "رصيد Laha الحي: مش متاح دلوقتي";
+  var rows = d.keys || [];
+  if (!rows.length){
+    $("gemKeys").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش أكواد في الملف.</div>';
+    return;
+  }
+  var h = "";
+  rows.forEach(function(k){
+    h += '<div class="row"><div style="flex:1;">كود ' + k.index + ' <span dir="ltr">' + esc(k.label) + "</span></div>";
+    if (k.ok){
+      h += '<div class="sub">متبقي ' + k.remaining_uses + " من " + k.total_uses + "</div>";
+    } else {
+      h += '<div class="sub" style="color:var(--muted)">مش بيرد دلوقتي</div>';
+    }
+    h += "</div>";
+  });
+  $("gemKeys").innerHTML = h;
 }
 function geminiSendAction(oid, action){
   var msg = $("gemMsg");

@@ -17,6 +17,7 @@ function ok(cond: boolean, label: string) {
 interface PureApi {
   geminiStatusLabel: (s: unknown) => string;
   geminiOrderWho: (o: unknown) => string;
+  geminiGatewayLine: (g: unknown) => string;
 }
 
 const PB = "/*PURE-GEMINI-BEGIN*/";
@@ -28,7 +29,7 @@ if (begin < 0 || end <= begin) {
 }
 const pure = (new Function(
   html.slice(begin, end) +
-    "\nreturn { geminiStatusLabel, geminiOrderWho };",
+    "\nreturn { geminiStatusLabel, geminiOrderWho, geminiGatewayLine };",
 ) as () => PureApi)();
 
 Deno.test("geminiStatusLabel: ترجمة حالات الطلبات لكلام واضح", () => {
@@ -56,6 +57,26 @@ Deno.test("geminiOrderWho: اسم العميل قبل رقم المحادثة", 
   eq(pure.geminiOrderWho(null), "—", "null placeholder");
 });
 
+Deno.test("geminiGatewayLine: سطر حالة البوابة والأكواد", () => {
+  eq(
+    pure.geminiGatewayLine({
+      pool: { free_uses: 2, free_keys: 2, total_keys: 18 },
+      gateway: { queue: { queued: 5432, subscribing: 200 } },
+    }),
+    "أكواد جاهزة: 2 استخدام في 2 كود من 18 · طابور البوابة: 5432 في الانتظار و200 بيتنفّذ دلوقتي",
+    "full line",
+  );
+  eq(
+    pure.geminiGatewayLine({
+      pool: { free_uses: 0, free_keys: 0, total_keys: 18 },
+      gateway: { queue: null },
+    }),
+    "أكواد جاهزة: 0 استخدام في 0 كود من 18 · طابور البوابة: مش متاح دلوقتي",
+    "no queue line",
+  );
+  eq(pure.geminiGatewayLine(null), "—", "null placeholder");
+});
+
 Deno.test("التوصيل: شاشة بوت جيميني موجودة ومتوصلة بالتنقّل والنداءات", () => {
   ok(html.includes('id="geminiMain"'), "gemini main section");
   ok(html.includes('id="gemPending"'), "pending approvals box");
@@ -67,6 +88,8 @@ Deno.test("التوصيل: شاشة بوت جيميني موجودة ومتوص�
   ok(html.includes('"/control/bot-gemini-orders?limit="'), "orders call");
   ok(html.includes('"/control/bot-gemini-action"'), "action call");
   ok(html.includes('"/control/bot-gemini-action-status?id="'), "status call");
+  ok(html.includes('id="gemKeys"'), "gateway keys box");
+  ok(html.includes('"/control/bot-gemini-gateway"'), "gateway call");
   ok(html.includes("data-gem-confirm="), "confirm buttons rendered");
   ok(html.includes("data-gem-do="), "execute buttons rendered");
 });
