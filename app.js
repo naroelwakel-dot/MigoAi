@@ -533,6 +533,7 @@ function addToCart(item) {
     cart.push({ ...item, cartId: Date.now() + Math.random() });
     saveCartToStorage();
     try { (window.dataLayer = window.dataLayer || []).push({ event: 'add_to_cart', item_id: (item.id || item.name || null), value: (typeof item.price === 'number' ? item.price : null), currency: 'EGP' }); } catch (e) {}
+    try { if (window.migoTrack) window.migoTrack('add_to_cart', { item_id: (item.id || item.name || null), item_name: (item.name || null), value: (typeof item.price === 'number' ? item.price : null), currency: 'EGP' }); } catch (e) {}
     showToast(`تمت إضافة "${item.name}" إلى السلة 🛒`);
 }
 
@@ -1772,11 +1773,13 @@ function expressCheckout(item) {
     cart.push({ ...item, cartId: Date.now() + Math.random() });
     saveCartToStorage();
     try { (window.dataLayer = window.dataLayer || []).push({ event: 'add_to_cart', item_id: (item.id || item.name || null), value: (typeof item.price === 'number' ? item.price : null), currency: 'EGP' }); } catch (e) {}
+    try { if (window.migoTrack) window.migoTrack('add_to_cart', { item_id: (item.id || item.name || null), item_name: (item.name || null), value: (typeof item.price === 'number' ? item.price : null), currency: 'EGP', express: true }); } catch (e) {}
     proceedToCheckout();
 }
 
 function proceedToCheckout() {
     if (cart.length === 0) return showToast('السلة فارغة، اختر خدمات أولاً', 'error');
+    try { if (window.migoTrack) window.migoTrack('begin_checkout', { value: cart.reduce(function (s, i) { return s + (typeof i.price === 'number' ? i.price : 0); }, 0), currency: 'EGP', items_count: cart.length }); } catch (e) {}
     try { refreshWalletUI(); } catch (e) {}
     const totTxt = document.getElementById('cartTotal');
     const chkTot = document.getElementById('checkoutTotalText');
@@ -1890,6 +1893,7 @@ function finalizeOrderWhatsApp() {
     msg += `\n*الإجمالي المطلوب:* ${totEl ? totEl.innerText : ''}`;
     if (appliedCoupon) msg += `\n*(كود الخصم المطبق: ${appliedCoupon.code})*`;
 
+    try { if (window.migoTrack) window.migoTrack('order_placed', { method: 'whatsapp', payment_label: selectedPayment, value: cart.reduce(function (s, i) { return s + (typeof i.price === 'number' ? i.price : 0); }, 0), currency: 'EGP', items_count: cart.length, order_ref: String(orderId) }); } catch (e) {}
     try { localStorage.setItem('migo_last_order_v1', JSON.stringify({ t: Date.now(), orderId: orderId, cart: cart, coupon: appliedCoupon })); } catch (e) {}
     cart = [];
     appliedCoupon = null;
@@ -2825,6 +2829,7 @@ window.addEventListener('load', function() {
         busy = false;
     }
     window.openProductView = function (key) {
+        try { if (window.migoTrack) window.migoTrack('view_item', { item_key: key }); } catch (e) {}
         var s = store();
         if (!s) return;
         var card = s.querySelector('[data-migo-key="' + key + '"]');

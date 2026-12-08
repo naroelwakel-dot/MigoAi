@@ -1613,6 +1613,7 @@ async function walletFinalize(snapshot) {
       closeCheckoutModal();
     } catch (e) {}
     showToast('تم الدفع من محفظتك ✅ طلبك ' + ref + ' مؤكد ومدفوع');
+    try { if (window.migoTrack) window.migoTrack('purchase', { method: 'wallet', order_ref: String(ref), value: (snapshot.cart || []).reduce(function (s, i) { return s + (typeof i.price === 'number' ? i.price : 0); }, 0), currency: 'EGP', items_count: (snapshot.cart || []).length }); } catch (e) {}
     if (typeof refreshWalletUI === 'function') refreshWalletUI();
     return;
   }
@@ -1773,7 +1774,10 @@ async function p15AttemptConfirm(btn, isExchange, txId) {
     data = null;
   }
   var st = (data && data.status) || 'pending';
-  if (st === 'confirmed') { p15ShowSuccess(p15State.ref); return; }
+  if (st === 'confirmed') {
+    try { if (window.migoTrack) window.migoTrack('purchase', { method: p15State.method_key, order_ref: String(p15State.ref), value: (function (t) { var d = String(t || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[^0-9.]/g, ''); var n = parseFloat(d); return isNaN(n) ? null : n; })(p15State.snapshot && p15State.snapshot.total_text), currency: 'EGP', items_count: (p15State.snapshot && p15State.snapshot.cart || []).length }); } catch (e) {}
+    p15ShowSuccess(p15State.ref); return;
+  }
   if (!isExchange && st === 'ambiguous') {
     // غموض محسوم للمراجعة: الزرار بيقفل على الطلب ده نهائيًا.
     p15State.terminal = 'ambiguous';
@@ -1945,5 +1949,6 @@ else window.addEventListener('load', function () { __wrapRecorder(0); });
   <button type="button" onclick="closeProductView()" aria-label="إغلاق" style="position:absolute;bottom:18px;inset-inline-end:18px;z-index:70;width:52px;height:52px;border-radius:9999px;background:#F2B53D;color:#0b0d11;font-size:22px;font-weight:900;border:none;box-shadow:0 10px 28px rgba(0,0,0,.55);cursor:pointer">✕</button>
 </div>
 <div id="cardStore" class="hidden"></div>
+<script src="analytics.js?v=2026-12-08-1"></script>
 </body>
 </html>
