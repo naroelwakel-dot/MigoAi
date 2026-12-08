@@ -87,6 +87,10 @@ import {
   handleControlPageRequest,
 } from "./control/page.ts";
 import {
+  type ControlPaymentsDeps,
+  handleControlPaymentsRequest,
+} from "./control/payments.ts";
+import {
   type ControlPartnersDeps,
   handleControlPartnersRequest,
 } from "./control/partners.ts";
@@ -616,6 +620,21 @@ function getControlGeminiDeps(): ControlGeminiDeps {
     logError,
   };
   return _controlGeminiDeps;
+}
+
+let _controlPaymentsDeps: ControlPaymentsDeps | null = null;
+function getControlPaymentsDeps(): ControlPaymentsDeps {
+  if (_controlPaymentsDeps) return _controlPaymentsDeps;
+  _controlPaymentsDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlPaymentsDeps;
 }
 
 let _controlPageDeps: ControlPageDeps | null = null;
@@ -2688,6 +2707,11 @@ Deno.serve(async (req: Request) => {
         getControlPageDeps(),
       );
       if (pageRes) return pageRes;
+      const paymentsRes = await handleControlPaymentsRequest(
+        req,
+        getControlPaymentsDeps(),
+      );
+      if (paymentsRes) return paymentsRes;
       const partnersRes = await handleControlPartnersRequest(
         req,
         getControlPartnersDeps(),

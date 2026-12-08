@@ -4498,6 +4498,54 @@ function ordConfirm(title, previewHtml, confirmLabel, path, makeBody){
     });
   }, "order");
 }
+/*PURE-ORDDATA-BEGIN*/
+function ordSupplierOrder(o){
+  var rec = (o && o.full_record) || null;
+  var raw = rec && rec.raw;
+  var so = raw && raw.order;
+  return (so && typeof so === "object") ? so : null;
+}
+function ordInputRows(o){
+  var rec = (o && o.full_record) || null;
+  var inp = rec && rec.inputs;
+  if (!inp || typeof inp !== "object") return [];
+  return Object.keys(inp).map(function(k){ return [k, inp[k]]; });
+}
+/*PURE-ORDDATA-END*/
+function ordKv(k, v){
+  return '<div class="kv"><span class="k">' + esc(k) +
+    '</span><span class="v">' + v + "</span></div>";
+}
+function ordDataHtml(o){
+  var rec = (o && o.full_record) || null;
+  if (!rec) return "";
+  var h = '<section class="card"><h2>بيانات الطلب الكاملة</h2>';
+  var so = ordSupplierOrder(o);
+  if (so){
+    if (so.order_code) h += ordKv("كود طلب المورد", ltrWrap(so.order_code));
+    if (so.order_id != null && so.order_id !== "")
+      h += ordKv("رقم الطلب عند المورد", esc(String(so.order_id)));
+    if (so.product_name) h += ordKv("اسم المنتج عند المورد", esc(so.product_name));
+    if (so.delivered_item)
+      h += '<div class="kv"><span class="k">بيانات التسليم</span>' +
+        '<span class="v" dir="ltr" style="white-space:pre-wrap; text-align:left;">' +
+        esc(so.delivered_item) + "</span></div>";
+    if (so.total_charged != null && so.total_charged !== "")
+      h += ordKv("اتخصم من رصيد المورد", esc(String(so.total_charged)));
+    if (so.remaining_balance != null && so.remaining_balance !== "")
+      h += ordKv("رصيد المورد بعد الطلب", esc(String(so.remaining_balance)));
+  }
+  ordInputRows(o).forEach(function(pair){
+    var v = pair[1];
+    h += ordKv("مدخل: " + pair[0],
+      esc(typeof v === "object" ? JSON.stringify(v) : String(v)));
+  });
+  h += '<details class="more-details"><summary>السجل الكامل للطلب</summary>' +
+    '<pre dir="ltr" style="white-space:pre-wrap; font-size:11px; text-align:left;">' +
+    esc(JSON.stringify(rec, null, 2)) + "</pre></details>";
+  h += "</section>";
+  return h;
+}
 function renderOrdDetail(){
   var wrap = $("ordDetail");
   var d = ordState.detail;
@@ -4551,6 +4599,8 @@ function renderOrdDetail(){
       (sheerJob.provider_job_id ? '<div class="kv"><span class="k">رقم الطلب عند مقدم التحقق</span><span class="v num">' + esc(sheerJob.provider_job_id) + "</span></div>" : "") +
       "</section>";
   }
+
+  html += ordDataHtml(o);
 
   var recentMsgs = pickArr(d.data, ["recent_messages"]);
   if (!recentMsgs.length && Array.isArray(o.recent_messages)) recentMsgs = o.recent_messages;
