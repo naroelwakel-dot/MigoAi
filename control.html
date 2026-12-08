@@ -583,6 +583,30 @@
   </section>
 </main>
 
+<main id="paymentsMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="payments">رجوع</button>
+  <div class="msg" id="payMsg" role="status"></div>
+
+  <section class="card">
+    <h2>مكتب الدفع وP2P</h2>
+    <div class="sub" id="paySummary" style="color:var(--muted)">بيحمّل بيانات الدفع…</div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">التحرير من هنا بيتنفّذ عند بوت التحكم بنفس قواعد الأمان: إعادة قراءة الطلب، تحرير من حالة مدفوع فقط، وتأكيد بعد التحرير. والتحرير التلقائي تحت ٣٠٠ جنيه بالمطابقة المؤكدة شغال من المطابِق زي ما هو.</div>
+  </section>
+
+  <section class="card">
+    <h2>أوامر P2P المعلّقة</h2>
+    <div id="payOrders"></div>
+  </section>
+
+  <section class="card">
+    <h2>أحداث SMS الواردة — آخر ٢٤ ساعة</h2>
+    <div id="payEvents"></div>
+    <div class="row-actions" style="margin-top:10px;">
+      <button class="btn secondary" id="payReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <!-- sheet-scroll-fix: 2026-11-25 -->
 <main id="partnersMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="partners">رجوع</button>
@@ -1559,7 +1583,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1577,6 +1601,7 @@ function showView(name){
   $("suppliersMain").classList.toggle("hidden", name !== "suppliers");
   $("geminiMain").classList.toggle("hidden", name !== "gemini");
   $("pageMain").classList.toggle("hidden", name !== "page");
+  $("paymentsMain").classList.toggle("hidden", name !== "payments");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
   $("settingsMain").classList.toggle("hidden", name !== "settings");
@@ -1594,7 +1619,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1638,6 +1663,11 @@ function refreshVisibleView(){
     if (typeof loadPageState !== "function") return;
     viewRefreshedAt[name] = now;
     loadPageState();
+  } else if (name === "payments") {
+    if (typeof payState === "undefined" || !payState.loaded) return;
+    if (typeof loadPayments !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadPayments();
   } else if (name === "settings") {
     if (typeof setState === "undefined" || !setState.loaded) return;
     if (typeof loadSettings !== "function") return;
@@ -1806,7 +1836,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -1882,6 +1912,10 @@ function errText(e, ctx){
   if (code === "review_not_found") return "التقييم ده مش موجود — يمكن اتمسح. حدّث القائمة.";
   if (code === "invalid_decision") return "القرار لازم يكون موافقة أو رفض.";
   if (code === "invalid_status") return "فلتر الحالة ده مش معروف.";
+  if (code === "order_not_releasable") return "الطلب ده مش في حالة تسمح بالتحرير دلوقتي — حدّث القائمة وشوف حالته.";
+  if (code === "order_already_complete") return "الطلب ده مكتمل أصلًا.";
+  if (code === "order_not_sell") return "التحرير من اللوحة لأوامر البيع بس.";
+  if (code === "order_not_found" && ctx === "payments") return "الطلب مش موجود عند Bybit — حدّث القائمة.";
   if (code === "user_not_found") return "الحساب ده مش موجود — يمكن اتحذف. حدّث القائمة.";
   if (code === "self_ban" || code === "last_admin") return (e.data && e.data.reason) || "الحظر ده مرفوض حمايةً من قفل الدخول على الكل.";
   if (code === "invalid_transition") return "تغيير الحالة ده مش مسموح من حالة الطلب الحالية.";
@@ -2089,8 +2123,8 @@ function navEntryOf(view, filters, scroll){
 // من غير أي لمس للصفحة، والاختبارات (control/wave2.test.ts)
 // بتقراها من هنا حرفيًا وبتشغّلها.
 // خريطة «المزيد» الرسمية: ٣ مجموعات بالترتيب ده بالظبط، وكل
-// شاشة من الـ١٨ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
-// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٢
+// شاشة من الـ١٩ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
+// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٣
 // شاشة كلهم ليهم مكان صريح.
 var MORE_GROUPS = [
   { title: "البيع", screens: [
@@ -2098,7 +2132,7 @@ var MORE_GROUPS = [
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والمحتوى", screens: [
-    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["site", "الموقع"],
+    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["site", "الموقع"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
@@ -2455,7 +2489,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1
+  gemini: 1, page: 1, payments: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -6518,6 +6552,179 @@ function renderPage(d){
     });
     $("pageRecent").innerHTML = h3;
   }
+}
+
+// ---------------- الدفع وP2P (مرحلة الربط ٤) ----------------
+var payState = { loaded: false };
+/*PURE-PAYMENTS-BEGIN*/
+var PAY_ORDER_STATUS = {
+  "10": "بانتظار دفع المشتري",
+  "20": "المشتري دفع — بانتظار التحرير",
+  "50": "مكتمل"
+};
+function payOrderStatusLabel(s){
+  return PAY_ORDER_STATUS[String(s)] || ("حالة " + s);
+}
+var PAY_RAILS = {
+  vodafone: "فودافون كاش",
+  instapay: "InstaPay",
+  etisalat: "اتصالات كاش"
+};
+function payRailLabel(r){
+  return PAY_RAILS[r] || (r || "—");
+}
+function payEventStateLabel(ev){
+  if (!ev) return "—";
+  if (ev.consumed_by_order) return "استهلكه طلب " + ev.consumed_by_order;
+  if (ev.matched_order_id) return "مربوط بطلب " + ev.matched_order_id;
+  if (ev.matched_topup_id) return "مربوط بشحن محفظة";
+  if (ev.match_state === "matched") return "متطابق";
+  return "لسه مش مربوط بطلب";
+}
+function payCountsLine(d){
+  if (!d) return "—";
+  return "أوامر معلّقة: " + ((d.orders || []).length) +
+    " · بانتظار التحرير: " + (d.awaiting_release || 0) +
+    " · أحداث SMS (٢٤ ساعة): " + ((d.events || []).length);
+}
+/*PURE-PAYMENTS-END*/
+function ensurePaymentsLoaded(){
+  if (payState.loaded) return;
+  payState.loaded = true;
+  $("payReloadBtn").addEventListener("click", function(){ loadPayments(); });
+  loadPayments();
+}
+function fmtPayTs(ts){
+  if (!ts) return "—";
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) return String(ts);
+  return d.toLocaleString("ar-EG");
+}
+function loadPayments(){
+  api("/control/bot-payments").then(function(d){
+    renderPayments(d);
+  }).catch(function(e){
+    $("paySummary").textContent = "بيانات الدفع مش متاحة: " + errText(e, "payments");
+  });
+}
+function renderPayments(d){
+  var msg = $("payMsg");
+  msg.className = "msg";
+  msg.textContent = "";
+  $("paySummary").textContent = payCountsLine(d);
+  var eventsById = {};
+  (d.events || []).forEach(function(ev){ if (ev.id) eventsById[ev.id] = ev; });
+  var orders = d.orders || [];
+  if (d.orders_error){
+    $("payOrders").innerHTML = '<div class="sub" style="color:var(--muted)">أوامر Bybit مش متاحة دلوقتي.</div>';
+  } else if (!orders.length){
+    $("payOrders").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش أوامر معلّقة.</div>';
+  } else {
+    var h = "";
+    orders.forEach(function(o){
+      h += '<div class="row"><div style="flex:1;"><strong>' +
+        (o.side_label === "sell" ? "بيع" : "شراء") + " · " +
+        esc(o.amount_egp != null ? String(o.amount_egp) : "—") + " جنيه</strong>";
+      h += '<div class="sub">' +
+        esc(o.quantity != null ? String(o.quantity) : "—") + " " + esc(o.token_id || "USDT") +
+        " · السعر " + esc(o.price != null ? String(o.price) : "—") +
+        " · الطرف: " + esc(o.counterparty || "—") + "</div>";
+      h += '<div class="sub" style="color:var(--muted)">' +
+        esc(payOrderStatusLabel(o.status)) + " · " + esc(payRailLabel(o.rail)) +
+        " · " + fmtPayTs(o.created_ms) + "</div>";
+      var ev = o.matched_event_id ? eventsById[o.matched_event_id] : null;
+      if (ev){
+        h += '<div class="sub">مطابقة SMS: ' +
+          esc(ev.amount_egp != null ? String(ev.amount_egp) : "—") + " جنيه من " +
+          esc(ev.sender_name || "—") +
+          (ev.sender_account ? " (" + esc(ev.sender_account) + ")" : "") +
+          " · " + fmtPayTs(ev.received_at) + "</div>";
+      } else if (o.status === 20){
+        h += '<div class="sub" style="color:var(--red)">لا توجد مطابقة SMS مسجلة للطلب ده</div>';
+      }
+      if (o.has_card)
+        h += '<div class="sub" style="color:var(--muted)">بطاقة موافقة مرسلة في بوت التحكم</div>';
+      if (o.auto_eligible)
+        h += '<div class="sub" style="color:var(--muted)">مؤهل للتحرير التلقائي بالمطابقة المؤكدة</div>';
+      h += "</div>";
+      if (o.side_label === "sell" && (o.status === 10 || o.status === 20)){
+        h += '<button class="btn" type="button" data-pay-release="' +
+          esc(o.id) + '">تحرير العملات</button>';
+      }
+      h += "</div>";
+    });
+    $("payOrders").innerHTML = h;
+    var btns = document.querySelectorAll("[data-pay-release]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){ payReleaseClick(this); });
+    }
+  }
+  var events = d.events || [];
+  if (d.events_error){
+    $("payEvents").innerHTML = '<div class="sub" style="color:var(--muted)">أحداث SMS مش متاحة دلوقتي.</div>';
+  } else if (!events.length){
+    $("payEvents").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش أحداث واردة في آخر ٢٤ ساعة.</div>';
+  } else {
+    var h2 = "";
+    events.forEach(function(ev){
+      h2 += '<div class="row"><div style="flex:1;"><strong>' +
+        esc(ev.amount_egp != null ? String(ev.amount_egp) : "—") + " جنيه — " +
+        esc(payRailLabel(ev.rail)) + "</strong>";
+      h2 += '<div class="sub">' + esc(ev.sender_name || "—") +
+        (ev.sender_account ? " · " + esc(ev.sender_account) : "") + "</div>";
+      h2 += '<div class="sub" style="color:var(--muted)">' +
+        esc(payEventStateLabel(ev)) + " · " + fmtPayTs(ev.received_at) +
+        (ev.transfer_ref ? " · مرجع " + esc(ev.transfer_ref) : "") + "</div>";
+      h2 += "</div></div>";
+    });
+    $("payEvents").innerHTML = h2;
+  }
+}
+function payReleaseClick(btn){
+  if (btn.getAttribute("data-step") !== "2"){
+    btn.setAttribute("data-step", "2");
+    btn.textContent = "متأكد؟ حرّر العملات";
+    setTimeout(function(){
+      if (btn.getAttribute("data-step") === "2"){
+        btn.setAttribute("data-step", "1");
+        btn.textContent = "تحرير العملات";
+      }
+    }, 4000);
+    return;
+  }
+  var oid = btn.getAttribute("data-pay-release");
+  btn.disabled = true;
+  btn.textContent = "بيتبعت الأمر…";
+  var msg = $("payMsg");
+  msg.innerHTML = '<div class="msg">بيتنفّذ عند بوت التحكم…</div>';
+  api("/control/bot-payment-action", { method: "POST", body: { action: "release", order_id: oid } }).then(function(d){
+    pollPayAction(d.command_id, 0);
+  }).catch(function(e){
+    msg.innerHTML = '<div class="msg err">' + esc(errText(e, "payments")) + "</div>";
+    loadPayments();
+  });
+}
+function pollPayAction(cid, tries){
+  api("/control/bot-payment-action-status?id=" + encodeURIComponent(cid)).then(function(d){
+    var msg = $("payMsg");
+    if (d.done){
+      var r = d.result || {};
+      if (r.ok){
+        msg.innerHTML = '<div class="msg ok">' + esc(r.detail || "اتنفّذ") + "</div>";
+      } else {
+        msg.innerHTML = '<div class="msg err">' + esc(r.detail || "الأمر ما اتنفّذش") + "</div>";
+      }
+      loadPayments();
+      return;
+    }
+    if (tries < 25){ setTimeout(function(){ pollPayAction(cid, tries + 1); }, 4000); }
+    else {
+      msg.innerHTML = '<div class="msg err">الأمر لسه بيتنفّذ عند بوت التحكم — حدّث القائمة بعد شوية.</div>';
+      loadPayments();
+    }
+  }).catch(function(e){
+    $("payMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "payments")) + "</div>";
+  });
 }
 
 // ---------------- سجل الموردين ----------------
