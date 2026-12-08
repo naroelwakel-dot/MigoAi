@@ -5945,8 +5945,10 @@ function openEngineSheet(s){
     '<button class="btn secondary small" type="button" data-eng-op="balance">قراءة الرصيد</button>' +
     "</div>" +
     '<div class="group-title">بيانات وروابط</div>' +
-    '<div class="row-actions"><button class="btn ghost small" type="button" id="engLinksBtn">روابط المورد</button></div>' +
-    '<div id="engResult" style="margin-top:12px;"></div>';
+    '<div class="row-actions"><button class="btn ghost small" type="button" id="engLinksBtn">روابط المورد</button>' +
+    '<button class="btn ghost small" type="button" id="engHistoryBtn">سجل المعاملات</button></div>' +
+    '<div id="engResult" style="margin-top:12px;"></div>' +
+    '<div id="engHistory" style="margin-top:12px;"></div>';
   openActSheet("مورد: " + (s.name || s.slug), body, "تمام", function(){}, "suppliers");
   document.querySelectorAll("[data-eng-op]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -5956,6 +5958,65 @@ function openEngineSheet(s){
   $("engLinksBtn").addEventListener("click", function(){
     closeActSheet();
     openSupplierProductsSheet(s);
+  });
+  $("engHistoryBtn").addEventListener("click", function(){
+    loadSupplierHistory(s, 0);
+  });
+}
+
+// ---------------- سجل معاملات المورد ----------------
+function fmtMinor(v){
+  return (Number(v || 0) / 100).toLocaleString("en-US", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+var SUP_ORDER_STATUS = {
+  processing: "جارٍ التنفيذ", pending: "معلق", success: "ناجح",
+  completed: "مكتمل", delivered: "اتسلّم", refunded: "مسترد",
+  canceled: "ملغي", cancelled: "ملغي", failed: "فشل",
+};
+function loadSupplierHistory(s, offset){
+  var box = $("engHistory");
+  if (!box) return;
+  box.innerHTML = '<div class="preview">بيحمّل سجل المعاملات…</div>';
+  api("/control/bot-supplier-history?provider=" + encodeURIComponent(s.slug) +
+      "&limit=20&offset=" + offset).then(function(d){
+    var t = d.totals || {};
+    var html = '<div class="group-title">سجل المعاملات — كل طلبات المورد ده</div>' +
+      '<div class="kv"><span>إجمالي الطلبات</span><span>' + (d.total || 0) + "</span></div>" +
+      '<div class="kv"><span>إجمالي التكلفة عند المورد</span><span>' + fmtMinor(t.cost) + "</span></div>" +
+      '<div class="kv"><span>إجمالي البيع (جنيه)</span><span>' + fmtMinor(t.sale) + "</span></div>";
+    var bs = t.by_status || {};
+    Object.keys(bs).forEach(function(st){
+      html += '<div class="kv"><span>' + esc(SUP_ORDER_STATUS[st] || st) +
+        '</span><span>' + bs[st].count + " طلب · بيع " + fmtMinor(bs[st].sale) + " جنيه</span></div>";
+    });
+    (d.items || []).forEach(function(o){
+      html += '<div class="result-row"><div class="who"><b>' +
+        esc(o.product_name || o.external_id || "منتج") + "</b>" +
+        "<small>" + esc(o.created_at ? relTime(o.created_at) : "") +
+        " · عميل " + esc(o.customer_ref || "—") + "</small>" +
+        (o.last_error ? "<small>" + esc(o.last_error) + "</small>" : "") +
+        '</div><div class="bal"><span class="status-txt">' +
+        esc(SUP_ORDER_STATUS[o.status] || o.status || "") + "</span>" +
+        "<small>تكلفة " + fmtMinor(o.cost_price) + " · بيع " +
+        fmtMinor(o.sale_price) + " جنيه</small></div></div>";
+    });
+    if (!(d.items || []).length)
+      html += '<div class="empty">لسه مفيش طلبات عند المورد ده.</div>';
+    html += '<div class="row-actions" style="margin-top:10px;">';
+    if (offset > 0)
+      html += '<button class="btn secondary small" type="button" id="histPrev">السابق</button>';
+    if (offset + 20 < (d.total || 0))
+      html += '<button class="btn secondary small" type="button" id="histNext">التالي</button>';
+    html += "</div>";
+    box.innerHTML = html;
+    var pv = $("histPrev"), nx = $("histNext");
+    if (pv) pv.addEventListener("click", function(){
+      loadSupplierHistory(s, Math.max(0, offset - 20)); });
+    if (nx) nx.addEventListener("click", function(){
+      loadSupplierHistory(s, offset + 20); });
+  }).catch(function(e){
+    box.innerHTML = '<div class="msg err">' + esc(errText(e, "suppliers")) + "</div>";
   });
 }
 

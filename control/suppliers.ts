@@ -48,6 +48,10 @@ export async function handleControlSuppliersRequest(
       method: "POST",
       botPath: "/api/control/supplier-engine",
     },
+    "/control/bot-supplier-history": {
+      method: "GET",
+      botPath: "/api/control/supplier-history",
+    },
     "/control/bot-supplier-registry-save": {
       method: "POST",
       botPath: "/api/control/supplier-registry-save",
