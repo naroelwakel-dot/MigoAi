@@ -6027,8 +6027,16 @@ var LEDGER_KIND_LABEL = {
 };
 function loadSupplierLedger(s){
   var box = $("engLedger");
-  if (!box) return;
-  api("/control/bot-supplier-ledger?provider=" + encodeURIComponent(s.slug) +
+  if (box) renderSupplierLedger(box,
+    "provider=" + encodeURIComponent(s.slug), { provider: s.slug });
+}
+function loadRegistryLedger(name){
+  var box = $("regLedger");
+  if (box) renderSupplierLedger(box,
+    "supplier=" + encodeURIComponent(name), { supplier: name });
+}
+function renderSupplierLedger(box, query, addBase){
+  api("/control/bot-supplier-ledger?" + query +
       "&limit=50&offset=0").then(function(d){
     var html = '<div class="group-title">دفتر الإيداعات والتعاملات اليدوية عند المورد</div>';
     var totals = d.totals || {};
@@ -6069,13 +6077,14 @@ function loadSupplierLedger(s){
         msg.innerHTML = '<div class="msg err">اكتب مبلغ صح الأول.</div>';
         return;
       }
-      api("/control/bot-supplier-ledger-add", { method: "POST", body: {
-        provider: s.slug, kind: $("ledKind").value, amount: amount,
+      var payload = Object.assign({}, addBase, {
+        kind: $("ledKind").value, amount: amount,
         currency: $("ledCurrency").value, note: $("ledNote").value,
         reason: $("ledReason").value,
-      } }).then(function(){
+      });
+      api("/control/bot-supplier-ledger-add", { method: "POST", body: payload }).then(function(){
         msg.innerHTML = '<div class="msg ok">اتسجلت الحركة في الدفتر.</div>';
-        loadSupplierLedger(s);
+        renderSupplierLedger(box, query, addBase);
       }).catch(function(e){
         msg.innerHTML = '<div class="msg err">' +
           esc(errText(e, "suppliers")) + "</div>";
@@ -6147,7 +6156,9 @@ function openRegistrySheet(r){
     '<div class="field"><label>وسيلة التواصل</label><input id="rgContact" type="text" value="' + esc(r.contact || "") + '"></div>' +
     '<div class="field"><label>ملاحظات</label><textarea id="rgNotes" rows="3">' + esc(r.notes || "") + "</textarea></div>" +
     '<div class="field"><label>سبب التعديل (اختياري)</label><input id="rgReason" type="text"></div>' +
-    (isNew ? "" : '<div class="preview">الإغلاق بيتم بضبط الحالة لـ«مغلق» — صف السجل نفسه ما بيتمسحش أبدًا.</div>');
+    (isNew ? "" : '<div class="preview">الإغلاق بيتم بضبط الحالة لـ«مغلق» — صف السجل نفسه ما بيتمسحش أبدًا.</div>' +
+    '<div class="row-actions" style="margin-top:12px;"><button class="btn ghost small" type="button" id="regLedgerBtn">دفتر التعاملات</button></div>' +
+    '<div id="regLedger" style="margin-top:12px;"></div>');
   openActSheet(isNew ? "مورد جديد في السجل" : "تعديل سجل المورد", body, "حفظ السجل", function(){
     var payload = {
       name: isNew ? $("rgName").value.trim() : r.name,
@@ -6165,6 +6176,11 @@ function openRegistrySheet(r){
       loadSuppliers();
     });
   }, "suppliers");
+  if (!isNew) {
+    $("regLedgerBtn").addEventListener("click", function(){
+      loadRegistryLedger(r.name);
+    });
+  }
 }
 
 // ---------------- روابط المورد: بحث وربط ومراقبة ----------------
