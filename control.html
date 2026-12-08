@@ -513,6 +513,39 @@
   </section>
 </main>
 
+<main id="geminiMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="gemini">رجوع</button>
+  <div class="msg" id="gemMsg"></div>
+
+  <section class="card">
+    <h2>موافقات بوت جيميني المعلّقة</h2>
+    <div class="sub" style="color:var(--muted); font-size:12px;">طلبات تفعيل برو ٣ شهور مستنية تأكيدك. التأكيد بيبعت الطلب للتفعيل فورًا وبيخصم استخدام CDK، والرفض بيقفل الطلب وبيرد الفلوس لعميل البوت — طلبات الصفحة اليدوية ردّها بيتم مع العميل على الصفحة. البيانات السرية (كلمة السر والأكواد الاحتياطية) ما بتظهرش هنا أبدًا — دي عند البوت بس.</div>
+    <div id="gemPending" style="margin-top:8px;"><div class="sub" style="color:var(--muted)">بيحمّل الموافقات…</div></div>
+  </section>
+
+  <section class="card">
+    <h2>طلبات البوت</h2>
+    <div class="sub" id="gemSummary" style="color:var(--muted); font-size:12px;"></div>
+    <div style="margin-top:8px;">
+      <label style="font-size:12px; color:var(--muted);">الحالة</label>
+      <select id="gemStatusFilter">
+        <option value="">كل الحالات</option>
+        <option value="awaiting_admin">بانتظار الموافقة</option>
+        <option value="submitted">اترفع للتفعيل</option>
+        <option value="success">ناجح</option>
+        <option value="failed">فاشل</option>
+        <option value="rejected">مرفوض</option>
+      </select>
+    </div>
+    <div id="gemOrders" style="margin-top:8px;"><div class="sub" style="color:var(--muted)">بيحمّل الطلبات…</div></div>
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn secondary" id="gemPrevBtn" type="button">السابق</button>
+      <button class="btn secondary" id="gemNextBtn" type="button">التالي</button>
+      <button class="btn secondary" id="gemReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <!-- sheet-scroll-fix: 2026-11-25 -->
 <main id="partnersMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="partners">رجوع</button>
@@ -1489,7 +1522,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1505,6 +1538,7 @@ function showView(name){
   $("pricesMain").classList.toggle("hidden", name !== "prices");
   $("catalogMain").classList.toggle("hidden", name !== "catalog");
   $("suppliersMain").classList.toggle("hidden", name !== "suppliers");
+  $("geminiMain").classList.toggle("hidden", name !== "gemini");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
   $("settingsMain").classList.toggle("hidden", name !== "settings");
@@ -1522,7 +1556,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1556,6 +1590,11 @@ function refreshVisibleView(){
     if (typeof loadSuppliers !== "function") return;
     viewRefreshedAt[name] = now;
     loadSuppliers();
+  } else if (name === "gemini") {
+    if (typeof geminiState === "undefined" || !geminiState.loaded) return;
+    if (typeof loadGeminiOrders !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadGeminiOrders(geminiState.offset || 0);
   } else if (name === "settings") {
     if (typeof setState === "undefined" || !setState.loaded) return;
     if (typeof loadSettings !== "function") return;
@@ -1724,7 +1763,8 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, partners: ensurePartnersLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded,
+    partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
     channel: ensureChannelLoaded, site: ensureSiteLoaded,
@@ -2006,8 +2046,8 @@ function navEntryOf(view, filters, scroll){
 // من غير أي لمس للصفحة، والاختبارات (control/wave2.test.ts)
 // بتقراها من هنا حرفيًا وبتشغّلها.
 // خريطة «المزيد» الرسمية: ٣ مجموعات بالترتيب ده بالظبط، وكل
-// شاشة من الـ١٦ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
-// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٠
+// شاشة من الـ١٧ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
+// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢١
 // شاشة كلهم ليهم مكان صريح.
 var MORE_GROUPS = [
   { title: "البيع", screens: [
@@ -2019,7 +2059,8 @@ var MORE_GROUPS = [
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
-    ["health", "صحة النظام"], ["guards", "الحراس"], ["settings", "إعدادات البوت"] ] }
+    ["health", "صحة النظام"], ["guards", "الحراس"], ["gemini", "بوت جيميني"],
+    ["settings", "إعدادات البوت"] ] }
 ];
 function moreScreensFlat(){
   var out = [];
@@ -2370,7 +2411,8 @@ function notifBadgeOf(readOk, count){
 var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
-  reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1
+  reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
+  gemini: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -6093,6 +6135,156 @@ function renderSupplierLedger(box, query, addBase){
   }).catch(function(e){
     box.innerHTML = '<div class="msg err">' +
       esc(errText(e, "suppliers")) + "</div>";
+  });
+}
+
+// ---------------- بوت جيميني (مرحلة الربط ١) ----------------
+var geminiState = { loaded: false, offset: 0, limit: 50, total: 0, status: "", confirmOid: "", confirmAction: "" };
+/*PURE-GEMINI-BEGIN*/
+var GEM_ORDER_STATUS = { awaiting_admin: "بانتظار الموافقة", submitted: "اترفع للتفعيل", pending: "جارٍ التنفيذ", success: "ناجح", failed: "فاشل", rejected: "مرفوض", cancelled: "ملغي" };
+function geminiStatusLabel(status){
+  return GEM_ORDER_STATUS[status] || String(status || "—");
+}
+function geminiOrderWho(o){
+  if (!o) return "—";
+  if (o.page_customer) return String(o.page_customer);
+  if (o.chat_id) return "محادثة " + o.chat_id;
+  return "—";
+}
+/*PURE-GEMINI-END*/
+function ensureGeminiLoaded(){
+  if (geminiState.loaded) return;
+  geminiState.loaded = true;
+  $("gemStatusFilter").addEventListener("change", function(){
+    geminiState.status = $("gemStatusFilter").value;
+    loadGeminiOrders(0);
+  });
+  $("gemPrevBtn").addEventListener("click", function(){
+    if (geminiState.offset > 0) loadGeminiOrders(Math.max(0, geminiState.offset - geminiState.limit));
+  });
+  $("gemNextBtn").addEventListener("click", function(){
+    if (geminiState.offset + geminiState.limit < geminiState.total) loadGeminiOrders(geminiState.offset + geminiState.limit);
+  });
+  $("gemReloadBtn").addEventListener("click", function(){ loadGeminiOrders(geminiState.offset); });
+  loadGeminiOrders(0);
+}
+function fmtGemTs(ts){
+  if (!ts) return "—";
+  try { return new Date(ts * 1000).toLocaleString("ar-EG"); } catch (e) { return "—"; }
+}
+function loadGeminiOrders(offset){
+  geminiState.offset = offset || 0;
+  var q = "/control/bot-gemini-orders?limit=" + geminiState.limit + "&offset=" + geminiState.offset;
+  if (geminiState.status) q += "&status=" + encodeURIComponent(geminiState.status);
+  api(q).then(function(d){
+    renderGemini(d);
+  }).catch(function(e){
+    $("gemOrders").innerHTML = '<div class="msg err">' + esc(errText(e, "gemini")) + "</div>";
+  });
+  loadGeminiPending();
+}
+function loadGeminiPending(){
+  api("/control/bot-gemini-orders?status=awaiting_admin&limit=50").then(function(d){
+    renderGeminiPending(d.orders || []);
+  }).catch(function(){ /* قسم الموافقات بيتحمّل تاني مع أي تحديث جاي */ });
+}
+function renderGeminiPending(rows){
+  var box = $("gemPending");
+  if (!rows.length){
+    box.innerHTML = '<div class="sub" style="color:var(--muted)">مفيش طلبات بانتظار الموافقة دلوقتي.</div>';
+    return;
+  }
+  var h = "";
+  rows.forEach(function(o){
+    h += '<div class="row" style="align-items:flex-start;">';
+    h += '<div style="flex:1;"><b>' + esc(o.email || "") + "</b>";
+    h += '<div class="sub" style="color:var(--muted); font-size:12px;">العميل: ' + esc(geminiOrderWho(o)) + (o.manual ? " · طلب يدوي (صفحة)" : "") + " · " + esc(fmtGemTs(o.ts)) + "</div></div>";
+    if (geminiState.confirmOid === o.id){
+      h += '<span style="font-size:12px; align-self:center;">متأكد؟</span>';
+      h += '<button class="btn" type="button" data-gem-do="' + esc(geminiState.confirmAction) + '" data-gem-oid="' + esc(o.id) + '">نعم، نفّذ</button>';
+      h += '<button class="btn secondary" type="button" data-gem-cancel="1">إلغاء</button>';
+    } else {
+      h += '<button class="btn" type="button" data-gem-confirm="approve" data-gem-oid="' + esc(o.id) + '">تأكيد</button>';
+      h += '<button class="btn danger" type="button" data-gem-confirm="reject" data-gem-oid="' + esc(o.id) + '">رفض</button>';
+    }
+    h += "</div>";
+  });
+  box.innerHTML = h;
+  box.querySelectorAll("[data-gem-confirm]").forEach(function(b){
+    b.addEventListener("click", function(){
+      geminiState.confirmOid = b.getAttribute("data-gem-oid");
+      geminiState.confirmAction = b.getAttribute("data-gem-confirm");
+      loadGeminiPending();
+    });
+  });
+  box.querySelectorAll("[data-gem-cancel]").forEach(function(b){
+    b.addEventListener("click", function(){
+      geminiState.confirmOid = "";
+      geminiState.confirmAction = "";
+      loadGeminiPending();
+    });
+  });
+  box.querySelectorAll("[data-gem-do]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var oid = b.getAttribute("data-gem-oid");
+      var action = b.getAttribute("data-gem-do");
+      geminiState.confirmOid = "";
+      geminiState.confirmAction = "";
+      geminiSendAction(oid, action);
+    });
+  });
+}
+function renderGemini(d){
+  var counts = d.counts || {};
+  var parts = [];
+  Object.keys(counts).forEach(function(k){ parts.push(geminiStatusLabel(k) + ": " + counts[k]); });
+  $("gemSummary").textContent = parts.join(" · ") + " — محافظ العملاء: " + (d.wallets || 0) + " · محادثات: " + (d.chats || 0);
+  geminiState.total = d.total || 0;
+  var box = $("gemOrders");
+  var rows = d.orders || [];
+  if (!rows.length){
+    box.innerHTML = '<div class="sub" style="color:var(--muted)">مفيش طلبات بالحالة دي.</div>';
+  } else {
+    var h = "";
+    rows.forEach(function(o){
+      h += '<div class="row" style="align-items:flex-start;"><div style="flex:1;"><b>' + esc(o.email || "") + "</b>";
+      h += '<div class="sub" style="color:var(--muted); font-size:12px;">' + esc(geminiOrderWho(o)) + " · " + esc(geminiStatusLabel(o.status)) + (o.task_id ? " · مهمة #" + esc(String(o.task_id)) : "") + (o.manual ? " · يدوي" : "") + " · " + esc(fmtGemTs(o.ts)) + "</div></div></div>";
+    });
+    box.innerHTML = h;
+  }
+  $("gemPrevBtn").disabled = geminiState.offset <= 0;
+  $("gemNextBtn").disabled = geminiState.offset + geminiState.limit >= geminiState.total;
+}
+function geminiSendAction(oid, action){
+  var msg = $("gemMsg");
+  msg.innerHTML = '<div class="msg">بيتنفّذ عند البوت…</div>';
+  api("/control/bot-gemini-action", { method: "POST", body: { action: action, order_id: oid } }).then(function(d){
+    pollGeminiAction(d.command_id, 0);
+  }).catch(function(e){
+    msg.innerHTML = '<div class="msg err">' + esc(errText(e, "gemini")) + "</div>";
+    loadGeminiOrders(geminiState.offset);
+  });
+}
+function pollGeminiAction(cid, tries){
+  api("/control/bot-gemini-action-status?id=" + encodeURIComponent(cid)).then(function(d){
+    var msg = $("gemMsg");
+    if (d.done){
+      var r = d.result || {};
+      if (r.ok){
+        msg.innerHTML = '<div class="msg ok">اتنفّذ — حالة الطلب دلوقتي: ' + esc(geminiStatusLabel(r.status_after)) + (r.task_id ? " · مهمة #" + esc(String(r.task_id)) : "") + "</div>";
+      } else {
+        msg.innerHTML = '<div class="msg err">الأمر وصل للبوت بس الطلب ما اتحرّكش (' + esc(r.detail || "") + ") — القائمة اتحدّثت، شوف حالته دلوقتي.</div>";
+      }
+      loadGeminiOrders(geminiState.offset);
+      return;
+    }
+    if (tries < 20){ setTimeout(function(){ pollGeminiAction(cid, tries + 1); }, 3000); }
+    else {
+      msg.innerHTML = '<div class="msg err">الأمر لسه بيتنفّذ عند البوت — حدّث القائمة بعد شوية.</div>';
+      loadGeminiOrders(geminiState.offset);
+    }
+  }).catch(function(e){
+    $("gemMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "gemini")) + "</div>";
   });
 }
 

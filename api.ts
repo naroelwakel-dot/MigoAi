@@ -79,6 +79,10 @@ import {
   handleControlSuppliersRequest,
 } from "./control/suppliers.ts";
 import {
+  type ControlGeminiDeps,
+  handleControlGeminiRequest,
+} from "./control/gemini.ts";
+import {
   type ControlPartnersDeps,
   handleControlPartnersRequest,
 } from "./control/partners.ts";
@@ -593,6 +597,21 @@ function getControlSuppliersDeps(): ControlSuppliersDeps {
     logError,
   };
   return _controlSuppliersDeps;
+}
+
+let _controlGeminiDeps: ControlGeminiDeps | null = null;
+function getControlGeminiDeps(): ControlGeminiDeps {
+  if (_controlGeminiDeps) return _controlGeminiDeps;
+  _controlGeminiDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlGeminiDeps;
 }
 
 // ---------------------------------------------------------------------------
@@ -2640,6 +2659,11 @@ Deno.serve(async (req: Request) => {
         getControlSuppliersDeps(),
       );
       if (suppliersRes) return suppliersRes;
+      const geminiRes = await handleControlGeminiRequest(
+        req,
+        getControlGeminiDeps(),
+      );
+      if (geminiRes) return geminiRes;
       const partnersRes = await handleControlPartnersRequest(
         req,
         getControlPartnersDeps(),
