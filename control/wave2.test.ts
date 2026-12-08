@@ -76,23 +76,23 @@ Deno.test("المزيد: ٣ مجموعات بالترتيب والمحتوى ا�
     ["البيع", "العملاء والمحتوى", "التشغيل والحماية"], "group titles");
   eq(pure.moreScreensFlat().map((s) => s.view), [
     "prices", "catalog", "suppliers", "partners", "coupons", "merchants",
-    "events", "channel", "site", "reviews", "adminUsers", "preview", "visitors",
-    "health", "guards", "gemini", "settings",
-  ], "17 more-screens in plan order");
+    "events", "channel", "page", "site", "reviews", "adminUsers", "preview",
+    "visitors", "health", "guards", "gemini", "settings",
+  ], "18 more-screens in plan order");
   eq(pure.moreScreensFlat().map((s) => s.name), [
     "الأسعار", "الكتالوج", "الموردون", "توريد الشركاء", "الكوبونات", "التجار",
-    "الأحداث", "القناة", "الموقع", "التقييمات", "حسابات الموقع",
+    "الأحداث", "القناة", "رسايل الصفحة", "الموقع", "التقييمات", "حسابات الموقع",
     "شوف كما يراه العميل", "الزوار", "صحة النظام", "الحراس", "بوت جيميني", "إعدادات البوت",
   ], "screen names");
   const covered = new Set(pure.moreScreensFlat().map((s) => s.view));
   ["home", "orders", "customers", "chats"].forEach((v) => covered.add(v));
-  eq(covered.size, 21, "all 21 screens have an explicit place (bar + more)");
+  eq(covered.size, 22, "all 22 screens have an explicit place (bar + more)");
 });
 
 Deno.test("بحث المزيد: بيصفي بأسماء الشاشات بس", () => {
   eq(pure.filterMoreScreens("الأحداث").map((s) => s.view), ["events"], "by name");
   eq(pure.filterMoreScreens("صحة").map((s) => s.view), ["health"], "partial name");
-  eq(pure.filterMoreScreens("").length, 17, "empty = all");
+  eq(pure.filterMoreScreens("").length, 18, "empty = all");
   eq(pure.filterMoreScreens("مش موجود").length, 0, "no match = none");
   ok(html.includes("دور على شاشة") && html.includes('id="moreSearch"'),
     "search field labelled and present");

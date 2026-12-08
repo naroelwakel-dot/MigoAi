@@ -553,6 +553,36 @@
   </section>
 </main>
 
+<main id="pageMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="page">رجوع</button>
+  <div class="msg" id="pageMsg" role="status"></div>
+
+  <section class="card">
+    <h2>حالة متابعة الصفحة</h2>
+    <div class="sub" id="pageSummary" style="color:var(--muted)">بيحمّل حالة الصفحة…</div>
+    <div class="sub" id="pageSyncLine" style="color:var(--muted); font-size:12px; margin-top:4px;"></div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">الشاشة دي للعرض بس — الردود على العملاء بتفضل من متابعة الصفحة بالنصوص المعتمدة من ساهر، وأي سؤال برّه النصوص بيتصعّد هنا وفي مهامي.</div>
+  </section>
+
+  <section class="card">
+    <h2>تصعيدات معلّقة</h2>
+    <div id="pagePending"></div>
+  </section>
+
+  <section class="card">
+    <h2>عملاء التفعيل اليدوي</h2>
+    <div id="pageManual"></div>
+  </section>
+
+  <section class="card">
+    <h2>آخر المحادثات</h2>
+    <div id="pageRecent"></div>
+    <div class="row-actions" style="margin-top:10px;">
+      <button class="btn secondary" id="pageReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <!-- sheet-scroll-fix: 2026-11-25 -->
 <main id="partnersMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="partners">رجوع</button>
@@ -1529,7 +1559,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1546,6 +1576,7 @@ function showView(name){
   $("catalogMain").classList.toggle("hidden", name !== "catalog");
   $("suppliersMain").classList.toggle("hidden", name !== "suppliers");
   $("geminiMain").classList.toggle("hidden", name !== "gemini");
+  $("pageMain").classList.toggle("hidden", name !== "page");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
   $("settingsMain").classList.toggle("hidden", name !== "settings");
@@ -1563,7 +1594,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1602,6 +1633,11 @@ function refreshVisibleView(){
     if (typeof loadGeminiOrders !== "function") return;
     viewRefreshedAt[name] = now;
     loadGeminiOrders(geminiState.offset || 0);
+  } else if (name === "page") {
+    if (typeof pageState === "undefined" || !pageState.loaded) return;
+    if (typeof loadPageState !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadPageState();
   } else if (name === "settings") {
     if (typeof setState === "undefined" || !setState.loaded) return;
     if (typeof loadSettings !== "function") return;
@@ -1770,7 +1806,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -2053,8 +2089,8 @@ function navEntryOf(view, filters, scroll){
 // من غير أي لمس للصفحة، والاختبارات (control/wave2.test.ts)
 // بتقراها من هنا حرفيًا وبتشغّلها.
 // خريطة «المزيد» الرسمية: ٣ مجموعات بالترتيب ده بالظبط، وكل
-// شاشة من الـ١٧ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
-// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢١
+// شاشة من الـ١٨ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
+// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٢
 // شاشة كلهم ليهم مكان صريح.
 var MORE_GROUPS = [
   { title: "البيع", screens: [
@@ -2062,7 +2098,7 @@ var MORE_GROUPS = [
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والمحتوى", screens: [
-    ["events", "الأحداث"], ["channel", "القناة"], ["site", "الموقع"],
+    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["site", "الموقع"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
@@ -2419,7 +2455,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1
+  gemini: 1, page: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -6333,6 +6369,105 @@ function pollGeminiAction(cid, tries){
   }).catch(function(e){
     $("gemMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "gemini")) + "</div>";
   });
+}
+
+// ---------------- رسايل الصفحة (مرحلة الربط ٣) ----------------
+var pageState = { loaded: false };
+/*PURE-PAGE-BEGIN*/
+var PAGE_MANUAL_STATUS = {
+  submitted: "اترفع للتفعيل",
+  ready: "جاهز للرفع",
+  paid: "الدفع اتأكد — بيكمل بياناته",
+  collecting: "بيجمع بياناته",
+  started: "بدأ المسار اليدوي"
+};
+function pageManualStatusLabel(s){
+  return PAGE_MANUAL_STATUS[s] || "بدأ المسار اليدوي";
+}
+function pageCountsLine(c){
+  if (!c) return "—";
+  return "محادثات اتعاملت: " + (c.conversations || 0) +
+    " · تعليقات اتعاملت: " + (c.comments || 0) +
+    " · عملاء تفعيل يدوي: " + (c.manual || 0) +
+    " · تصعيدات معلّقة: " + (c.pending || 0);
+}
+/*PURE-PAGE-END*/
+function ensurePageLoaded(){
+  if (pageState.loaded) return;
+  pageState.loaded = true;
+  $("pageReloadBtn").addEventListener("click", function(){ loadPageState(); });
+  loadPageState();
+}
+function fmtPageTs(ts){
+  if (!ts) return "—";
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) return String(ts);
+  return d.toLocaleString("ar-EG");
+}
+function loadPageState(){
+  api("/control/bot-page-state").then(function(d){
+    renderPage(d);
+  }).catch(function(e){
+    $("pageSummary").textContent = "حالة الصفحة مش متاحة: " + errText(e, "page");
+  });
+}
+function renderPage(d){
+  var msg = $("pageMsg");
+  msg.className = "msg";
+  msg.textContent = "";
+  if (!d.synced){
+    $("pageSummary").textContent = "لسه مفيش نسخة متزامنة من حالة الصفحة على الخادم.";
+    $("pageSyncLine").textContent = "";
+    $("pagePending").innerHTML = "";
+    $("pageManual").innerHTML = "";
+    $("pageRecent").innerHTML = "";
+    return;
+  }
+  $("pageSummary").textContent = pageCountsLine(d.counts);
+  $("pageSyncLine").textContent = d.updated_at
+    ? "آخر تحديث للحالة: " + new Date(d.updated_at * 1000).toLocaleString("ar-EG")
+    : "";
+  var pend = d.pending || [];
+  if (!pend.length){
+    $("pagePending").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش تصعيدات معلّقة.</div>';
+  } else {
+    var h = "";
+    pend.forEach(function(p){
+      h += '<div class="row"><div style="flex:1;"><strong>' + esc(p.customer || p.name || "—") + "</strong>";
+      h += '<div class="sub">' + esc(p.message || p.text || "") + "</div>";
+      h += '<div class="sub" style="color:var(--muted)">' + fmtPageTs(p.at || p.timestamp || p.ts) +
+        (p.has_approved_reply ? " · الرد المعتمد جاهز وهيتبعت في الجولة الجاية" : " · مستني رد ساهر") + "</div>";
+      h += "</div></div>";
+    });
+    $("pagePending").innerHTML = h;
+  }
+  var man = d.manual || [];
+  if (!man.length){
+    $("pageManual").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش عملاء تفعيل يدوي.</div>';
+  } else {
+    var h2 = "";
+    man.forEach(function(m){
+      h2 += '<div class="row"><div style="flex:1;"><strong>' + esc(m.name) + "</strong>";
+      h2 += '<div class="sub">' + esc(pageManualStatusLabel(m.status)) +
+        (m.already_submitted ? " · مهمة " + esc(m.already_submitted) : "") + "</div>";
+      h2 += '<div class="sub" style="color:var(--muted)">' + esc(m.action || "") + " · " + fmtPageTs(m.at) + "</div>";
+      h2 += "</div></div>";
+    });
+    $("pageManual").innerHTML = h2;
+  }
+  var rec = d.recent || [];
+  if (!rec.length){
+    $("pageRecent").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش محادثات.</div>';
+  } else {
+    var h3 = "";
+    rec.forEach(function(r){
+      h3 += '<div class="row"><div style="flex:1;"><strong>' + esc(r.name) + "</strong>" +
+        (r.manual ? ' <span class="sub">(يدوي)</span>' : "");
+      h3 += '<div class="sub" style="color:var(--muted)">' + esc(r.action || "") + " · " + fmtPageTs(r.at) + "</div>";
+      h3 += "</div></div>";
+    });
+    $("pageRecent").innerHTML = h3;
+  }
 }
 
 // ---------------- سجل الموردين ----------------
