@@ -569,6 +569,11 @@
   </section>
 
   <section class="card">
+    <h2>ميتا والصفحة</h2>
+    <div id="pageMeta"></div>
+  </section>
+
+  <section class="card">
     <h2>تصعيدات معلّقة</h2>
     <div id="pagePending"></div>
   </section>
@@ -595,6 +600,11 @@
     <h2>مكتب الدفع وP2P</h2>
     <div class="sub" id="paySummary" style="color:var(--muted)">بيحمّل بيانات الدفع…</div>
     <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">التحرير من هنا بيتنفّذ عند بوت التحكم بنفس قواعد الأمان: إعادة قراءة الطلب، تحرير من حالة مدفوع فقط، وتأكيد بعد التحرير. والتحرير التلقائي تحت ٣٠٠ جنيه بالمطابقة المؤكدة شغال من المطابِق زي ما هو.</div>
+  </section>
+
+  <section class="card">
+    <h2>أرصدة المنصات</h2>
+    <div id="payBalances"></div>
   </section>
 
   <section class="card">
@@ -646,6 +656,11 @@
       <button class="btn secondary" id="srvReloadBtn" type="button">تحديث</button>
     </div>
   </section>
+
+  <section class="card">
+    <h2>Cloudflare — migoai.shop</h2>
+    <div id="srvCloudflare"></div>
+  </section>
 </main>
 
 <main id="fleetMain" class="hidden">
@@ -690,26 +705,6 @@
   <section class="card">
     <h2>كورسيرا للأعمال</h2>
     <div id="connCoursera"></div>
-  </section>
-
-  <section class="card">
-    <h2>ميتا والصفحة</h2>
-    <div id="connMeta"></div>
-  </section>
-
-  <section class="card">
-    <h2>أرصدة المنصات</h2>
-    <div id="connBalances"></div>
-  </section>
-
-  <section class="card">
-    <h2>Cloudflare — migoai.shop</h2>
-    <div id="connCloudflare"></div>
-  </section>
-
-  <section class="card">
-    <h2>يوتيوب</h2>
-    <div id="connYoutube"></div>
     <div class="row-actions" style="margin-top:10px;">
       <button class="btn secondary" id="connReloadBtn" type="button">تحديث</button>
     </div>
@@ -970,6 +965,11 @@
     <div class="sub" style="color:var(--muted); font-size:12px;">المسودات والمجدولات تقدر تعدّلها أو تحذفها قبل ما تتنشر. المنشور اللي اتنشر فعلًا تقدر تعدّل نصه، أو تحذفه من القناة نفسها.</div>
     <div id="chnList" style="margin-top:8px;"></div>
     <button class="btn secondary" id="chnReloadBtn" type="button" style="margin-top:12px;">تحديث</button>
+  </section>
+
+  <section class="card">
+    <h2>يوتيوب</h2>
+    <div id="chnYoutube"></div>
   </section>
 </main>
 
@@ -2262,11 +2262,14 @@ var MORE_GROUPS = [
     ["prices", "الأسعار"], ["catalog", "الكتالوج"], ["suppliers", "الموردون"],
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
-  { title: "العملاء والمحتوى", screens: [
-    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["servers", "السيرفرات"], ["connect", "البريد والملفات"], ["site", "الموقع"],
+  { title: "العملاء والقنوات", screens: [
+    ["page", "رسايل الصفحة"], ["channel", "القناة"], ["events", "الأحداث"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
-  { title: "التشغيل والحماية", screens: [
+  { title: "الفلوس", screens: [
+    ["payments", "الدفع"] ] },
+  { title: "التشغيل والبنية", screens: [
+    ["servers", "السيرفرات"], ["site", "الموقع"], ["connect", "البريد والملفات"],
     ["health", "صحة النظام"], ["guards", "الحراس"], ["fleet", "المتابعات"], ["gemini", "بوت جيميني"],
     ["settings", "إعدادات البوت"] ] }
 ];
@@ -6781,6 +6784,7 @@ function loadPageState(){
   }).catch(function(e){
     $("pageSummary").textContent = "حالة الصفحة مش متاحة: " + errText(e, "page");
   });
+  mountConnectSection("pageMeta", metaHtml, "بيانات ميتا مش في اللقطة لسه.");
 }
 function renderPage(d){
   var msg = $("pageMsg");
@@ -6893,6 +6897,7 @@ function loadPayments(){
   }).catch(function(e){
     $("paySummary").textContent = "بيانات الدفع مش متاحة: " + errText(e, "payments");
   });
+  mountConnectSection("payBalances", balancesHtml, "الأرصدة مش في اللقطة لسه.");
 }
 function renderPayments(d){
   var msg = $("payMsg");
@@ -7151,6 +7156,7 @@ function loadServers(){
   }).catch(function(e){
     $("srvSummary").textContent = "حالة السيرفرات مش متاحة: " + errText(e, "servers");
   });
+  mountConnectSection("srvCloudflare", cloudflareHtml, "بيانات Cloudflare مش في اللقطة لسه.");
 }
 function srvServiceRows(serverKey, services){
   if (!services || !services.length)
@@ -7591,18 +7597,18 @@ function partnerWhenText(iso){
 function ensurePartnersLoaded(){
   if (partnersState.loaded) return;
   partnersState.loaded = true;
-  loadServers();
+  loadPartnerServers();
   loadPartners();
 }
 
 // ---------------- حالة السيرفرات ----------------
-function loadServers(){
+function loadPartnerServers(){
   var gen = ++serversState.gen;
   api("/control/servers").then(function(d){
     if (gen !== serversState.gen) return;
     serversState.servers = Array.isArray(d.servers) ? d.servers : [];
     serversState.loaded = true;
-    renderServers();
+    renderPartnerServers();
   }).catch(function(){
     if (gen !== serversState.gen) return;
     $("serversBody").innerHTML = '<div class="sub" style="color:var(--red)">تعذر جلب البيانات — حالة السيرفرات مش متاحة دلوقتي.</div>';
@@ -7615,7 +7621,7 @@ function serverBadgeHtml(status){
   if (status === "down") return '<span class="badge" style="border-color:var(--red); color:#FFD7D5;">' + t + "</span>";
   return '<span class="badge mut">' + t + "</span>";
 }
-function renderServers(){
+function renderPartnerServers(){
   var box = $("serversBody");
   if (!serversState.servers.length){
     box.innerHTML = '<div class="empty">مفيش بيانات سيرفرات دلوقتي.</div>';
@@ -10442,6 +10448,7 @@ function loadChannel(){
   hideChannelMsg();
   draftCheckChannel();
   ensureChannelProducts();
+  mountConnectSection("chnYoutube", youtubeHtml, "بيانات يوتيوب مش في اللقطة لسه.");
   api("/control/bot-channel-queue").then(function(d){
     channelState.items = channelItemsOf(d);
     channelState.listFailed = false;
@@ -13303,7 +13310,9 @@ function renderConnect(d){
   }
   $("connCoursera").innerHTML = ch ||
     '<div class="sub" style="color:var(--muted)">بيانات كورسيرا مش في اللقطة لسه.</div>';
-  var mt = d.meta || {};
+}
+function metaHtml(d){
+  var mt = (d || {}).meta || {};
   var th = "";
   if (mt.page || mt.support_case){
     if (mt.page){
@@ -13325,9 +13334,10 @@ function renderConnect(d){
     th += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">آخر فحص موثّق: ' +
       esc(mt.checked_at || "—") + " — بتتحدّث بعد كل فحص للصفحة.</div>";
   }
-  $("connMeta").innerHTML = th ||
-    '<div class="sub" style="color:var(--muted)">بيانات ميتا مش في اللقطة لسه.</div>';
-  var bal = d.balances || {};
+  return th;
+}
+function balancesHtml(d){
+  var bal = (d || {}).balances || {};
   var bh = "";
   [["binance", "Binance"], ["binance_personal", "Binance"],
    ["bybit", "Bybit"]].forEach(function(pair){
@@ -13346,9 +13356,10 @@ function renderConnect(d){
     if (assets)
       bh += '<div class="sub" dir="ltr" style="text-align:left; color:var(--muted)">' + esc(assets) + "</div>";
   });
-  $("connBalances").innerHTML = bh ||
-    '<div class="sub" style="color:var(--muted)">الأرصدة مش في اللقطة لسه.</div>';
-  var cf = d.cloudflare || {};
+  return bh;
+}
+function cloudflareHtml(d){
+  var cf = (d || {}).cloudflare || {};
   var fh = "";
   if (cf.zone){
     fh += '<div class="kv"><span>النطاق</span><span>' + esc(cf.zone) + "</span></div>";
@@ -13356,9 +13367,10 @@ function renderConnect(d){
     fh += '<div class="kv"><span>SSL</span><span>' + esc(cf.ssl || "") + "</span></div>";
     fh += '<div class="kv"><span>سجلات DNS</span><span>' + (cf.dns_records != null ? cf.dns_records : "—") + " (" + (cf.proxied != null ? cf.proxied : "—") + " عبر البروكسي)</span></div>";
   }
-  $("connCloudflare").innerHTML = fh ||
-    '<div class="sub" style="color:var(--muted)">بيانات Cloudflare مش في اللقطة لسه.</div>';
-  var yt = d.youtube || {};
+  return fh;
+}
+function youtubeHtml(d){
+  var yt = (d || {}).youtube || {};
   var yh = "";
   if (yt.state){
     yh += '<div class="kv"><span>الحالة</span><span>' + esc(yt.state) + "</span></div>";
@@ -13366,8 +13378,18 @@ function renderConnect(d){
       yh += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">' + esc(yt.note) + "</div>";
     yh += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">آخر فحص: ' + esc(yt.checked_at || "—") + "</div>";
   }
-  $("connYoutube").innerHTML = yh ||
-    '<div class="sub" style="color:var(--muted)">بيانات يوتيوب مش في اللقطة لسه.</div>';
+  return yh;
+}
+function mountConnectSection(elId, builder, emptyText){
+  api("/control/bot-connect").then(function(d){
+    var el = $(elId);
+    if (el) el.innerHTML = builder(d) ||
+      '<div class="sub" style="color:var(--muted)">' + emptyText + "</div>";
+  }).catch(function(){
+    var el = $(elId);
+    if (el) el.innerHTML =
+      '<div class="sub" style="color:var(--muted)">' + emptyText + "</div>";
+  });
 }
 $("connReloadBtn").addEventListener("click", loadConnect);
 

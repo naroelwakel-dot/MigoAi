@@ -71,18 +71,18 @@ Deno.test("الأحداث: اختصار ثابت أعلى مهامي + وصلة 
 });
 
 // ---------- بند ٢: خريطة المزيد ----------
-Deno.test("المزيد: ٣ مجموعات بالترتيب والمحتوى المضبوطين في الخطة", () => {
+Deno.test("المزيد: ٤ مجموعات بالترتيب والمحتوى المضبوطين في الخطة", () => {
   eq(pure.MORE_GROUPS.map((g) => g.title),
-    ["البيع", "العملاء والمحتوى", "التشغيل والحماية"], "group titles");
+    ["البيع", "العملاء والقنوات", "الفلوس", "التشغيل والبنية"], "group titles");
   eq(pure.moreScreensFlat().map((s) => s.view), [
     "prices", "catalog", "suppliers", "partners", "coupons", "merchants",
-    "events", "channel", "page", "payments", "servers", "connect", "site", "reviews", "adminUsers", "preview",
-    "visitors", "health", "guards", "fleet", "gemini", "settings",
+    "page", "channel", "events", "reviews", "adminUsers", "preview",
+    "visitors", "payments", "servers", "site", "connect", "health", "guards", "fleet", "gemini", "settings",
   ], "22 more-screens in plan order");
   eq(pure.moreScreensFlat().map((s) => s.name), [
     "الأسعار", "الكتالوج", "الموردون", "توريد الشركاء", "الكوبونات", "التجار",
-    "الأحداث", "القناة", "رسايل الصفحة", "الدفع", "السيرفرات", "البريد والملفات", "الموقع", "التقييمات", "حسابات الموقع",
-    "شوف كما يراه العميل", "الزوار", "صحة النظام", "الحراس", "المتابعات", "بوت جيميني", "إعدادات البوت",
+    "رسايل الصفحة", "القناة", "الأحداث", "التقييمات", "حسابات الموقع",
+    "شوف كما يراه العميل", "الزوار", "الدفع", "السيرفرات", "الموقع", "البريد والملفات", "صحة النظام", "الحراس", "المتابعات", "بوت جيميني", "إعدادات البوت",
   ], "screen names");
   const covered = new Set(pure.moreScreensFlat().map((s) => s.view));
   ["home", "orders", "customers", "chats"].forEach((v) => covered.add(v));
