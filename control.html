@@ -618,7 +618,7 @@
   <section class="card">
     <h2>السيرفرات</h2>
     <div class="sub" id="srvSummary" style="color:var(--muted)">بيحمّل حالة السيرفرات…</div>
-    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">إعادة تشغيل أي خدمة من هنا بتتنفّذ على السيرفر نفسه وبتتأكد حالتها بعدها. خدمات برافو بتتحدث من لقطة مزامنة كل ٥ دقائق، وأوامرها بتتنفّذ مع أقرب مزامنة.</div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">إعادة تشغيل أي خدمة من هنا بتتنفّذ على السيرفر نفسه وبتتأكد حالتها بعدها. خدمات برافو بتتحدث مباشرة عن طريق وكيل شغال على السيرفر نفسه (كل أقل من دقيقة)، وأوامرها بتتنفّذ خلال ثواني.</div>
   </section>
 
   <section class="card">
@@ -6992,6 +6992,11 @@ function srvAgeLabel(ageS){
   if (ageS < 90) return "لقطة حديثة (أقل من دقيقتين)";
   return "اللقطة من " + Math.round(ageS / 60) + " دقيقة";
 }
+function srvLiveLabel(ageS){
+  if (ageS == null) return "حي دلوقتي";
+  if (ageS < 90) return "حي — آخر تحديث من ثواني";
+  return "حي — آخر تحديث من " + Math.round(ageS / 60) + " دقيقة";
+}
 /*PURE-SERVERS-END*/
 function ensureServersLoaded(){
   if (srvState.loaded) return;
@@ -7039,7 +7044,7 @@ function renderServers(d){
   $("srvAlphaFacts").textContent = srvFactsLine(alpha);
   $("srvAlphaList").innerHTML = srvServiceRows("alpha", alpha.services);
   $("srvBravoFacts").textContent = srvFactsLine(bravo.host) + " · " +
-    (bravo.snapshot ? srvAgeLabel(bravo.age_s) : "مفيش لقطة مزامنة لسه");
+    (bravo.live ? srvLiveLabel(bravo.age_s) : (bravo.snapshot ? srvAgeLabel(bravo.age_s) : "مفيش لقطة مزامنة لسه"));
   $("srvBravoList").innerHTML = srvServiceRows("bravo", bravo.services);
   var inst = d.instances || [];
   if (!inst.length){

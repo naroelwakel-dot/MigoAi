@@ -926,7 +926,8 @@ export async function handleControlWave3Request(
         const bravo = (body.bravo || {}) as Record<string, unknown>;
         const age = Number(bravo.age_s);
         if (
-          bravo.snapshot === true && Number.isFinite(age) && age < 1200
+          (bravo.snapshot === true || bravo.live === true) &&
+          Number.isFinite(age) && age < 1200
         ) {
           for (const s of arrOf(bravo, ["services"])) {
             const st = strOf(s.active);
