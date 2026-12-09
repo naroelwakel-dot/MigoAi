@@ -694,6 +694,21 @@
   <section class="card">
     <h2>ميتا والصفحة</h2>
     <div id="connMeta"></div>
+  </section>
+
+  <section class="card">
+    <h2>أرصدة المنصات</h2>
+    <div id="connBalances"></div>
+  </section>
+
+  <section class="card">
+    <h2>Cloudflare — migoai.shop</h2>
+    <div id="connCloudflare"></div>
+  </section>
+
+  <section class="card">
+    <h2>يوتيوب</h2>
+    <div id="connYoutube"></div>
     <div class="row-actions" style="margin-top:10px;">
       <button class="btn secondary" id="connReloadBtn" type="button">تحديث</button>
     </div>
@@ -13268,6 +13283,47 @@ function renderConnect(d){
   }
   $("connMeta").innerHTML = th ||
     '<div class="sub" style="color:var(--muted)">بيانات ميتا مش في اللقطة لسه.</div>';
+  var bal = d.balances || {};
+  var bh = "";
+  [["binance", "Binance"], ["binance_personal", "Binance"],
+   ["bybit", "Bybit"]].forEach(function(pair){
+    var e = bal[pair[0]];
+    if (!e) return;
+    var label = pair[1] + (e.account ? " — " + e.account : "");
+    if (e.error){
+      bh += '<div class="kv"><span>' + esc(label) + '</span><span>تعذّرت القراءة</span></div>';
+      return;
+    }
+    var assets = (e.assets || []).map(function(a){
+      return a.asset + " " + a.amount;
+    }).join(" · ");
+    bh += '<div class="kv"><span>' + esc(label) + '</span><span>' +
+      (e.total_usdt != null ? "$" + e.total_usdt : "—") + "</span></div>";
+    if (assets)
+      bh += '<div class="sub" dir="ltr" style="text-align:left; color:var(--muted)">' + esc(assets) + "</div>";
+  });
+  $("connBalances").innerHTML = bh ||
+    '<div class="sub" style="color:var(--muted)">الأرصدة مش في اللقطة لسه.</div>';
+  var cf = d.cloudflare || {};
+  var fh = "";
+  if (cf.zone){
+    fh += '<div class="kv"><span>النطاق</span><span>' + esc(cf.zone) + "</span></div>";
+    fh += '<div class="kv"><span>الحالة</span><span>' + esc(cf.status || "") + "</span></div>";
+    fh += '<div class="kv"><span>SSL</span><span>' + esc(cf.ssl || "") + "</span></div>";
+    fh += '<div class="kv"><span>سجلات DNS</span><span>' + (cf.dns_records != null ? cf.dns_records : "—") + " (" + (cf.proxied != null ? cf.proxied : "—") + " عبر البروكسي)</span></div>";
+  }
+  $("connCloudflare").innerHTML = fh ||
+    '<div class="sub" style="color:var(--muted)">بيانات Cloudflare مش في اللقطة لسه.</div>';
+  var yt = d.youtube || {};
+  var yh = "";
+  if (yt.state){
+    yh += '<div class="kv"><span>الحالة</span><span>' + esc(yt.state) + "</span></div>";
+    if (yt.note)
+      yh += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">' + esc(yt.note) + "</div>";
+    yh += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">آخر فحص: ' + esc(yt.checked_at || "—") + "</div>";
+  }
+  $("connYoutube").innerHTML = yh ||
+    '<div class="sub" style="color:var(--muted)">بيانات يوتيوب مش في اللقطة لسه.</div>';
 }
 $("connReloadBtn").addEventListener("click", loadConnect);
 
