@@ -607,6 +607,37 @@
   </section>
 </main>
 
+<main id="serversMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="servers">رجوع</button>
+  <div class="msg" id="srvMsg" role="status"></div>
+
+  <section class="card">
+    <h2>السيرفرات</h2>
+    <div class="sub" id="srvSummary" style="color:var(--muted)">بيحمّل حالة السيرفرات…</div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">إعادة تشغيل أي خدمة من هنا بتتنفّذ على السيرفر نفسه وبتتأكد حالتها بعدها. خدمات برافو بتتحدث من لقطة مزامنة كل ٥ دقائق، وأوامرها بتتنفّذ مع أقرب مزامنة.</div>
+  </section>
+
+  <section class="card">
+    <h2>ألفا — سيرفر الإنتاج الرئيسي</h2>
+    <div class="sub" id="srvAlphaFacts" style="color:var(--muted)">—</div>
+    <div id="srvAlphaList"></div>
+  </section>
+
+  <section class="card">
+    <h2>برافو ٢ — سيرفر Core والمحرك الموازي</h2>
+    <div class="sub" id="srvBravoFacts" style="color:var(--muted)">—</div>
+    <div id="srvBravoList"></div>
+  </section>
+
+  <section class="card">
+    <h2>نسخ AWS المعروفة</h2>
+    <div id="srvInstances"></div>
+    <div class="row-actions" style="margin-top:10px;">
+      <button class="btn secondary" id="srvReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <!-- sheet-scroll-fix: 2026-11-25 -->
 <main id="partnersMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="partners">رجوع</button>
@@ -1583,7 +1614,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1602,6 +1633,7 @@ function showView(name){
   $("geminiMain").classList.toggle("hidden", name !== "gemini");
   $("pageMain").classList.toggle("hidden", name !== "page");
   $("paymentsMain").classList.toggle("hidden", name !== "payments");
+  $("serversMain").classList.toggle("hidden", name !== "servers");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
   $("settingsMain").classList.toggle("hidden", name !== "settings");
@@ -1619,7 +1651,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1668,6 +1700,11 @@ function refreshVisibleView(){
     if (typeof loadPayments !== "function") return;
     viewRefreshedAt[name] = now;
     loadPayments();
+  } else if (name === "servers") {
+    if (typeof srvState === "undefined" || !srvState.loaded) return;
+    if (typeof loadServers !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadServers();
   } else if (name === "settings") {
     if (typeof setState === "undefined" || !setState.loaded) return;
     if (typeof loadSettings !== "function") return;
@@ -1836,7 +1873,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -1916,6 +1953,9 @@ function errText(e, ctx){
   if (code === "order_already_complete") return "الطلب ده مكتمل أصلًا.";
   if (code === "order_not_sell") return "التحرير من اللوحة لأوامر البيع بس.";
   if (code === "order_not_found" && ctx === "payments") return "الطلب مش موجود عند Bybit — حدّث القائمة.";
+  if (code === "service_not_allowed") return "الخدمة دي مش في قائمة إعادة التشغيل المسموحة.";
+  if (code === "bad_server") return "السيرفر ده مش معروف.";
+  if (code === "command_failed") return "الأمر ما اتنفّذش — حاول تاني.";
   if (code === "user_not_found") return "الحساب ده مش موجود — يمكن اتحذف. حدّث القائمة.";
   if (code === "self_ban" || code === "last_admin") return (e.data && e.data.reason) || "الحظر ده مرفوض حمايةً من قفل الدخول على الكل.";
   if (code === "invalid_transition") return "تغيير الحالة ده مش مسموح من حالة الطلب الحالية.";
@@ -2123,8 +2163,8 @@ function navEntryOf(view, filters, scroll){
 // من غير أي لمس للصفحة، والاختبارات (control/wave2.test.ts)
 // بتقراها من هنا حرفيًا وبتشغّلها.
 // خريطة «المزيد» الرسمية: ٣ مجموعات بالترتيب ده بالظبط، وكل
-// شاشة من الـ١٩ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
-// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٣
+// شاشة من الـ٢٠ اللي بره الشريط السفلي ليها وصلة صريحة هنا —
+// والشريط نفسه بيغطي مهامي/الطلبات/العملاء/المحادثات، فالـ٢٤
 // شاشة كلهم ليهم مكان صريح.
 var MORE_GROUPS = [
   { title: "البيع", screens: [
@@ -2132,7 +2172,7 @@ var MORE_GROUPS = [
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والمحتوى", screens: [
-    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["site", "الموقع"],
+    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["servers", "السيرفرات"], ["site", "الموقع"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
@@ -2489,7 +2529,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1, payments: 1
+  gemini: 1, page: 1, payments: 1, servers: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -6724,6 +6764,153 @@ function pollPayAction(cid, tries){
     }
   }).catch(function(e){
     $("payMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "payments")) + "</div>";
+  });
+}
+
+// ---------------- السيرفرات (مرحلة الربط ٥) ----------------
+var srvState = { loaded: false };
+/*PURE-SERVERS-BEGIN*/
+function srvStateLabel(active){
+  if (active === "active") return "شغالة";
+  if (active === "inactive") return "واقفة";
+  if (active === "failed") return "فاصلة";
+  return "غير معروفة";
+}
+function srvUptimeLabel(uptimeS){
+  if (uptimeS == null) return "—";
+  var d = Math.floor(uptimeS / 86400);
+  var h = Math.floor((uptimeS % 86400) / 3600);
+  if (d > 0) return d + " يوم و" + h + " ساعة";
+  var m = Math.floor((uptimeS % 3600) / 60);
+  return h + " ساعة و" + m + " دقيقة";
+}
+function srvFactsLine(host){
+  if (!host) return "—";
+  return "شغال من " + srvUptimeLabel(host.uptime_s) +
+    " · الحمل " + (host.load1 != null ? host.load1 : "—") +
+    " · القرص " + (host.disk_used_pct != null ? host.disk_used_pct + "%" : "—") +
+    " · الذاكرة " + (host.mem_used_pct != null ? host.mem_used_pct + "%" : "—");
+}
+function srvAgeLabel(ageS){
+  if (ageS == null) return "مفيش لقطة مزامنة لسه";
+  if (ageS < 90) return "لقطة حديثة (أقل من دقيقتين)";
+  return "اللقطة من " + Math.round(ageS / 60) + " دقيقة";
+}
+/*PURE-SERVERS-END*/
+function ensureServersLoaded(){
+  if (srvState.loaded) return;
+  srvState.loaded = true;
+  $("srvReloadBtn").addEventListener("click", function(){ loadServers(); });
+  loadServers();
+}
+function loadServers(){
+  api("/control/bot-servers").then(function(d){
+    renderServers(d);
+  }).catch(function(e){
+    $("srvSummary").textContent = "حالة السيرفرات مش متاحة: " + errText(e, "servers");
+  });
+}
+function srvServiceRows(serverKey, services){
+  if (!services || !services.length)
+    return '<div class="sub" style="color:var(--muted)">مفيش بيانات خدمات.</div>';
+  var h = "";
+  services.forEach(function(svc){
+    var on = svc.active === "active";
+    h += '<div class="row"><div style="flex:1;"><strong dir="ltr" style="text-align:left; display:inline-block;">' +
+      esc(svc.name) + '</strong> <span style="color:' +
+      (on ? "var(--green, #2e7d32)" : "var(--red)") + ';">' +
+      esc(srvStateLabel(svc.active)) + "</span>";
+    h += '<div class="sub">' + esc(svc.role || "") + "</div>";
+    if (svc.since)
+      h += '<div class="sub" style="color:var(--muted)">من ' + esc(svc.since) + "</div>";
+    h += "</div>";
+    h += '<button class="btn secondary" type="button" data-srv-restart="' +
+      serverKey + "|" + esc(svc.name) + '">إعادة تشغيل</button>';
+    h += "</div>";
+  });
+  return h;
+}
+function renderServers(d){
+  var msg = $("srvMsg");
+  msg.className = "msg";
+  msg.textContent = "";
+  var alpha = d.alpha || {};
+  var bravo = d.bravo || {};
+  var aCount = (alpha.services || []).filter(function(s){ return s.active === "active"; }).length;
+  var bCount = (bravo.services || []).filter(function(s){ return s.active === "active"; }).length;
+  $("srvSummary").textContent = "ألفا: " + aCount + "/" + ((alpha.services || []).length) +
+    " خدمة شغالة · برافو: " + bCount + "/" + ((bravo.services || []).length) + " خدمة شغالة";
+  $("srvAlphaFacts").textContent = srvFactsLine(alpha);
+  $("srvAlphaList").innerHTML = srvServiceRows("alpha", alpha.services);
+  $("srvBravoFacts").textContent = srvFactsLine(bravo.host) + " · " +
+    (bravo.snapshot ? srvAgeLabel(bravo.age_s) : "مفيش لقطة مزامنة لسه");
+  $("srvBravoList").innerHTML = srvServiceRows("bravo", bravo.services);
+  var inst = d.instances || [];
+  if (!inst.length){
+    $("srvInstances").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش نسخ معروفة.</div>';
+  } else {
+    var h = "";
+    inst.forEach(function(x){
+      h += '<div class="row"><div style="flex:1;"><strong>' + esc(x.name) + "</strong>";
+      h += '<div class="sub" dir="ltr" style="text-align:left;">' + esc(x.id) + " · " + esc(x.region) + "</div>";
+      h += '<div class="sub" style="color:var(--muted)">' + esc(x.state) + "</div>";
+      h += "</div></div>";
+    });
+    h += '<div class="sub" style="color:var(--muted); margin-top:6px;">حالات النسخ دي آخر حالة معروفة بتاريخ ' +
+      esc(d.instances_as_of || "—") + " — مش قراءة حية.</div>";
+    $("srvInstances").innerHTML = h;
+  }
+  var btns = document.querySelectorAll("[data-srv-restart]");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){ srvRestartClick(this); });
+  }
+}
+function srvRestartClick(btn){
+  if (btn.getAttribute("data-step") !== "2"){
+    btn.setAttribute("data-step", "2");
+    btn.textContent = "متأكد؟ أعِد التشغيل";
+    setTimeout(function(){
+      if (btn.getAttribute("data-step") === "2"){
+        btn.setAttribute("data-step", "1");
+        btn.textContent = "إعادة تشغيل";
+      }
+    }, 4000);
+    return;
+  }
+  var parts = (btn.getAttribute("data-srv-restart") || "").split("|");
+  var server = parts[0], service = parts[1];
+  btn.disabled = true;
+  btn.textContent = "بيتبعت الأمر…";
+  var msg = $("srvMsg");
+  msg.innerHTML = '<div class="msg">بيتنفّذ الأمر على السيرفر…</div>';
+  api("/control/bot-server-action", { method: "POST", body: { action: "restart", server: server, service: service } }).then(function(d){
+    pollSrvAction(d.command_id, 0, server);
+  }).catch(function(e){
+    msg.innerHTML = '<div class="msg err">' + esc(errText(e, "servers")) + "</div>";
+    loadServers();
+  });
+}
+function pollSrvAction(cid, tries, server){
+  api("/control/bot-server-action-status?id=" + encodeURIComponent(cid)).then(function(d){
+    var msg = $("srvMsg");
+    if (d.done){
+      var r = d.result || {};
+      if (r.ok){
+        msg.innerHTML = '<div class="msg ok">' + esc(r.detail || "اتنفّذ") + "</div>";
+      } else {
+        msg.innerHTML = '<div class="msg err">' + esc(r.detail || "الأمر ما اتنفّذش") + "</div>";
+      }
+      loadServers();
+      return;
+    }
+    var maxTries = server === "bravo" ? 90 : 20;
+    if (tries < maxTries){ setTimeout(function(){ pollSrvAction(cid, tries + 1, server); }, 4000); }
+    else {
+      msg.innerHTML = '<div class="msg err">الأمر لسه بيتنفّذ — حدّث القائمة بعد شوية.</div>';
+      loadServers();
+    }
+  }).catch(function(e){
+    $("srvMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "servers")) + "</div>";
   });
 }
 

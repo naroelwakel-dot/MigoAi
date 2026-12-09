@@ -22,10 +22,10 @@ Deno.test("التوصيل: أحداث الرجوع مربوطة بمحدّث ا�
   ok(html.includes("refreshVisibleView();"), "showView refreshes on open");
 });
 
-Deno.test("التوصيل: المحدّث بيروح للشاشات الأربع بس وبنفس محمّلاتها", () => {
+Deno.test("التوصيل: المحدّث بيروح للشاشات المربوطة بس وبنفس محمّلاتها", () => {
   const start = html.indexOf("function refreshVisibleView(){");
   ok(start >= 0, "refresher found");
-  const body = html.slice(start, start + 1600);
+  const body = html.slice(start, start + 2600);
   ok(body.includes('name === "visitors"') && body.includes("loadVisitors()"),
     "visitors -> loadVisitors");
   ok(body.includes('name === "suppliers"') && body.includes("loadSuppliers()"),
@@ -34,6 +34,8 @@ Deno.test("التوصيل: المحدّث بيروح للشاشات الأربع
     "settings -> loadSettings");
   ok(body.includes('name === "home"') && body.includes("load();"),
     "home -> load");
+  ok(body.includes('name === "servers"') && body.includes("loadServers()"),
+    "servers -> loadServers");
   ok(body.includes("suppliersState.loaded") && body.includes("setState.loaded"),
     "first open stays with the ensure-loaders");
   ok(body.includes("3000"), "debounce window present");
