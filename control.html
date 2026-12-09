@@ -7210,8 +7210,13 @@ function renderServers(d){
       h += '<div class="sub" style="color:var(--muted)">' + esc(x.state) + "</div>";
       h += "</div></div>";
     });
-    h += '<div class="sub" style="color:var(--muted); margin-top:6px;">حالات النسخ دي آخر حالة معروفة بتاريخ ' +
-      esc(d.instances_as_of || "—") + " — مش قراءة حية.</div>";
+    if (d.instances_live){
+      h += '<div class="sub" style="color:var(--green); margin-top:6px;">قراءة حية من AWS مباشرة · آخر تحديث ' +
+        esc(d.instances_as_of || "—") + "</div>";
+    } else {
+      h += '<div class="sub" style="color:var(--muted); margin-top:6px;">حالات النسخ دي آخر حالة معروفة بتاريخ ' +
+        esc(d.instances_as_of || "—") + " — مش قراءة حية.</div>";
+    }
     $("srvInstances").innerHTML = h;
   }
   var btns = document.querySelectorAll("[data-srv-restart]");
