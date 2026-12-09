@@ -1358,7 +1358,8 @@ async function getJson(url: string, options: RequestInit = {}, ms = 6000): Promi
 // ----------------------------------------------------------------------------
 const SB_URL = Deno.env.get("SUPABASE_URL") ||
   "https://qjlivjzgrqyitqxcdtlk.supabase.co";
-const SB_KEY = "sb_publishable_ezC_W2lpGW88bSbjBRJFfw_reCr3vlw";
+const SB_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ||
+  "sb_publishable_ezC_W2lpGW88bSbjBRJFfw_reCr3vlw";
 function logCall(game: string, provider: string, ok: boolean): void {
   try {
     const key = Deno.env.get("LOG_WRITE_KEY") || "";
