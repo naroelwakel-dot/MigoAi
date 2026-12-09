@@ -37,6 +37,14 @@ export async function handleControlFleetRequest(
       method: "GET",
       botPath: "/api/control/fleet",
     },
+    "/control/bot-fleet-command": {
+      method: "POST",
+      botPath: "/api/control/fleet-command",
+    },
+    "/control/bot-fleet-command-status": {
+      method: "POST",
+      botPath: "/api/control/fleet-command-status",
+    },
   };
   // أطول لاحقة الأول عشان ما يحصلش تطابق جزئي غلط بين مسارين.
   const suffix = Object.keys(BOT_PROXIES)
@@ -75,5 +83,11 @@ export async function handleControlFleetRequest(
   if (route.method === "GET") {
     return await proxyBot("GET", `${route.botPath}${url.search}`);
   }
-  return json({ ok: false, error: "method" }, 405);
+  const parsed = await req.json().catch(() => null);
+  const body = (parsed && typeof parsed === "object" &&
+      !Array.isArray(parsed))
+    ? parsed as Record<string, unknown>
+    : null;
+  if (!body) return json({ ok: false, error: "bad_body" }, 400);
+  return await proxyBot("POST", route.botPath, body);
 }

@@ -659,6 +659,7 @@
 
   <section class="card">
     <h2>المهام المجدولة</h2>
+    <div class="msg" id="fleetMsg" role="status"></div>
     <div id="fleetList"></div>
     <div class="row-actions" style="margin-top:10px;">
       <button class="btn secondary" id="fleetReloadBtn" type="button">تحديث</button>
@@ -7094,12 +7095,55 @@ function renderFleet(d){
   var html = "";
   fleetState.jobs.forEach(function(j){
     var badge = j.enabled ? '<span class="badge ok">شغالة</span>' : '<span class="badge mut">واقفة</span>';
+    var btn = j.enabled
+      ? '<button class="btn secondary" type="button" data-fleet-toggle="disable|' + esc(j.id) + '">إيقاف</button>'
+      : '<button class="btn secondary" type="button" data-fleet-toggle="enable|' + esc(j.id) + '">تشغيل</button>';
     html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border)">'
       + '<div><div>' + esc(j.title || j.id) + '</div>'
       + '<div class="sub" style="color:var(--muted); font-size:12px;">' + esc(fleetSchedText(j)) + "</div></div>"
-      + "<div>" + badge + "</div></div>";
+      + '<div style="display:flex; gap:8px; align-items:center;">' + badge + btn + "</div></div>";
   });
   $("fleetList").innerHTML = html || '<div class="sub" style="color:var(--muted)">مفيش مهام في اللقطة الحالية.</div>';
+  var tbtns = document.querySelectorAll("[data-fleet-toggle]");
+  for (var i = 0; i < tbtns.length; i++){
+    tbtns[i].addEventListener("click", function(){
+      var parts = (this.getAttribute("data-fleet-toggle") || "").split("|");
+      if (parts.length === 2) fleetToggle(parts[1], parts[0], this);
+    });
+  }
+}
+function fleetToggle(jobId, action, btn){
+  btn.disabled = true;
+  api("/control/bot-fleet-command", { method: "POST",
+    body: { job_id: jobId, action: action } }).then(function(d){
+    if (d && d.already){ loadFleet(); return; }
+    if (d && d.command_id){ pollFleetCommand(d.command_id, 0); return; }
+    btn.disabled = false;
+    $("fleetMsg").innerHTML = '<div class="msg err">الأمر ما اتبعتش.</div>';
+  }).catch(function(e){
+    btn.disabled = false;
+    $("fleetMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "fleet")) + "</div>";
+  });
+}
+function pollFleetCommand(cid, tries){
+  api("/control/bot-fleet-command-status", { method: "POST",
+    body: { id: cid } }).then(function(d){
+    if (d && d.done){
+      var r = d.result || {};
+      $("fleetMsg").innerHTML = r.ok
+        ? '<div class="msg ok">' + esc(r.detail || "اتنفّذ") + "</div>"
+        : '<div class="msg err">' + esc(r.detail || "الأمر ما اتنفّذش") + "</div>";
+      loadFleet();
+      return;
+    }
+    if (tries < 40){ setTimeout(function(){ pollFleetCommand(cid, tries + 1); }, 4000); }
+    else {
+      $("fleetMsg").innerHTML = '<div class="msg err">الأمر لسه بيتنفّذ — حدّث القائمة بعد شوية.</div>';
+      loadFleet();
+    }
+  }).catch(function(e){
+    $("fleetMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "fleet")) + "</div>";
+  });
 }
 function loadServers(){
   api("/control/bot-servers").then(function(d){
