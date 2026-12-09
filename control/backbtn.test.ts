@@ -49,7 +49,7 @@ function seg(from: string, to: string): string {
 const SUBS = [
   "prices", "catalog", "suppliers", "partners", "events", "settings", "channel",
   "visitors", "preview", "health", "guards", "reviews", "adminUsers",
-  "coupons", "merchants", "site", "gemini", "page", "payments", "servers", "connect",
+  "coupons", "merchants", "site", "gemini", "page", "payments", "servers", "connect", "fleet",
 ];
 const ROOTS = ["home", "customers", "orders", "chats"];
 

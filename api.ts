@@ -95,6 +95,10 @@ import {
   handleControlServersRequest,
 } from "./control/servers.ts";
 import {
+  type ControlFleetDeps,
+  handleControlFleetRequest,
+} from "./control/fleet.ts";
+import {
   type ControlConnectDeps,
   handleControlConnectRequest,
 } from "./control/connect.ts";
@@ -658,6 +662,21 @@ function getControlServersDeps(): ControlServersDeps {
     logError,
   };
   return _controlServersDeps;
+}
+
+let _controlFleetDeps: ControlFleetDeps | null = null;
+function getControlFleetDeps(): ControlFleetDeps {
+  if (_controlFleetDeps) return _controlFleetDeps;
+  _controlFleetDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlFleetDeps;
 }
 
 let _controlConnectDeps: ControlConnectDeps | null = null;
@@ -2757,6 +2776,11 @@ Deno.serve(async (req: Request) => {
         getControlServersDeps(),
       );
       if (serversRes) return serversRes;
+      const fleetRes = await handleControlFleetRequest(
+        req,
+        getControlFleetDeps(),
+      );
+      if (fleetRes) return fleetRes;
       const connectRes = await handleControlConnectRequest(
         req,
         getControlConnectDeps(),

@@ -642,6 +642,24 @@
   </section>
 </main>
 
+<main id="fleetMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="fleet">رجوع</button>
+
+  <section class="card">
+    <h2>المتابعات</h2>
+    <div class="sub" id="fleetSummary" style="color:var(--muted)">بيحمّل حالة المتابعات…</div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">كل متابعة وحارس شغال حوالين الشغل: الصفحة والطلبات والفلوس والمخزون والسيرفرات. الحالة بتتزامن من جهة التشغيل كل شوية — اللي شغال ملوّن واللي واقف باين.</div>
+  </section>
+
+  <section class="card">
+    <h2>المهام المجدولة</h2>
+    <div id="fleetList"></div>
+    <div class="row-actions" style="margin-top:10px;">
+      <button class="btn secondary" id="fleetReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <main id="connectMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="connect">رجوع</button>
   <div class="msg" id="connMsg" role="status"></div>
@@ -1647,7 +1665,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1667,6 +1685,7 @@ function showView(name){
   $("pageMain").classList.toggle("hidden", name !== "page");
   $("paymentsMain").classList.toggle("hidden", name !== "payments");
   $("serversMain").classList.toggle("hidden", name !== "servers");
+  $("fleetMain").classList.toggle("hidden", name !== "fleet");
   $("connectMain").classList.toggle("hidden", name !== "connect");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
@@ -1685,7 +1704,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1739,6 +1758,11 @@ function refreshVisibleView(){
     if (typeof loadServers !== "function") return;
     viewRefreshedAt[name] = now;
     loadServers();
+  } else if (name === "fleet") {
+    if (typeof fleetState === "undefined" || !fleetState.loaded) return;
+    if (typeof loadFleet !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadFleet();
   } else if (name === "connect") {
     if (typeof connectState === "undefined" || !connectState.loaded) return;
     if (typeof loadConnect !== "function") return;
@@ -1912,7 +1936,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, connect: ensureConnectLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, fleet: ensureFleetLoaded, connect: ensureConnectLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -2216,7 +2240,7 @@ var MORE_GROUPS = [
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
-    ["health", "صحة النظام"], ["guards", "الحراس"], ["gemini", "بوت جيميني"],
+    ["health", "صحة النظام"], ["guards", "الحراس"], ["fleet", "المتابعات"], ["gemini", "بوت جيميني"],
     ["settings", "إعدادات البوت"] ] }
 ];
 function moreScreensFlat(){
@@ -2569,7 +2593,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1
+  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -7003,6 +7027,53 @@ function ensureServersLoaded(){
   srvState.loaded = true;
   $("srvReloadBtn").addEventListener("click", function(){ loadServers(); });
   loadServers();
+}
+
+// ---------------- أسطول المتابعات ----------------
+var fleetState = { loaded: false, jobs: [], gen: 0 };
+function ensureFleetLoaded(){
+  if (fleetState.loaded) return;
+  fleetState.loaded = true;
+  $("fleetReloadBtn").addEventListener("click", function(){ loadFleet(); });
+  loadFleet();
+}
+function fleetSchedText(j){
+  var s = String(j.schedule || "");
+  if (s.indexOf("interval@") === 0) return "كل " + s.slice(9);
+  if (s.indexOf("daily@") === 0) return "يوميًا " + s.slice(6);
+  if (s.indexOf("weekly@") === 0) return "أسبوعيًا " + s.slice(7);
+  if (s.indexOf("runonce@") === 0) return "مرة واحدة " + s.slice(8);
+  return s || "—";
+}
+function loadFleet(){
+  var gen = ++fleetState.gen;
+  api("/control/bot-fleet").then(function(d){
+    if (gen !== fleetState.gen) return;
+    fleetState.jobs = Array.isArray(d.jobs) ? d.jobs : [];
+    fleetState.loaded = true;
+    renderFleet(d);
+  }).catch(function(){
+    if (gen !== fleetState.gen) return;
+    $("fleetList").innerHTML = '<div class="sub" style="color:var(--red)">تعذر جلب البيانات — حالة المتابعات مش متاحة دلوقتي.</div>';
+  });
+}
+function renderFleet(d){
+  var total = (d.total != null) ? d.total : fleetState.jobs.length;
+  var enabled = (d.enabled != null) ? d.enabled : 0;
+  var ageTxt = "";
+  if (d.age_s != null) {
+    ageTxt = d.age_s < 90 ? " · الحالة حديثة" : " · آخر مزامنة من " + Math.round(d.age_s / 60) + " دقيقة";
+  }
+  $("fleetSummary").textContent = "إجمالي المهام: " + fmtNum(total) + " · شغالة: " + fmtNum(enabled) + " · واقفة: " + fmtNum(total - enabled) + ageTxt;
+  var html = "";
+  fleetState.jobs.forEach(function(j){
+    var badge = j.enabled ? '<span class="badge ok">شغالة</span>' : '<span class="badge mut">واقفة</span>';
+    html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border)">'
+      + '<div><div>' + esc(j.title || j.id) + '</div>'
+      + '<div class="sub" style="color:var(--muted); font-size:12px;">' + esc(fleetSchedText(j)) + "</div></div>"
+      + "<div>" + badge + "</div></div>";
+  });
+  $("fleetList").innerHTML = html || '<div class="sub" style="color:var(--muted)">مفيش مهام في اللقطة الحالية.</div>';
 }
 function loadServers(){
   api("/control/bot-servers").then(function(d){
