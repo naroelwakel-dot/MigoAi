@@ -56,6 +56,10 @@ export async function handleControlSuppliersRequest(
       method: "GET",
       botPath: "/api/control/supplier-ledger",
     },
+    "/control/bot-supplier-full": {
+      method: "GET",
+      botPath: "/api/control/supplier-full",
+    },
     "/control/bot-supplier-ledger-add": {
       method: "POST",
       botPath: "/api/control/supplier-ledger-add",

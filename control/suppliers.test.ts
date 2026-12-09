@@ -79,6 +79,7 @@ function req(
 const GET_ROUTES: [string, string][] = [
   ["/control/bot-suppliers", "/api/control/suppliers"],
   ["/control/bot-supplier-products", "/api/control/supplier-products"],
+  ["/control/bot-supplier-full", "/api/control/supplier-full"],
 ];
 const POST_ROUTES: [string, string][] = [
   ["/control/bot-supplier-engine", "/api/control/supplier-engine"],

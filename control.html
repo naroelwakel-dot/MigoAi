@@ -492,6 +492,7 @@
   <button class="btn secondary back view-back-btn" type="button" data-back-from="suppliers">رجوع</button>
   <div class="msg" id="supMsg"></div>
 
+  <div id="supLists">
   <section class="card">
     <h2>الموردون الشغالين في البوت</h2>
     <div class="sub" style="color:var(--muted); font-size:12px;">الموردون المربوطون بالبوت فعليًا: حالتهم وآخر مزامنة وأرصدتهم وروابط منتجاتهم. أسماء المفاتيح المحفوظة بتظهر بس — قيمتها ما بتظهرش أبدًا.</div>
@@ -511,6 +512,9 @@
     <div class="sub" style="color:var(--muted); font-size:12px;">دي مفاتيح مصادر أسعار لقيناها في السجل ومفيش مورد شغال في البوت بنفس المفتاح — يعني أسعار بلا مورد ينفّذها.</div>
     <div id="registryKeysBody" style="margin-top:8px;"></div>
   </section>
+  </div>
+
+  <div id="supFull" class="hidden" style="display:flex; flex-direction:column; gap:16px;"></div>
 </main>
 
 <main id="geminiMain" class="hidden">
@@ -6069,9 +6073,17 @@ function renderEngineList(){
       '<div class="bal"><span class="status-txt ' + (active ? "st-ok" : "st-mut") + '">' +
       (active ? "شغال" : "متوقف") + "</span>" +
       (s.dry_run ? '<small class="status-txt st-pending">وضع التجربة شغال</small>' : "") +
+      '<button class="btn ghost small" type="button" data-sup-full="' +
+      esc(s.slug) + '">الصفحة الكاملة</button>' +
       "</div></div>";
   });
   $("engineList").innerHTML = html;
+  $("engineList").querySelectorAll("[data-sup-full]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      openSupplierFull("provider", btn.getAttribute("data-sup-full"));
+    });
+  });
   $("engineList").querySelectorAll("[data-engine]").forEach(function(row){
     row.addEventListener("click", function(){
       var s = suppliersState.engine.filter(function(x){
@@ -6302,6 +6314,154 @@ function renderSupplierLedger(box, query, addBase){
   }).catch(function(e){
     box.innerHTML = '<div class="msg err">' +
       esc(errText(e, "suppliers")) + "</div>";
+  });
+}
+
+// ---------------- صفحة المورد الموحّدة (مرحلة الربط ٦) ----------------
+var supFullState = { kind: "", key: "", slug: "" };
+/*PURE-SUPFULL-BEGIN*/
+function supFullBalanceText(balance, kind){
+  if (kind === "engine"){
+    if (!balance || typeof balance !== "object") return "قراءة الرصيد فشلت دلوقتي";
+    var minor = Number(balance.balance);
+    if (!isFinite(minor)) return "قراءة الرصيد فشلت دلوقتي";
+    var code = (typeof balance.currency === "string" && balance.currency) ? balance.currency : "USD";
+    return String(Math.round(minor) / 100) + " " + (code === "USD" ? "دولار" : code);
+  }
+  if (kind === "engine_failed") return "قراءة الرصيد فشلت دلوقتي";
+  if (kind === "laha"){
+    if (!balance || !balance.ok) return "قراءة الرصيد فشلت دلوقتي";
+    var line = (balance.points != null ? balance.points : "—") + " نقطة";
+    if (balance.credit != null) line += " · كريديت " + balance.credit;
+    if (balance.usd_text) line += " (" + balance.usd_text + ")";
+    return line;
+  }
+  return "مفيش ربط رصيد حي للمورد ده — حركاته باينة في الدفتر تحت";
+}
+function supFullParam(kind, key){
+  return (kind === "provider" ? "provider=" : "supplier=") +
+    encodeURIComponent(key);
+}
+/*PURE-SUPFULL-END*/
+function openSupplierFull(kind, key){
+  supFullState = { kind: kind, key: key, slug: kind === "provider" ? key : "" };
+  $("supLists").classList.add("hidden");
+  var wrap = $("supFull");
+  wrap.classList.remove("hidden");
+  wrap.innerHTML = '<button class="btn secondary back" type="button" id="supFullBack">رجوع لقائمة الموردين</button>' +
+    '<section class="card"><div class="sub">بيحمّل صفحة المورد…</div></section>';
+  $("supFullBack").addEventListener("click", closeSupplierFull);
+  window.scrollTo({ top: 0 });
+  api("/control/bot-supplier-full?" + supFullParam(kind, key)).then(function(d){
+    renderSupplierFull(d);
+  }).catch(function(e){
+    wrap.innerHTML = '<button class="btn secondary back" type="button" id="supFullBack">رجوع لقائمة الموردين</button>' +
+      '<section class="card"><div class="msg err">' + esc(errText(e, "suppliers")) + "</div></section>";
+    $("supFullBack").addEventListener("click", closeSupplierFull);
+  });
+}
+function closeSupplierFull(){
+  supFullState = { kind: "", key: "", slug: "" };
+  var wrap = $("supFull");
+  wrap.classList.add("hidden");
+  wrap.innerHTML = "";
+  $("supLists").classList.remove("hidden");
+  loadSuppliers();
+}
+function renderSupplierFull(d){
+  var ident = d.identity || {};
+  var reg = ident.registry || null;
+  var eng = ident.engine || null;
+  if (eng && eng.slug) supFullState.slug = eng.slug;
+  var h = '<button class="btn secondary back" type="button" id="supFullBack">رجوع لقائمة الموردين</button>';
+  h += '<section class="card"><h2>' + esc(ident.name || supFullState.key) + "</h2>";
+  if (reg){
+    h += '<div class="kv"><span>نوع المورد</span><span>' + esc(REGISTRY_KIND_LABEL[reg.kind] || reg.kind || "—") + "</span></div>";
+    h += '<div class="kv"><span>حالة السجل</span><span>' + esc(REGISTRY_STATUS_LABEL[reg.status] || reg.status || "—") + "</span></div>";
+    if (reg.account) h += '<div class="kv"><span>الحساب عند المورد</span><span>' + esc(reg.account) + "</span></div>";
+    if (reg.contact) h += '<div class="kv"><span>التواصل</span><span>' + esc(reg.contact) + "</span></div>";
+    if (reg.notes) h += '<div class="kv"><span>ملاحظات</span><span>' + esc(reg.notes) + "</span></div>";
+  }
+  if (eng){
+    h += '<div class="kv"><span>مربوط بالبوت</span><span>' + esc(eng.slug) +
+      (eng.adapter ? " · " + esc(eng.adapter) : "") + "</span></div>";
+    h += '<div class="kv"><span>حالة المحرك</span><span>' + (eng.status === "active" ? "شغال" : "متوقف") +
+      (eng.dry_run ? " · وضع التجربة شغال" : "") + "</span></div>";
+    h += '<div class="kv"><span>آخر مزامنة</span><span>' +
+      esc(eng.last_sync_at ? relTime(eng.last_sync_at) : "لسه") +
+      (eng.last_sync_at ? (eng.last_sync_ok ? " (تمام)" : " (فشلت)") : "") + "</span></div>";
+  } else {
+    h += '<div class="kv"><span>مربوط بالبوت</span><span>لأ — مورد سجل يدوي</span></div>';
+  }
+  if (d.products_count != null)
+    h += '<div class="kv"><span>منتجات معروفة عند المورد</span><span>' + d.products_count + "</span></div>";
+  h += "</section>";
+  h += '<section class="card"><h2>الرصيد الحي</h2><div class="kv"><span>الرصيد الحالي</span><span><b>' +
+    esc(supFullBalanceText(d.balance, d.balance_kind)) + "</b></span></div></section>";
+  h += '<section class="card"><h2>سجل المعاملات</h2><div id="supFullHistory"></div></section>';
+  h += '<section class="card"><h2>دفتر التعاملات</h2><div id="supFullLedger"></div></section>';
+  var wrap = $("supFull");
+  wrap.innerHTML = h;
+  $("supFullBack").addEventListener("click", closeSupplierFull);
+  var histBox = $("supFullHistory");
+  if (d.history){
+    renderSupFullHistory(histBox, d.history, 0);
+  } else {
+    histBox.innerHTML = '<div class="sub" style="color:var(--muted)">المورد ده مالوش طلبات بوت — معاملاته اليدوية في الدفتر تحت.</div>';
+  }
+  var ledBox = $("supFullLedger");
+  if (supFullState.slug){
+    renderSupplierLedger(ledBox, "provider=" + encodeURIComponent(supFullState.slug),
+      { provider: supFullState.slug });
+  } else {
+    renderSupplierLedger(ledBox, "supplier=" + encodeURIComponent(ident.name || supFullState.key),
+      { supplier: ident.name || supFullState.key });
+  }
+}
+function renderSupFullHistory(box, d, offset){
+  var t = d.totals || {};
+  var html = '<div class="kv"><span>إجمالي الطلبات</span><span>' + (d.total || 0) + "</span></div>" +
+    '<div class="kv"><span>إجمالي التكلفة عند المورد</span><span>' + fmtMinor(t.cost) + "</span></div>" +
+    '<div class="kv"><span>إجمالي البيع (جنيه)</span><span>' + fmtMinor(t.sale) + "</span></div>";
+  var bs = t.by_status || {};
+  Object.keys(bs).forEach(function(st){
+    html += '<div class="kv"><span>' + esc(SUP_ORDER_STATUS[st] || st) +
+      "</span><span>" + bs[st].count + " طلب · بيع " + fmtMinor(bs[st].sale) + " جنيه</span></div>";
+  });
+  (d.items || []).forEach(function(o){
+    html += '<div class="result-row"><div class="who"><b>' +
+      esc(o.product_name || o.external_id || "منتج") + "</b>" +
+      "<small>" + esc(o.created_at ? relTime(o.created_at) : "") +
+      " · عميل " + esc(o.customer_ref || "—") + "</small>" +
+      (o.last_error ? "<small>" + esc(o.last_error) + "</small>" : "") +
+      '</div><div class="bal"><span class="status-txt">' +
+      esc(SUP_ORDER_STATUS[o.status] || o.status || "") + "</span>" +
+      "<small>تكلفة " + fmtMinor(o.cost_price) + " · بيع " +
+      fmtMinor(o.sale_price) + " جنيه</small></div></div>";
+  });
+  if (!(d.items || []).length)
+    html += '<div class="empty">لسه مفيش طلبات عند المورد ده.</div>';
+  html += '<div class="row-actions" style="margin-top:10px;">';
+  if (offset > 0)
+    html += '<button class="btn secondary small" type="button" id="supHistPrev">السابق</button>';
+  if (offset + 20 < (d.total || 0))
+    html += '<button class="btn secondary small" type="button" id="supHistNext">التالي</button>';
+  html += "</div>";
+  box.innerHTML = html;
+  var pv = $("supHistPrev"), nx = $("supHistNext");
+  if (pv) pv.addEventListener("click", function(){
+    supFullHistoryPage(Math.max(0, offset - 20)); });
+  if (nx) nx.addEventListener("click", function(){
+    supFullHistoryPage(offset + 20); });
+}
+function supFullHistoryPage(offset){
+  var box = $("supFullHistory");
+  if (!box || !supFullState.slug) return;
+  api("/control/bot-supplier-history?provider=" + encodeURIComponent(supFullState.slug) +
+      "&limit=20&offset=" + offset).then(function(d){
+    renderSupFullHistory(box, d, offset);
+  }).catch(function(e){
+    box.innerHTML = '<div class="msg err">' + esc(errText(e, "suppliers")) + "</div>";
   });
 }
 
@@ -6929,9 +7089,18 @@ function renderRegistryList(){
       (r.contact ? "<small>" + esc(r.contact) + "</small>" : "") + "</div>" +
       '<div class="bal"><span class="status-txt ' +
       (r.status === "active" ? "st-ok" : r.status === "closed" ? "st-bad" : "st-pending") + '">' +
-      esc(REGISTRY_STATUS_LABEL[r.status] || r.status || "") + "</span></div></div>";
+      esc(REGISTRY_STATUS_LABEL[r.status] || r.status || "") + "</span>" +
+      '<button class="btn ghost small" type="button" data-sup-full-name="' +
+      esc(r.name || "") + '">الصفحة الكاملة</button>' +
+      "</div></div>";
   });
   $("registryList").innerHTML = html;
+  $("registryList").querySelectorAll("[data-sup-full-name]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      openSupplierFull("supplier", btn.getAttribute("data-sup-full-name"));
+    });
+  });
   $("registryList").querySelectorAll("[data-registry]").forEach(function(row){
     row.addEventListener("click", function(){
       var r = suppliersState.registry.filter(function(x){
