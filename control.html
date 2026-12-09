@@ -689,6 +689,11 @@
   <section class="card">
     <h2>كورسيرا للأعمال</h2>
     <div id="connCoursera"></div>
+  </section>
+
+  <section class="card">
+    <h2>ميتا والصفحة</h2>
+    <div id="connMeta"></div>
     <div class="row-actions" style="margin-top:10px;">
       <button class="btn secondary" id="connReloadBtn" type="button">تحديث</button>
     </div>
@@ -13239,6 +13244,30 @@ function renderConnect(d){
   }
   $("connCoursera").innerHTML = ch ||
     '<div class="sub" style="color:var(--muted)">بيانات كورسيرا مش في اللقطة لسه.</div>';
+  var mt = d.meta || {};
+  var th = "";
+  if (mt.page || mt.support_case){
+    if (mt.page){
+      th += '<div class="kv"><span>الصفحة</span><span>' + esc(mt.page.name || "") + "</span></div>";
+      th += '<div class="kv"><span>الحالة</span><span>' + esc(mt.page.status || "") + "</span></div>";
+      th += '<div class="kv"><span>سبب التقييد</span><span>' + esc(mt.page.reason || "") + "</span></div>";
+      th += '<div class="kv"><span>بنود قيد المراجعة</span><span>' + (mt.page.violations_in_review != null ? mt.page.violations_in_review : "—") + " · من " + esc(mt.page.violations_since || "—") + "</span></div>";
+    }
+    if (mt.support_case){
+      th += '<div class="kv"><span>قضية الدعم</span><span>' + esc(mt.support_case.id || "") + "</span></div>";
+      th += '<div class="kv"><span>حالة القضية</span><span>' + esc(mt.support_case.state || "") + "</span></div>";
+    }
+    (mt.account_restrictions || []).forEach(function(r){
+      th += '<div class="kv"><span>قيد حساب</span><span>' + esc(r) + "</span></div>";
+    });
+    (mt.rejected_ads || []).forEach(function(r){
+      th += '<div class="kv"><span>إعلان مرفوض</span><span>' + esc(r) + "</span></div>";
+    });
+    th += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">آخر فحص موثّق: ' +
+      esc(mt.checked_at || "—") + " — بتتحدّث بعد كل فحص للصفحة.</div>";
+  }
+  $("connMeta").innerHTML = th ||
+    '<div class="sub" style="color:var(--muted)">بيانات ميتا مش في اللقطة لسه.</div>';
 }
 $("connReloadBtn").addEventListener("click", loadConnect);
 
