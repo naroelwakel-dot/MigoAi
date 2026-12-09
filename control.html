@@ -634,6 +634,12 @@
   </section>
 
   <section class="card">
+    <h2>مخرج أمريكا — سيرفر الخروج الأمريكي</h2>
+    <div class="sub" id="srvUsExitFacts" style="color:var(--muted)">—</div>
+    <div id="srvUsExitList"></div>
+  </section>
+
+  <section class="card">
     <h2>نسخ AWS المعروفة</h2>
     <div id="srvInstances"></div>
     <div class="row-actions" style="margin-top:10px;">
@@ -7108,15 +7114,21 @@ function renderServers(d){
   msg.textContent = "";
   var alpha = d.alpha || {};
   var bravo = d.bravo || {};
+  var usexit = d.usexit || {};
   var aCount = (alpha.services || []).filter(function(s){ return s.active === "active"; }).length;
   var bCount = (bravo.services || []).filter(function(s){ return s.active === "active"; }).length;
+  var uCount = (usexit.services || []).filter(function(s){ return s.active === "active"; }).length;
   $("srvSummary").textContent = "ألفا: " + aCount + "/" + ((alpha.services || []).length) +
-    " خدمة شغالة · برافو: " + bCount + "/" + ((bravo.services || []).length) + " خدمة شغالة";
+    " خدمة شغالة · برافو: " + bCount + "/" + ((bravo.services || []).length) + " خدمة شغالة" +
+    " · المخرج الأمريكي: " + uCount + "/" + ((usexit.services || []).length) + " خدمة شغالة";
   $("srvAlphaFacts").textContent = srvFactsLine(alpha);
   $("srvAlphaList").innerHTML = srvServiceRows("alpha", alpha.services);
   $("srvBravoFacts").textContent = srvFactsLine(bravo.host) + " · " +
     (bravo.live ? srvLiveLabel(bravo.age_s) : (bravo.snapshot ? srvAgeLabel(bravo.age_s) : "مفيش لقطة مزامنة لسه"));
   $("srvBravoList").innerHTML = srvServiceRows("bravo", bravo.services);
+  $("srvUsExitFacts").textContent = srvFactsLine(usexit.host) + " · " +
+    (usexit.live ? srvLiveLabel(usexit.age_s) : "مفيش نبضة وكيل لسه");
+  $("srvUsExitList").innerHTML = srvServiceRows("usexit", usexit.services);
   var inst = d.instances || [];
   if (!inst.length){
     $("srvInstances").innerHTML = '<div class="sub" style="color:var(--muted)">مفيش نسخ معروفة.</div>';
@@ -7175,7 +7187,7 @@ function pollSrvAction(cid, tries, server){
       loadServers();
       return;
     }
-    var maxTries = server === "bravo" ? 90 : 20;
+    var maxTries = (server === "bravo" || server === "usexit") ? 90 : 20;
     if (tries < maxTries){ setTimeout(function(){ pollSrvAction(cid, tries + 1, server); }, 4000); }
     else {
       msg.innerHTML = '<div class="msg err">الأمر لسه بيتنفّذ — حدّث القائمة بعد شوية.</div>';
