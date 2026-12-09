@@ -12529,7 +12529,10 @@ var notifState = { items: [], unavailable: [] };
 var NOTIF_UNAVAILABLE_WORDS = {
   bot_chats: "محادثات البوت", bot_topups: "شحنات البوت",
   store_topups: "شحنات الموقع", bot_home: "رئيسية البوت",
-  store_home: "رئيسية الموقع", payment_components: "مكونات الدفع"
+  store_home: "رئيسية الموقع", payment_components: "مكونات الدفع",
+  gemini_orders: "طلبات جيميني", page_state: "حالة الصفحة",
+  payments: "مكتب الدفع", gemini_gateway: "بوابة جيميني",
+  servers_state: "حالة السيرفرات", connect_state: "لقطة البريد والملفات"
 };
 function updateNotifBadge(readOk){
   var el = $("notifCount");
@@ -12590,6 +12593,16 @@ function renderNotifications(){
         if (t.id) openOrderDetail("shop", t.id);
       } else if (t.view === "merchants") {
         showView("merchants"); ensureMerchantsLoaded();
+      } else if (t.view === "gemini") {
+        showView("gemini"); ensureGeminiLoaded();
+      } else if (t.view === "page") {
+        showView("page"); ensurePageLoaded();
+      } else if (t.view === "payments") {
+        showView("payments"); ensurePaymentsLoaded();
+      } else if (t.view === "servers") {
+        showView("servers"); ensureServersLoaded();
+      } else if (t.view === "connect") {
+        showView("connect"); ensureConnectLoaded();
       } else {
         showView("events"); ensureEventsLoaded();
       }

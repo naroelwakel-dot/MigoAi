@@ -797,6 +797,181 @@ export async function handleControlWave3Request(
       }
     }
 
+    // طلبات جيميني مستنية موافقة ساهر — نقطة بوت جيميني
+    // (مرحلة الربط ٨: تغذية التنبيهات الموحّدة من كل المصادر).
+    {
+      const r = await botGet(
+        "/api/control/gemini-orders?status=awaiting_admin&limit=20",
+      );
+      if (!r) {
+        unavailable.push("gemini_orders");
+      } else {
+        sourcesOk++;
+        for (const o of arrOf(r.body, ["orders"])) {
+          const id = strOf(o.id);
+          if (!id) continue;
+          const who = strOf(o.page_customer) || strOf(o.email) ||
+            (o.chat_id ? `محادثة ${o.chat_id}` : "عميل");
+          const tsNum = Number(o.ts);
+          push({
+            kind: "gemini_awaiting",
+            ref: id,
+            title: `طلب جيميني برو ٣ شهور مستني موافقتك — ${who}`,
+            since: Number.isFinite(tsNum) && tsNum > 0
+              ? new Date(tsNum * 1000).toISOString()
+              : null,
+            target: { view: "gemini" },
+          });
+        }
+      }
+    }
+
+    // تصعيدات صفحة الفيسبوك المعلّقة — حالة متابعة الصفحة.
+    {
+      const r = await botGet("/api/control/page-state");
+      if (!r) {
+        unavailable.push("page_state");
+      } else {
+        sourcesOk++;
+        for (const p of arrOf(r.body, ["pending"])) {
+          const name = strOf(p.customer) || strOf(p.name) || "عميل صفحة";
+          const msg = strOf(p.message) || strOf(p.text);
+          push({
+            kind: "page_escalation",
+            ref: `${name}:${msg.slice(0, 40)}`,
+            title: `تصعيد من صفحة الفيسبوك — ${name}${
+              msg ? `: ${msg.slice(0, 80)}` : ""
+            }`,
+            since: null,
+            target: { view: "page" },
+          });
+        }
+      }
+    }
+
+    // أوامر P2P مستنية تحرير — مكتب الدفع.
+    {
+      const r = await botGet("/api/control/payments");
+      if (!r) {
+        unavailable.push("payments");
+      } else {
+        sourcesOk++;
+        const body = r.body as Record<string, unknown>;
+        const n = Number(body.awaiting_release);
+        if (Number.isFinite(n) && n > 0) {
+          push({
+            kind: "payment_awaiting_release",
+            ref: "p2p-awaiting-release",
+            title: `أوامر P2P مستنية تحرير — ${n} أمر بيع مدفوع`,
+            since: null,
+            target: { view: "payments" },
+          });
+        }
+      }
+    }
+
+    // بوابة التفعيل واقفة أو استخدامات CDK قربت تخلص.
+    {
+      const r = await botGet("/api/control/gemini-gateway");
+      if (!r) {
+        unavailable.push("gemini_gateway");
+      } else {
+        sourcesOk++;
+        const body = r.body as Record<string, unknown>;
+        const gw = (body.gateway || {}) as Record<string, unknown>;
+        const pool = (body.pool || {}) as Record<string, unknown>;
+        const total = Number(gw.total_keys);
+        const reach = Number(gw.reachable_keys);
+        const free = Number(pool.free_uses);
+        if (Number.isFinite(total) && total > 0 && reach === 0) {
+          push({
+            kind: "gateway_down",
+            ref: "gateway-unreachable",
+            title:
+              "بوابة تفعيل جيميني مش بترد — صيانة غالبًا، والطلبات الجديدة واقفة",
+            since: null,
+            target: { view: "gemini" },
+          });
+        } else if (
+          Number.isFinite(free) && free <= 1 && Number.isFinite(reach) &&
+          reach > 0
+        ) {
+          push({
+            kind: "cdk_low",
+            ref: "cdk-free-uses-low",
+            title: `استخدامات CDK فاضية قربت تخلص — فاضل ${free}`,
+            since: null,
+            target: { view: "gemini" },
+          });
+        }
+      }
+    }
+
+    // خدمات سيرفر واقفة — ألفا حي وبرافو من لقطة حديثة بس.
+    {
+      const r = await botGet("/api/control/servers");
+      if (!r) {
+        unavailable.push("servers_state");
+      } else {
+        sourcesOk++;
+        const body = r.body as Record<string, unknown>;
+        const down: string[] = [];
+        const alpha = (body.alpha || {}) as Record<string, unknown>;
+        for (const s of arrOf(alpha, ["services"])) {
+          const st = strOf(s.active);
+          if (st && st !== "active" && st !== "unknown") {
+            down.push(`${strOf(s.role) || strOf(s.name)} (ألفا)`);
+          }
+        }
+        const bravo = (body.bravo || {}) as Record<string, unknown>;
+        const age = Number(bravo.age_s);
+        if (
+          bravo.snapshot === true && Number.isFinite(age) && age < 1200
+        ) {
+          for (const s of arrOf(bravo, ["services"])) {
+            const st = strOf(s.active);
+            if (st && st !== "active" && st !== "unknown") {
+              down.push(`${strOf(s.role) || strOf(s.name)} (برافو)`);
+            }
+          }
+        }
+        if (down.length) {
+          push({
+            kind: "service_down",
+            ref: "services-down",
+            title: `خدمات واقفة: ${down.join("، ")}`,
+            since: null,
+            target: { view: "servers" },
+          });
+        }
+      }
+    }
+
+    // لقطة البريد والملفات قديمة أو غايبة — المزامنة واقفة.
+    {
+      const r = await botGet("/api/control/connect-state");
+      if (!r) {
+        unavailable.push("connect_state");
+      } else {
+        sourcesOk++;
+        const body = r.body as Record<string, unknown>;
+        const age = Number(body.age_s);
+        if (
+          body.synced !== true ||
+          (Number.isFinite(age) && age > 3600)
+        ) {
+          push({
+            kind: "connect_stale",
+            ref: "connect-snapshot-stale",
+            title:
+              "لقطة البريد والملفات قديمة — المزامنة واقفة من أكتر من ساعة",
+            since: null,
+            target: { view: "connect" },
+          });
+        }
+      }
+    }
+
     if (!items.length && !sourcesOk) {
       return json(
         { ok: false, error: "notifications_unavailable", unavailable },

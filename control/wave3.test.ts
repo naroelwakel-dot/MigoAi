@@ -90,6 +90,27 @@ class FakeBotClient {
     },
   ];
   saveRejectIds = new Set<string>();
+  geminiOrders: Record<string, unknown>[] = [];
+  pagePending: Record<string, unknown>[] = [];
+  paymentsBody: Record<string, unknown> = {
+    ok: true, orders: [], awaiting_release: 0,
+  };
+  gatewayBody: Record<string, unknown> = {
+    ok: true,
+    gateway: { queue: { queued: 0, subscribing: 0 }, reachable_keys: 18, total_keys: 18 },
+    pool: { total_keys: 18, free_keys: 3, free_uses: 5 },
+  };
+  serversBody: Record<string, unknown> = {
+    ok: true,
+    alpha: { services: [{ name: "caddy", role: "الخادم", active: "active" }] },
+    bravo: {
+      snapshot: true, age_s: 60,
+      services: [{ name: "core-bot", role: "كور", active: "active" }],
+    },
+  };
+  connectBody: Record<string, unknown> = {
+    ok: true, synced: true, age_s: 300, mail: [], drive: [], coursera: {},
+  };
 
   proxy(
     method: string,
@@ -257,6 +278,30 @@ class FakeBotClient {
         });
       }
       return Promise.resolve({ status: 200, body: { ok: true } });
+    }
+    if (path.startsWith("/api/control/gemini-orders")) {
+      return Promise.resolve({
+        status: 200,
+        body: { ok: true, orders: this.geminiOrders },
+      });
+    }
+    if (path.startsWith("/api/control/page-state")) {
+      return Promise.resolve({
+        status: 200,
+        body: { ok: true, pending: this.pagePending },
+      });
+    }
+    if (path.startsWith("/api/control/payments")) {
+      return Promise.resolve({ status: 200, body: this.paymentsBody });
+    }
+    if (path.startsWith("/api/control/gemini-gateway")) {
+      return Promise.resolve({ status: 200, body: this.gatewayBody });
+    }
+    if (path.startsWith("/api/control/servers")) {
+      return Promise.resolve({ status: 200, body: this.serversBody });
+    }
+    if (path.startsWith("/api/control/connect-state")) {
+      return Promise.resolve({ status: 200, body: this.connectBody });
     }
     return Promise.resolve({ status: 200, body: { ok: true } });
   }
@@ -668,6 +713,43 @@ Deno.test("notifications: سكوت الرسائل فوق ٦ ساعات + فشل 
       un.includes("payment_components"),
     "bot failures declared",
   );
+});
+
+Deno.test("notifications: مصادر الربط الجديدة (جيميني/صفحة/دفع/بوابة/سيرفرات/لقطة)", async () => {
+  const { deps, bot } = makeDeps();
+  bot.geminiOrders = [{
+    id: "g1", status: "awaiting_admin", page_customer: "عميل صفحة",
+    ts: 1796760000,
+  }];
+  bot.pagePending = [{ customer: "أحمد", message: "عاوز استرداد" }];
+  bot.paymentsBody = { ok: true, orders: [], awaiting_release: 2 };
+  bot.gatewayBody = {
+    ok: true,
+    gateway: { queue: null, reachable_keys: 0, total_keys: 18 },
+    pool: { total_keys: 18, free_keys: 0, free_uses: 0 },
+  };
+  bot.serversBody = {
+    ok: true,
+    alpha: { services: [{ name: "caddy", role: "الخادم", active: "failed" }] },
+    bravo: { snapshot: true, age_s: 60, services: [] },
+  };
+  bot.connectBody = { ok: true, synced: true, age_s: 7200 };
+  const b = await bodyOf(
+    await handleControlWave3Request(req("/control/notifications"), deps),
+  );
+  eq(b.ok, true, "ok");
+  const items = b.items as Record<string, unknown>[];
+  const byKind = (k: string) => items.find((i) => i.kind === k);
+  ok(byKind("gemini_awaiting"), "gemini awaiting present");
+  eq(byKind("gemini_awaiting")?.target, { view: "gemini" }, "gemini target");
+  ok(byKind("page_escalation"), "page escalation present");
+  eq(byKind("page_escalation")?.target, { view: "page" }, "page target");
+  ok(byKind("payment_awaiting_release"), "payments present");
+  ok(byKind("gateway_down"), "gateway down present");
+  ok(!byKind("cdk_low"), "no cdk_low while gateway down");
+  ok(byKind("service_down"), "service down present");
+  ok(byKind("connect_stale"), "connect stale present");
+  eq(b.unavailable, [], "nothing unavailable with healthy new sources");
 });
 
 Deno.test("notifications: كل المصادر واقعة = 502 صريح", async () => {
