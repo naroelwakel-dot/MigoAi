@@ -7208,11 +7208,22 @@ function renderServers(d){
       h += '<div class="row"><div style="flex:1;"><strong>' + esc(x.name) + "</strong>";
       h += '<div class="sub" dir="ltr" style="text-align:left;">' + esc(x.id) + " · " + esc(x.region) + "</div>";
       h += '<div class="sub" style="color:var(--muted)">' + esc(x.state) + "</div>";
+      if (x.can_act){
+        var acts = "";
+        if ((x.state || "").indexOf("شغال") === 0){
+          acts = '<button class="btn ghost small" type="button" data-inst-act="stop|' + esc(x.id) + '">إيقاف</button> ' +
+            '<button class="btn ghost small" type="button" data-inst-act="reboot|' + esc(x.id) + '">إعادة تشغيل</button>';
+        } else if ((x.state || "").indexOf("متوقف") === 0){
+          acts = '<button class="btn ghost small" type="button" data-inst-act="start|' + esc(x.id) + '">تشغيل</button>';
+        }
+        if (acts) h += '<div style="margin-top:6px;">' + acts + "</div>";
+      }
       h += "</div></div>";
     });
     if (d.instances_live){
       h += '<div class="sub" style="color:var(--green); margin-top:6px;">قراءة حية من AWS مباشرة · آخر تحديث ' +
         esc(d.instances_as_of || "—") + "</div>";
+      h += '<div class="sub" style="color:var(--muted); margin-top:2px;">الإنهاء النهائي مش ضمن صلاحيات مفتاح التحكم — بيتم من كونسول AWS بس.</div>';
     } else {
       h += '<div class="sub" style="color:var(--muted); margin-top:6px;">حالات النسخ دي آخر حالة معروفة بتاريخ ' +
         esc(d.instances_as_of || "—") + " — مش قراءة حية.</div>";
@@ -7223,6 +7234,38 @@ function renderServers(d){
   for (var i = 0; i < btns.length; i++){
     btns[i].addEventListener("click", function(){ srvRestartClick(this); });
   }
+  var ibtns = document.querySelectorAll("[data-inst-act]");
+  for (var j = 0; j < ibtns.length; j++){
+    ibtns[j].addEventListener("click", function(){ srvInstClick(this); });
+  }
+}
+function srvInstClick(btn){
+  if (btn.getAttribute("data-step") !== "2"){
+    btn.setAttribute("data-step", "2");
+    btn.setAttribute("data-label", btn.textContent);
+    btn.textContent = "متأكد؟ نفّذ";
+    setTimeout(function(){
+      if (btn.getAttribute("data-step") === "2"){
+        btn.setAttribute("data-step", "1");
+        btn.textContent = btn.getAttribute("data-label") || btn.textContent;
+      }
+    }, 4000);
+    return;
+  }
+  var parts = (btn.getAttribute("data-inst-act") || "").split("|");
+  var action = parts[0], iid = parts[1];
+  btn.disabled = true;
+  btn.textContent = "بيتبعت الأمر…";
+  var msg = $("srvMsg");
+  msg.innerHTML = '<div class="msg">بيتنفّذ أمر AWS…</div>';
+  api("/control/bot-instance-action", { method: "POST", body: { action: action, id: iid } }).then(function(d){
+    msg.innerHTML = '<div class="msg ok">اتنفّذ — الحالة دلوقتي: ' + esc(d.state || "—") + " · بتتحدث القائمة…</div>";
+    setTimeout(loadServers, 2500);
+    setTimeout(loadServers, 12000);
+  }).catch(function(e){
+    msg.innerHTML = '<div class="msg err">' + esc(errText(e, "servers")) + "</div>";
+    loadServers();
+  });
 }
 function srvRestartClick(btn){
   if (btn.getAttribute("data-step") !== "2"){

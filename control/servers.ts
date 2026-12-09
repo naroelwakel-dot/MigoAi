@@ -45,6 +45,10 @@ export async function handleControlServersRequest(
       method: "POST",
       botPath: "/api/control/server-action",
     },
+    "/control/bot-instance-action": {
+      method: "POST",
+      botPath: "/api/control/instance-action",
+    },
   };
   // أطول لاحقة الأول عشان ما يحصلش تطابق جزئي غلط بين مسارين.
   const suffix = Object.keys(BOT_PROXIES)

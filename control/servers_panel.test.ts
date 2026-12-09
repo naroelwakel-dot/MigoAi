@@ -70,6 +70,8 @@ Deno.test("servers screen: التوصيل الساكن", () => {
   ok(html.includes('id="srvInstances"'), "instances");
   ok(html.includes('"/control/bot-servers"'), "read wired");
   ok(html.includes('"/control/bot-server-action"'), "action wired");
+  ok(html.includes('"/control/bot-instance-action"'), "instance action wired");
+  ok(html.includes("data-inst-act"), "instance button hook");
   ok(html.includes('"/control/bot-server-action-status?id="'), "poll wired");
   ok(html.includes("data-srv-restart"), "restart button hook");
   ok(html.includes("ensureServersLoaded"), "lazy loader");
