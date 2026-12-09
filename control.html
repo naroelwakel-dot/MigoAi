@@ -642,6 +642,35 @@
   </section>
 </main>
 
+<main id="connectMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="connect">رجوع</button>
+  <div class="msg" id="connMsg" role="status"></div>
+
+  <section class="card">
+    <h2>البريد والملفات وكورسيرا</h2>
+    <div class="sub" id="connSummary" style="color:var(--muted)">بيحمّل اللقطة…</div>
+    <div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">الشاشة دي للعرض بس: أحدث رسايل البريد وعناوينها ومقتطفات قصيرة منها، وأحدث ملفات Drive، وحالة منظمة كورسيرا. اللقطة بتتحدّث كل ٣٠ دقيقة.</div>
+  </section>
+
+  <section class="card">
+    <h2>أحدث رسايل البريد</h2>
+    <div id="connMail"></div>
+  </section>
+
+  <section class="card">
+    <h2>أحدث ملفات Drive</h2>
+    <div id="connDrive"></div>
+  </section>
+
+  <section class="card">
+    <h2>كورسيرا للأعمال</h2>
+    <div id="connCoursera"></div>
+    <div class="row-actions" style="margin-top:10px;">
+      <button class="btn secondary" id="connReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+</main>
+
 <!-- sheet-scroll-fix: 2026-11-25 -->
 <main id="partnersMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="partners">رجوع</button>
@@ -1618,7 +1647,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1638,6 +1667,7 @@ function showView(name){
   $("pageMain").classList.toggle("hidden", name !== "page");
   $("paymentsMain").classList.toggle("hidden", name !== "payments");
   $("serversMain").classList.toggle("hidden", name !== "servers");
+  $("connectMain").classList.toggle("hidden", name !== "connect");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
   $("eventsMain").classList.toggle("hidden", name !== "events");
   $("settingsMain").classList.toggle("hidden", name !== "settings");
@@ -1655,7 +1685,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1709,6 +1739,11 @@ function refreshVisibleView(){
     if (typeof loadServers !== "function") return;
     viewRefreshedAt[name] = now;
     loadServers();
+  } else if (name === "connect") {
+    if (typeof connectState === "undefined" || !connectState.loaded) return;
+    if (typeof loadConnect !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadConnect();
   } else if (name === "settings") {
     if (typeof setState === "undefined" || !setState.loaded) return;
     if (typeof loadSettings !== "function") return;
@@ -1877,7 +1912,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, connect: ensureConnectLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -1959,6 +1994,7 @@ function errText(e, ctx){
   if (code === "order_not_found" && ctx === "payments") return "الطلب مش موجود عند Bybit — حدّث القائمة.";
   if (code === "service_not_allowed") return "الخدمة دي مش في قائمة إعادة التشغيل المسموحة.";
   if (code === "bad_server") return "السيرفر ده مش معروف.";
+  if (ctx === "connect") return "لقطة البريد والملفات مش متاحة دلوقتي — هتظهر مع أول مزامنة.";
   if (code === "command_failed") return "الأمر ما اتنفّذش — حاول تاني.";
   if (code === "user_not_found") return "الحساب ده مش موجود — يمكن اتحذف. حدّث القائمة.";
   if (code === "self_ban" || code === "last_admin") return (e.data && e.data.reason) || "الحظر ده مرفوض حمايةً من قفل الدخول على الكل.";
@@ -2176,7 +2212,7 @@ var MORE_GROUPS = [
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والمحتوى", screens: [
-    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["servers", "السيرفرات"], ["site", "الموقع"],
+    ["events", "الأحداث"], ["channel", "القناة"], ["page", "رسايل الصفحة"], ["payments", "الدفع"], ["servers", "السيرفرات"], ["connect", "البريد والملفات"], ["site", "الموقع"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "التشغيل والحماية", screens: [
@@ -2533,7 +2569,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1, payments: 1, servers: 1
+  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -13014,6 +13050,97 @@ function draftCheckChat(){
 }
 
 load();
+// ---------------- البريد والملفات وكورسيرا (مرحلة الربط ٧) ----------------
+var connectState = { loaded: false };
+/*PURE-CONNECT-BEGIN*/
+function connAgeLabel(ageS){
+  if (ageS == null) return "لسه مفيش لقطة متزامنة";
+  if (ageS < 90) return "اللقطة حديثة (من أقل من دقيقتين)";
+  if (ageS < 3600) return "اللقطة من " + Math.round(ageS / 60) + " دقيقة";
+  return "اللقطة من " + Math.round(ageS / 360) / 10 + " ساعة";
+}
+function connMimeLabel(mime){
+  mime = String(mime || "");
+  if (mime === "application/vnd.google-apps.folder") return "مجلد";
+  if (mime.indexOf("image/") === 0) return "صورة";
+  if (mime === "application/pdf") return "PDF";
+  if (mime.indexOf("spreadsheet") >= 0) return "جدول";
+  if (mime.indexOf("document") >= 0 || mime.indexOf("word") >= 0) return "مستند";
+  if (mime.indexOf("presentation") >= 0) return "عرض";
+  if (mime.indexOf("video/") === 0) return "فيديو";
+  if (mime.indexOf("zip") >= 0 || mime.indexOf("compressed") >= 0) return "ملف مضغوط";
+  return "ملف";
+}
+function connMailSubject(m){
+  var s = m && m.subject ? String(m.subject) : "";
+  return s || "(من غير عنوان)";
+}
+/*PURE-CONNECT-END*/
+function ensureConnectLoaded(){
+  if (connectState.loaded) return;
+  connectState.loaded = true;
+  loadConnect();
+}
+function loadConnect(){
+  $("connSummary").textContent = "بيحمّل اللقطة…";
+  api("/control/bot-connect-state").then(function(d){
+    renderConnect(d);
+  }).catch(function(e){
+    $("connSummary").textContent = "";
+    $("connMsg").innerHTML = '<div class="msg err">' + esc(errText(e, "connect")) + "</div>";
+  });
+}
+function renderConnect(d){
+  $("connMsg").innerHTML = "";
+  var mail = d.mail || [];
+  var drive = d.drive || [];
+  $("connSummary").textContent = (d.synced ? connAgeLabel(d.age_s) : "لسه مفيش لقطة متزامنة") +
+    " · رسايل: " + mail.length + " · ملفات: " + drive.length;
+  var mh = "";
+  mail.forEach(function(m){
+    mh += '<div class="result-row"><div class="who"><b>' +
+      esc(connMailSubject(m)) + "</b>" +
+      "<small>" + esc(m.from || "") + "</small>" +
+      (m.snippet ? "<small>" + esc(m.snippet) + "</small>" : "") +
+      '</div><div class="bal">' +
+      (m.unread ? '<span class="status-txt st-pending">جديدة</span>' : "") +
+      "<small>" + esc(m.date ? relTime(new Date(m.date).toISOString()) : "") +
+      "</small></div></div>";
+  });
+  $("connMail").innerHTML = mh ||
+    '<div class="sub" style="color:var(--muted)">مفيش رسايل في اللقطة.</div>';
+  var dh = "";
+  drive.forEach(function(f){
+    dh += '<div class="result-row"><div class="who"><b>' +
+      (f.link ? '<a href="' + esc(f.link) + '" target="_blank" rel="noopener">' +
+        esc(f.name || "") + "</a>" : esc(f.name || "")) + "</b>" +
+      "<small>" + esc(connMimeLabel(f.mime)) + "</small></div>" +
+      '<div class="bal"><small>' +
+      esc(f.modified ? relTime(f.modified) : "") + "</small></div></div>";
+  });
+  $("connDrive").innerHTML = dh ||
+    '<div class="sub" style="color:var(--muted)">مفيش ملفات في اللقطة.</div>';
+  var c = d.coursera || {};
+  var ch = "";
+  if (c.org){
+    ch += '<div class="kv"><span>المنظمة</span><span>' + esc(c.org) + "</span></div>";
+    ch += '<div class="kv"><span>الرخص</span><span>' + (c.licenses_total || "—") + "</span></div>";
+    ch += '<div class="kv"><span>المتعلمون</span><span>' + (c.learners_total || "—") +
+      " (" + (c.learners_joined || 0) + " انضموا · " + (c.learners_invited || 0) + " مدعوون)</span></div>";
+    ch += '<div class="kv"><span>حسابات مخزون جاهزة</span><span>' + (c.stock_accounts != null ? c.stock_accounts : "—") + "</span></div>";
+    ch += '<div class="kv"><span>آخر مهلة تسجيل</span><span>' + esc(c.enroll_deadline || "—") + "</span></div>";
+    ch += '<div class="kv"><span>مهلة استرداد Workspace</span><span>' + esc(c.workspace_redeem_deadline || "—") + "</span></div>";
+    ch += '<div class="kv"><span>مهلة استرداد AI Pro</span><span>' + esc(c.ai_pro_redeem_deadline || "—") + "</span></div>";
+    if (c.support_case)
+      ch += '<div class="kv"><span>قضية الدعم المفتوحة</span><span>' + esc(c.support_case) + "</span></div>";
+    ch += '<div class="sub" style="color:var(--muted); font-size:12px; margin-top:4px;">أرقام المنظمة كما هي بتاريخ ' +
+      esc(c.as_of || "—") + " — وعدد المخزون بيتحدّث مع كل مزامنة.</div>";
+  }
+  $("connCoursera").innerHTML = ch ||
+    '<div class="sub" style="color:var(--muted)">بيانات كورسيرا مش في اللقطة لسه.</div>';
+}
+$("connReloadBtn").addEventListener("click", loadConnect);
+
 </script>
 <script src="analytics.js?v=2026-12-08-2"></script>
 </body>

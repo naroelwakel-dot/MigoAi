@@ -36,6 +36,8 @@ Deno.test("التوصيل: المحدّث بيروح للشاشات المربو
     "home -> load");
   ok(body.includes('name === "servers"') && body.includes("loadServers()"),
     "servers -> loadServers");
+  ok(body.includes('name === "connect"') && body.includes("loadConnect()"),
+    "connect -> loadConnect");
   ok(body.includes("suppliersState.loaded") && body.includes("setState.loaded"),
     "first open stays with the ensure-loaders");
   ok(body.includes("3000"), "debounce window present");

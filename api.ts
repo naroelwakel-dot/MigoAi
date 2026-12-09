@@ -95,6 +95,10 @@ import {
   handleControlServersRequest,
 } from "./control/servers.ts";
 import {
+  type ControlConnectDeps,
+  handleControlConnectRequest,
+} from "./control/connect.ts";
+import {
   type ControlPartnersDeps,
   handleControlPartnersRequest,
 } from "./control/partners.ts";
@@ -654,6 +658,21 @@ function getControlServersDeps(): ControlServersDeps {
     logError,
   };
   return _controlServersDeps;
+}
+
+let _controlConnectDeps: ControlConnectDeps | null = null;
+function getControlConnectDeps(): ControlConnectDeps {
+  if (_controlConnectDeps) return _controlConnectDeps;
+  _controlConnectDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlConnectDeps;
 }
 
 let _controlPageDeps: ControlPageDeps | null = null;
@@ -2736,6 +2755,11 @@ Deno.serve(async (req: Request) => {
         getControlServersDeps(),
       );
       if (serversRes) return serversRes;
+      const connectRes = await handleControlConnectRequest(
+        req,
+        getControlConnectDeps(),
+      );
+      if (connectRes) return connectRes;
       const partnersRes = await handleControlPartnersRequest(
         req,
         getControlPartnersDeps(),
