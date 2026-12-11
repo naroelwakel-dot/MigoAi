@@ -1053,6 +1053,38 @@
   </section>
 </main>
 
+<main id="companyMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="company">رجوع</button>
+  <div class="msg" id="cmpMsg"></div>
+
+  <section class="card">
+    <h2>الشركة الافتراضية</h2>
+    <div class="sub" style="color:var(--muted); font-size:12px;">موظفو شركة Migo وطريق الوصول لكل واحد فيهم. اكتب أمرك واختار الموظف المسؤول، والبطاقة هتظهر تحت بحالتها ونتيجتها. اللي طريقه جسر متصفح بطاقته بتستنى نقل المدير.</div>
+    <div class="field" style="margin-top:12px;"><label>الأمر</label>
+      <textarea id="cmpOrderText" rows="3" placeholder="اكتب الأمر هنا…"></textarea>
+    </div>
+    <div class="field" style="margin-top:8px;"><label>الموظف المسؤول</label>
+      <div class="row-actions">
+        <select id="cmpEmpSel" style="flex:1;"><option value="">اختر موظفًا…</option></select>
+        <button class="btn" id="cmpSendBtn" type="button">ابعت الأمر</button>
+      </div>
+    </div>
+    <button class="btn secondary" id="cmpBroadcastBtn" type="button" style="margin-top:8px;">ابعت للكل</button>
+  </section>
+
+  <section class="card">
+    <h2>الموظفون</h2>
+    <div id="cmpEmpBody" style="margin-top:8px;"></div>
+  </section>
+
+  <section class="card">
+    <h2>بطاقات المهام</h2>
+    <div id="cmpTaskBody" style="margin-top:8px;"></div>
+    <button class="btn secondary" id="cmpReloadBtn" type="button" style="margin-top:12px;">تحديث</button>
+    <div class="updated" id="cmpUpdated"></div>
+  </section>
+</main>
+
 <main id="reviewsMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="reviews">رجوع</button>
   <div class="msg" id="revMsg"></div>
@@ -1692,7 +1724,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", company: "الشركة", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1725,13 +1757,14 @@ function showView(name){
   $("previewMain").classList.toggle("hidden", name !== "preview");
   $("healthMain").classList.toggle("hidden", name !== "health");
   $("guardsMain").classList.toggle("hidden", name !== "guards");
+  $("companyMain").classList.toggle("hidden", name !== "company");
   $("reviewsMain").classList.toggle("hidden", name !== "reviews");
   $("adminUsersMain").classList.toggle("hidden", name !== "adminUsers");
   $("pageTitle").textContent = viewTitles[name] || "";
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "company" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1804,6 +1837,11 @@ function refreshVisibleView(){
     if (!getKey()) return;
     viewRefreshedAt[name] = now;
     load();
+  } else if (name === "company") {
+    if (typeof companyState === "undefined" || !companyState.loaded) return;
+    if (typeof loadCompany !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadCompany();
   } else if (name === "guards") {
     if (typeof guardsState === "undefined" || !guardsState.loaded) return;
     if (typeof loadGuards !== "function") return;
@@ -1970,7 +2008,7 @@ $("sheetBody").addEventListener("click", function(ev){
     channel: ensureChannelLoaded, site: ensureSiteLoaded,
     reviews: ensureReviewsLoaded, adminUsers: ensureAdminUsersLoaded,
     preview: ensurePreviewLoaded, visitors: ensureVisitorsLoaded,
-    health: ensureHealthLoaded, guards: ensureGuardsLoaded,
+    health: ensureHealthLoaded, guards: ensureGuardsLoaded, company: ensureCompanyLoaded,
     settings: function(){ ensureSettingsLoaded(); if (typeof loadAdmins === "function") loadAdmins(); }
   };
   if (ensureMap[view]) ensureMap[view]();
@@ -2269,6 +2307,7 @@ var MORE_GROUPS = [
   { title: "الفلوس", screens: [
     ["payments", "الدفع"] ] },
   { title: "التشغيل والبنية", screens: [
+    ["company", "الشركة"],
     ["servers", "السيرفرات"], ["site", "الموقع"], ["connect", "البريد والملفات"],
     ["health", "صحة النظام"], ["guards", "الحراس"], ["fleet", "المتابعات"], ["gemini", "بوت جيميني"],
     ["settings", "إعدادات البوت"] ] }
@@ -2621,7 +2660,7 @@ function notifBadgeOf(readOk, count){
    بيسجّل وجهة جديدة — فمفيش لفة رجوع-لقدام. */
 var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
-  channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
+  channel: 1, visitors: 1, preview: 1, health: 1, guards: 1, company: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
   gemini: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1
 };
@@ -12495,6 +12534,103 @@ $("grdWakeBtn").addEventListener("click", function(){
     else if (!(e && e.status === 401)) showGuardsMsg("err", esc(errText(e, "guards")));
   }).then(function(){ btn.disabled = false; });
 });
+
+// ---------------- الشركة الافتراضية ----------------
+var companyState = { data: null, loaded: false, failed: false };
+function showCompanyMsg(kind, html, withKeyBtn){
+  var box = $("cmpMsg");
+  box.className = "msg " + kind;
+  box.innerHTML = html + (withKeyBtn
+    ? '<button class="btn" id="cmpKeyBtn" type="button">كتابة المفتاح</button>' : "");
+  if (withKeyBtn) $("cmpKeyBtn").addEventListener("click", askKey);
+}
+function hideCompanyMsg(){ $("cmpMsg").className = "msg"; $("cmpMsg").innerHTML = ""; }
+var CMP_STATUS = { queued: "في الانتظار", running: "بيتنفذ", sent: "اتبعت ومستني الرد",
+  done: "خلص", failed: "فشل", blocked: "واقف",
+  awaiting_manager_transfer: "بانتظار نقل المدير",
+  transferred_by_manager: "المدير نقله ومستني النتيجة" };
+function cmpEmpName(id){
+  var list = (companyState.data && companyState.data.employees) || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+  return id || "";
+}
+function renderCompany(){
+  var empBox = $("cmpEmpBody"), taskBox = $("cmpTaskBody");
+  if (companyState.failed || !companyState.data){
+    empBox.innerHTML = '<div class="empty">بيانات الشركة غير متاحة الآن — البوت أو موصّل الفريق مش بيرد. اضغط تحديث بعد شوية.</div>';
+    taskBox.innerHTML = "";
+    return;
+  }
+  var d = companyState.data;
+  var sel = $("cmpEmpSel"), cur = sel.value;
+  var opts = '<option value="">اختر موظفًا…</option>';
+  (d.employees || []).forEach(function(e){
+    if (e.id === "muse" || e.id === "manus") return;
+    opts += '<option value="' + esc(e.id) + '">' + esc(e.name) + " — " + esc(e.route) + "</option>";
+  });
+  sel.innerHTML = opts;
+  if (cur) sel.value = cur;
+  empBox.innerHTML = (d.employees || []).map(function(e){
+    var dot = e.reachable ? "ok" : (e.bridge ? "warn" : "idle");
+    return '<div class="comp-row"><span class="dot ' + dot + '"></span>' +
+      '<span class="name">' + esc(e.name) + '</span>' +
+      '<span class="meta">' + esc(e.role) + "<br>" + esc(e.route) + " · " + esc(e.status) + "</span></div>";
+  }).join("") || '<div class="empty">مفيش موظفين معروفين.</div>';
+  taskBox.innerHTML = (d.tasks || []).map(function(t){
+    var st = CMP_STATUS[t.status] || t.status;
+    var meta = esc(cmpEmpName(t.employee)) + " · " + esc(st);
+    if (t.result) meta += "<br><b>" + esc(String(t.result).slice(0, 600)) + "</b>";
+    else if (t.error) meta += "<br>" + esc(String(t.error).slice(0, 300));
+    return '<div class="comp-row"><span class="name">#' + esc(t.id) + " " + esc(String(t.text || "").slice(0, 120)) + '</span>' +
+      '<span class="meta">' + meta + "</span></div>";
+  }).join("") || '<div class="empty">لسه مفيش بطاقات مهام.</div>';
+  var gen = relTime(d.generated_at);
+  $("cmpUpdated").textContent = "آخر تحديث: " + (gen || "دلوقتي");
+}
+function loadCompany(){
+  hideCompanyMsg();
+  api("/control/company").then(function(d){
+    companyState.data = d;
+    companyState.failed = false;
+    companyState.loaded = true;
+    renderCompany();
+  }).catch(function(e){
+    companyState.data = null;
+    companyState.failed = true;
+    companyState.loaded = true;
+    renderCompany();
+    if (e && e.noKey) showCompanyMsg("err", "لازم تكتب مفتاح الأدمن الأول.", true);
+    else if (!(e && e.status === 401)) showCompanyMsg("err", esc(errText(e, "company")));
+  });
+}
+function ensureCompanyLoaded(){ if (!companyState.loaded) loadCompany(); }
+function sendCompanyOrder(broadcast){
+  var text = $("cmpOrderText").value.trim();
+  if (!text){ showCompanyMsg("err", "اكتب الأمر الأول."); return; }
+  var body = { text: text };
+  if (broadcast) body.broadcast = true;
+  else {
+    body.employee = $("cmpEmpSel").value;
+    if (!body.employee){ showCompanyMsg("err", "اختار الموظف المسؤول الأول."); return; }
+  }
+  var btn = broadcast ? $("cmpBroadcastBtn") : $("cmpSendBtn");
+  btn.disabled = true;
+  withPin(body).then(function(b){
+    return api("/control/company-order", { method: "POST", body: b });
+  }).then(function(d){
+    $("cmpOrderText").value = "";
+    showCompanyMsg("ok", broadcast
+      ? "الأمر اتبعت للكل — البطاقات ظهرت تحت بحالتها."
+      : "الأمر اتبعت — البطاقة ظهرت تحت بحالتها.");
+    loadCompany();
+  }).catch(function(e){
+    if (e && e.noKey) showCompanyMsg("err", "لازم تكتب مفتاح الأدمن الأول.", true);
+    else if (!(e && e.status === 401)) showCompanyMsg("err", esc(errText(e, "company")));
+  }).then(function(){ btn.disabled = false; });
+}
+$("cmpReloadBtn").addEventListener("click", loadCompany);
+$("cmpSendBtn").addEventListener("click", function(){ sendCompanyOrder(false); });
+$("cmpBroadcastBtn").addEventListener("click", function(){ sendCompanyOrder(true); });
 
 // ---------------- التقييمات ----------------
 var revState = { filter: "pending", items: [], loaded: false, failed: false };

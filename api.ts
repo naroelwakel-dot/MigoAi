@@ -160,6 +160,10 @@ import {
   handleControlGuardsRequest,
 } from "./control/guards.ts";
 import {
+  type ControlCompanyDeps,
+  handleControlCompanyRequest,
+} from "./control/company.ts";
+import {
   type ControlReviewsDeps,
   handleControlReviewsRequest,
   PostgrestReviewsClient,
@@ -999,6 +1003,21 @@ function getControlGuardsDeps(): ControlGuardsDeps {
     logError,
   };
   return _controlGuardsDeps;
+}
+
+let _controlCompanyDeps: ControlCompanyDeps | null = null;
+function getControlCompanyDeps(): ControlCompanyDeps {
+  if (_controlCompanyDeps) return _controlCompanyDeps;
+  _controlCompanyDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlCompanyDeps;
 }
 
 let _controlReviewsDeps: ControlReviewsDeps | null = null;
@@ -2851,6 +2870,11 @@ Deno.serve(async (req: Request) => {
         getControlGuardsDeps(),
       );
       if (guardsRes) return guardsRes;
+      const companyRes = await handleControlCompanyRequest(
+        req,
+        getControlCompanyDeps(),
+      );
+      if (companyRes) return companyRes;
       const reviewsRes = await handleControlReviewsRequest(
         req,
         getControlReviewsDeps(),
