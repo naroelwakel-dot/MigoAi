@@ -662,6 +662,21 @@
     <div id="srvCloudflare"></div>
   </section>
 </main>
+<main id="browsersMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="browsers">رجوع</button>
+  <section class="card">
+    <h2>المتصفحات</h2>
+    <div class="sub" style="color:var(--muted); font-size:12px;">شاشتا المتصفحين الدائمتين على ألفا لايف من جوه التطبيق. بدّل بين Hussein وSaHeer، واضغط على الشاشة للتحكم. لو طلبت كلمة سر الشاشة اكتب كلمة سرك القياسية.</div>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="btn" id="browserTabHussein" type="button">Hussein</button>
+      <button class="btn secondary" id="browserTabSaheer" type="button">SaHeer</button>
+      <button class="btn secondary" id="browserFullscreenBtn" type="button">ملء الشاشة</button>
+    </div>
+    <div id="browserViewMsg" class="msg" style="margin-top:8px;"></div>
+    <iframe id="browserViewFrame" title="شاشة المتصفح" allow="fullscreen" allowfullscreen style="width:100%; height:68vh; border:0; border-radius:12px; margin-top:10px; background:#000;"></iframe>
+  </section>
+</main>
+
 
 <main id="fleetMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="fleet">رجوع</button>
@@ -1724,7 +1739,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", company: "الشركة", reviews: "التقييمات", adminUsers: "حسابات الموقع" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", company: "الشركة", reviews: "التقييمات", adminUsers: "حسابات الموقع", browsers: "المتصفحات" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1744,6 +1759,7 @@ function showView(name){
   $("pageMain").classList.toggle("hidden", name !== "page");
   $("paymentsMain").classList.toggle("hidden", name !== "payments");
   $("serversMain").classList.toggle("hidden", name !== "servers");
+  $("browsersMain").classList.toggle("hidden", name !== "browsers");
   $("fleetMain").classList.toggle("hidden", name !== "fleet");
   $("connectMain").classList.toggle("hidden", name !== "connect");
   $("partnersMain").classList.toggle("hidden", name !== "partners");
@@ -1764,7 +1780,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "company" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "company" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors" || name === "browsers") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -2001,7 +2017,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, fleet: ensureFleetLoaded, connect: ensureConnectLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, browsers: ensureBrowsersLoaded, fleet: ensureFleetLoaded, connect: ensureConnectLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -2308,7 +2324,7 @@ var MORE_GROUPS = [
     ["payments", "الدفع"] ] },
   { title: "التشغيل والبنية", screens: [
     ["company", "الشركة"],
-    ["servers", "السيرفرات"], ["site", "الموقع"], ["connect", "البريد والملفات"],
+    ["servers", "السيرفرات"], ["browsers", "المتصفحات"], ["site", "الموقع"], ["connect", "البريد والملفات"],
     ["health", "صحة النظام"], ["guards", "الحراس"], ["fleet", "المتابعات"], ["gemini", "بوت جيميني"],
     ["settings", "إعدادات البوت"] ] }
 ];
@@ -2662,7 +2678,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1, company: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1
+  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1, browsers: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -7983,6 +7999,46 @@ function openPartnerReceived(){
   updPreview();
 }
 
+
+// شاشة المتصفحات: توكن قصير بمفتاح الأدمن من ألفا ثم إطار noVNC لايف.
+var BROWSER_VIEW_BASE = "https://bot.migoai.shop/view-b333c735de02888d7929ee42";
+var browserViewState = { current: "hussein", authed: false, loading: false };
+function browserViewUrl(who){
+  return BROWSER_VIEW_BASE + "/" + who + "/vnc.html?autoconnect=true&resize=scale&path=view-b333c735de02888d7929ee42/" + who + "/websockify";
+}
+function setBrowserTab(who){
+  browserViewState.current = who;
+  $("browserTabHussein").className = "btn" + (who === "hussein" ? "" : " secondary");
+  $("browserTabSaheer").className = "btn" + (who === "saheer" ? "" : " secondary");
+  if (browserViewState.authed) $("browserViewFrame").src = browserViewUrl(who);
+}
+function ensureBrowsersLoaded(){
+  if (browserViewState.authed) { if (!$("browserViewFrame").src) setBrowserTab(browserViewState.current); return; }
+  if (browserViewState.loading) return;
+  var key = getKey();
+  if (!key) { askKey(); return; }
+  browserViewState.loading = true;
+  var msg = $("browserViewMsg");
+  msg.className = "msg"; msg.textContent = "بيجهّز الشاشة…";
+  fetch(BROWSER_VIEW_BASE + "/auth", { method: "POST", credentials: "include", headers: { "x-migo-admin": key } })
+    .then(function(res){
+      if (!res.ok) throw new Error("auth");
+      browserViewState.authed = true;
+      msg.textContent = "";
+      setBrowserTab(browserViewState.current);
+    })
+    .catch(function(){
+      msg.className = "msg err";
+      msg.textContent = "مش قادرين نفتح الشاشة دلوقتي — اتأكد من مفتاح الأدمن وحاول تاني.";
+    })
+    .then(function(){ browserViewState.loading = false; });
+}
+$("browserTabHussein").addEventListener("click", function(){ setBrowserTab("hussein"); });
+$("browserTabSaheer").addEventListener("click", function(){ setBrowserTab("saheer"); });
+$("browserFullscreenBtn").addEventListener("click", function(){
+  var f = $("browserViewFrame");
+  if (f.requestFullscreen) f.requestFullscreen();
+});
 $("serversReloadBtn").addEventListener("click", function(){ hidePartnersMsg(); loadServers(); });
 $("partnersReloadBtn").addEventListener("click", function(){
   hidePartnersMsg();
