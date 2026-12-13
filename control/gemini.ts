@@ -47,6 +47,18 @@ export async function handleControlGeminiRequest(
       method: "GET",
       botPath: "/api/control/gemini-gateway",
     },
+    "/control/bot-gemini-vault": {
+      method: "GET",
+      botPath: "/api/control/gemini-vault",
+    },
+    "/control/bot-gemini-vault-reveal": {
+      method: "POST",
+      botPath: "/api/control/gemini-vault-reveal",
+    },
+    "/control/bot-gemini-vault-resubmit": {
+      method: "POST",
+      botPath: "/api/control/gemini-vault-resubmit",
+    },
     "/control/bot-gemini-action": {
       method: "POST",
       botPath: "/api/control/gemini-action",
