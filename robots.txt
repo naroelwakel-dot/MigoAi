@@ -103,6 +103,8 @@ User-agent: MistralAI-Index
 Allow: /
 User-agent: MistralAI-Training
 Allow: /
+User-agent: Google-Agent
+Allow: /
 
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
