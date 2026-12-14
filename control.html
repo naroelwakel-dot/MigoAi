@@ -6689,35 +6689,32 @@ function waBubble(m, showConv){
   if (m.text) h += '<div style="white-space:pre-wrap; word-break:break-word;">' + esc(m.text) + "</div>";
   else if (kindLabel) h += "<div>" + esc(kindLabel) + "</div>";
   if (m.media_file){
-    h += '<div id="waMedia-' + esc(m.uid) + '" style="margin-top:6px;">'
-      + '<button class="btn secondary" type="button" data-wa-media="' + esc(m.uid)
-      + '" data-wa-kind="' + esc(m.kind || "") + '" style="min-height:40px; font-size:14px;">'
-      + (m.kind === "image" ? "عرض الصورة" : (m.kind === "voice" || m.kind === "audio") ? "تشغيل الصوت" : "فتح الملف")
-      + "</button></div>";
+    h += '<div id="waMedia-' + esc(m.uid) + '" data-wa-media="' + esc(m.uid)
+      + '" data-wa-kind="' + esc(m.kind || "") + '" style="margin-top:6px; color:var(--muted); font-size:13px;">بيحمّل…</div>';
+  } else if (m.kind && m.kind !== "text"){
+    h += '<div style="margin-top:6px; color:var(--muted); font-size:12px;">الملف لسه ما وصلش من التليفون — هيظهر هنا لوحده أول ما يوصل</div>';
   }
   h += '<div style="font-size:10px; color:var(--muted); text-align:left; margin-top:3px;">' + esc(waFmtTs(m.ts)) + "</div></div>";
   return h;
 }
 function waBindMedia(box){
-  box.querySelectorAll("[data-wa-media]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var uid = b.getAttribute("data-wa-media");
-      var kind = b.getAttribute("data-wa-kind");
-      b.disabled = true; b.textContent = "بيحمّل…";
-      api("/control/bot-whatsapp-media?uid=" + encodeURIComponent(uid)).then(function(d){
-        var holder = $("waMedia-" + uid);
-        var src = "data:" + (d.mime || "application/octet-stream") + ";base64," + (d.data || "");
-        if (kind === "image"){
-          holder.innerHTML = '<img alt="صورة محفوظة" style="max-width:100%; border-radius:10px;" src="' + src + '">';
-        } else if (kind === "voice" || kind === "audio"){
-          holder.innerHTML = '<audio controls style="width:100%;" src="' + src + '"></audio>';
-        } else {
-          holder.innerHTML = '<a class="btn secondary" style="display:block; text-align:center; text-decoration:none;" download href="' + src + '">تنزيل الملف</a>';
-        }
-      }).catch(function(e){
-        b.disabled = false; b.textContent = "حاول تاني";
-        alert(errText(e, "whatsapp"));
-      });
+  box.querySelectorAll("[data-wa-media]").forEach(function(holder){
+    var uid = holder.getAttribute("data-wa-media");
+    var kind = holder.getAttribute("data-wa-kind");
+    api("/control/bot-whatsapp-media?uid=" + encodeURIComponent(uid)).then(function(d){
+      var src = "data:" + (d.mime || "application/octet-stream") + ";base64," + (d.data || "");
+      if (kind === "image" || (d.mime || "").indexOf("image/") === 0){
+        holder.innerHTML = '<img alt="صورة محفوظة" style="max-width:100%; border-radius:10px; display:block;" src="' + src + '">';
+      } else if (kind === "video" || (d.mime || "").indexOf("video/") === 0){
+        holder.innerHTML = '<video controls preload="metadata" playsinline style="max-width:100%; border-radius:10px; display:block;" src="' + src + '"></video>';
+      } else if (kind === "voice" || kind === "audio" || (d.mime || "").indexOf("audio/") === 0){
+        holder.innerHTML = '<audio controls style="width:100%;" src="' + src + '"></audio>';
+      } else {
+        holder.innerHTML = '<a class="btn secondary" style="display:block; text-align:center; text-decoration:none;" download href="' + src + '">تنزيل الملف</a>';
+      }
+    }).catch(function(e){
+      holder.innerHTML = '<button class="btn secondary" type="button" style="min-height:40px; font-size:14px;">حاول تاني</button>';
+      holder.querySelector("button").addEventListener("click", function(){ waBindMedia(holder.parentNode); });
     });
   });
 }
