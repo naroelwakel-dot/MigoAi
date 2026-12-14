@@ -6626,8 +6626,7 @@ function loadWhatsapp(){
 }
 function renderWaStats(){
   var d = waState.stats || {};
-  var pair = d.paired ? "مقترن وشغال ✅"
-    : (d.pairing_pending ? "في كود اقتران مستني التفعيل" : "لسه ما اقترنش");
+  var pair = d.paired ? "الحفظ التلقائي شغال ✅" : "لسه ما وصلش أول حفظ";
   var h = '<div style="display:flex; gap:8px; flex-wrap:wrap;">';
   [["رسالة محفوظة", d.messages || 0], ["محذوفة مسترجعة", d.deleted || 0],
    ["محادثة", d.conversations || 0]].forEach(function(p){
@@ -6636,10 +6635,10 @@ function renderWaStats(){
       + '<div class="sub" style="color:var(--muted); font-size:12px;">' + esc(p[0]) + "</div></div>";
   });
   h += "</div>";
-  h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:10px;">حالة الاقتران: <b>' + esc(pair) + "</b>"
+  h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:10px;">الحفظ التلقائي: <b>' + esc(pair) + "</b>"
     + " · آخر باك اب: " + esc(d.last_backup ? waFmtTs(d.last_backup) : "لسه مفيش") + "</div>";
   if (!d.paired){
-    h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:6px;">عشان الباك اب يشتغل: افتح تطبيق WhatsApp Go على موبايلك ← الإعدادات ← اقتران، وابعت الكود الـ٦ أرقام لميوز وهو يفعّله. لحد ما ده يحصل، الرسايل بتتحفظ على الموبايل بس.</div>';
+    h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:6px;">الحفظ دايركت وتلقائي: ثبّت تطبيق WhatsApp Go وافتحه وفعّل صلاحيات الإشعارات والملفات والبطارية، والرسايل هتظهر هنا لوحدها من غير أي خطوة تانية.</div>';
   }
   $("waStats").innerHTML = h;
 }
@@ -6652,7 +6651,7 @@ function renderWaConvs(){
   if (!rows.length){
     box.innerHTML = '<div class="sub" style="color:var(--muted)">'
       + (waState.convs.length ? "مفيش محادثة بالاسم ده."
-        : "لسه مفيش رسايل في الباك اب. أول ما الاقتران يتم والرسايل توصل موبايلك، هتظهر هنا.") + "</div>";
+        : "لسه مفيش رسايل محفوظة. أول ما التطبيق يشتغل على موبايلك والرسايل توصله، هتظهر هنا لوحدها.") + "</div>";
     return;
   }
   box.innerHTML = rows.map(function(c, i){
