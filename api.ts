@@ -83,6 +83,10 @@ import {
   handleControlGeminiRequest,
 } from "./control/gemini.ts";
 import {
+  type ControlWhatsappDeps,
+  handleControlWhatsappRequest,
+} from "./control/whatsapp.ts";
+import {
   type ControlPageDeps,
   handleControlPageRequest,
 } from "./control/page.ts";
@@ -636,6 +640,21 @@ function getControlGeminiDeps(): ControlGeminiDeps {
     logError,
   };
   return _controlGeminiDeps;
+}
+
+let _controlWhatsappDeps: ControlWhatsappDeps | null = null;
+function getControlWhatsappDeps(): ControlWhatsappDeps {
+  if (_controlWhatsappDeps) return _controlWhatsappDeps;
+  _controlWhatsappDeps = {
+    botClient: new BridgeBotControlProxyClient({
+      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
+      bridgeTokenOf: controlBridgeTokenOf(),
+    }),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlWhatsappDeps;
 }
 
 let _controlPaymentsDeps: ControlPaymentsDeps | null = null;
@@ -2780,6 +2799,11 @@ Deno.serve(async (req: Request) => {
         getControlGeminiDeps(),
       );
       if (geminiRes) return geminiRes;
+      const whatsappRes = await handleControlWhatsappRequest(
+        req,
+        getControlWhatsappDeps(),
+      );
+      if (whatsappRes) return whatsappRes;
       const pageRes = await handleControlPageRequest(
         req,
         getControlPageDeps(),
