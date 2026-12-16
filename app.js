@@ -6,7 +6,7 @@
 const SESSION_STORAGE_KEY = 'migo_active_member_v2';
 const CART_STORAGE_KEY = 'migo_cart_v2';
 const DENO_API_URL = "https://migoai-72.naroelwakel-dot.deno.net";
-const WHATSAPP_NUMBER = "201060934020";
+const WHATSAPP_NUMBER = "201020323432";
 
 // تهيئة المتغيرات التشغيلية
 let currentSMMPlatform = null;

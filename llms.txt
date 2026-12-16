@@ -7,7 +7,7 @@ Key facts:
 - Currency: Egyptian Pound (EGP). All prices are final retail prices in EGP.
 - Delivery: to the player ID / username, usually within 2 to 5 minutes, no password required.
 - Payments: Vodafone Cash, Etisalat Cash, InstaPay, Telda, Binance Pay, RedotPay, Credit or Debit Card, valU, Tamara, Tabby, Souhoola, Forsa, Aman.
-- Ordering and support: WhatsApp https://wa.me/201060934020
+- Ordering and support: WhatsApp https://wa.me/201020323432
 - Language: Arabic (ar), right-to-left.
 
 ## Full price list (static HTML, no JavaScript needed)

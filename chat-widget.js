@@ -5,7 +5,7 @@
 // ==============================================================================
 (function () {
   var API = 'https://migoai-72.naroelwakel-dot.deno.net/chat';
-  var WA = 'https://wa.me/201060934020';
+  var WA = 'https://wa.me/201020323432';
   // سوبا بيز بتاعت المتجر: بنرفع عليها صورة التحويل، والمفتاح ده (anon) للرفع بس -
   // الجدول والبَكِت مقفولين للقراءة، فمفيش حد يقرأ صور العملاء من برّه.
   var SB_URL = 'https://qjlivjzgrqyitqxcdtlk.supabase.co';

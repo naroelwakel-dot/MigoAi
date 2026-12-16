@@ -1993,7 +1993,7 @@ const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gem
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
 const SITE_URL = "https://migoai.shop/";
-const WHATSAPP = "https://wa.me/201060934020";
+const WHATSAPP = "https://wa.me/201020323432";
 
 // Store-chat personalities. The widget picks one per visitor and sends its id as
 // `persona`; replies keep that name + gender grammar so the customer always talks to
@@ -2010,7 +2010,7 @@ const PERSONAS: Record<string, { name: string; gender: "m" | "f"; style: string 
 const HANDOFF_RE =
   /(خدمة\s*العملاء|خدمه\s*العملاء|خدمة\s*عملاء|أكلم\s*حد|اكلم\s*حد|عا[ييو]ز\s*(أ|ا)?كلم|كلّ?م\s*حد|أكلم\s*مين|اكلم\s*مين|موظف|بني\s*آدم|بنى\s*ادم|حد\s*من\s*الفريق|وكيل|مسؤول|مسئول|أشتكي|اشتكي|شكوى|شكوه|حوّ?لني|مش\s*بوت|إنسان|انسان|agent|human|support|representative)/i;
 
-const WHATSAPP_NUM = "01060934020"; // نفس رقم الواتساب (بصيغة محلية مصرية) للعرض في الرسالة
+const WHATSAPP_NUM = "01020323432"; // نفس رقم الواتساب (بصيغة محلية مصرية) للعرض في الرسالة
 
 function handoffReply(currentId: string): { reply: string; persona: string } {
   const ids = Object.keys(PERSONAS);
