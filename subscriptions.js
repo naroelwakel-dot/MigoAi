@@ -7,6 +7,7 @@ const subscriptionsData = [
   // --- 2. برامج التصميم والإنتاجية (Design & Productivity) ---
   {
     id: "adobe_cc",
+    oos: true,
     name: "Adobe Creative Cloud",
     provider: "Adobe الرسمي",
     category: "design",
@@ -48,6 +49,7 @@ const subscriptionsData = [
   },
   {
     id: "canva_pro",
+    oos: true,
     name: "Canva Pro",
     provider: "Canva الرسمي",
     category: "design",
@@ -267,6 +269,7 @@ const subscriptionsData = [
   },
   {
     id: "coursera_premium",
+    oos: true,
     name: "Coursera Premium",
     provider: "Coursera",
     category: "productivity",

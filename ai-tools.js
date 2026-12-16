@@ -114,7 +114,7 @@ const aiProducts = [
         packages: [
             { id: 'gemini_18m', name: 'Gemini AI Pro — 18 شهر — 1032 ج.م', duration: '18 شهر', price: 1032 },
             { id: 'gemini_ai_pro_12m', name: 'Google AI Pro — 12 شهر (FW) — نفد المخزون', duration: '12 شهر (FW)', price: 63, oos: true },
-            { id: 'gemini_ai_plus_3m', name: 'Google AI Plus — 3 شهور (FW) — 41 ج.م', duration: '3 شهور (FW)', price: 41 }
+            { id: 'gemini_ai_plus_3m', name: 'Google AI Plus — 3 شهور (FW) — نفد المخزون', duration: '3 شهور (FW)', price: 41, oos: true }
         ]
     },
     // اشتراك الطلاب (Google Student): منتج تحقق — السعر ثابت بقرار
