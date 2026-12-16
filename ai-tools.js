@@ -112,7 +112,7 @@ const aiProducts = [
         banner: 'images/ai/gemini_pro.webp', bannerAnim: 'images/ai/gemini_pro-anim.webp',
         desc: 'اشتراك رسمي متكامل مع وصول دائم لأحدث النماذج المتقدمة.',
         packages: [
-            { id: 'gemini_18m', name: 'Gemini AI Pro — 18 شهر — 1032 ج.م', duration: '18 شهر', price: 1032 },
+            { id: 'gemini_18m', name: 'Gemini AI Pro — 18 شهر — نفد المخزون', duration: '18 شهر', price: 1032, oos: true },
             { id: 'gemini_ai_pro_12m', name: 'Google AI Pro — 12 شهر (FW) — نفد المخزون', duration: '12 شهر (FW)', price: 63, oos: true },
             { id: 'gemini_ai_plus_3m', name: 'Google AI Plus — 3 شهور (FW) — نفد المخزون', duration: '3 شهور (FW)', price: 41, oos: true }
         ]
