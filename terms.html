@@ -102,7 +102,7 @@ footer{border-top:1px solid #1f2530;margin-top:44px;padding-top:18px;font-size:1
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   try {
-    fetch('https://migoai-72.naroelwakel-dot.deno.net/site/content')
+    fetch('https://bot.migoai.shop/store-api/site/content')
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
         if (!data || !data.ok || !data.content) return;
