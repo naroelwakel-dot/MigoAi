@@ -676,3 +676,28 @@ header.sticky.is-scrolled.search-open #searchRow {
     .sky-card select { min-height: 42px; }
     .sky-card select:focus { border-color: rgba(242, 181, 61, 0.6) !important; }
     .coin-picker-btn { min-height: 42px; }
+
+    /* ================================================================
+       Mobile overlay fix (2026-12-20): product view + slide-over panels
+       used Tailwind classes (z-[60], pt-28, pb-16, w-[42rem],
+       max-w-[94vw]) that are absent from the precompiled tailwind.css,
+       so the product card rendered UNDER the sticky header/search and
+       the chat widget on phones. Rules below supply the missing
+       layout directly. Presentation only.
+       ================================================================ */
+    #productView { z-index: 210; }
+    #productView .pv-wrap { padding-top: 1rem; padding-bottom: 6rem; }
+    #coinsPanel > aside, #vccPanel > aside, #ratesPanel > aside,
+    #trustPanel > aside, #reviewsPanel > aside, #walletPanel > aside {
+        width: min(42rem, 94vw);
+    }
+    @media (max-width: 480px) {
+        /* header row must fit logo + title + sign-in + cart + menu */
+        header .max-w-6xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+        header .max-w-6xl > div:first-child { gap: 0.5rem; }
+        header .max-w-6xl > div:first-child > div:first-child { gap: 0.4rem; }
+        header a[href="#"] { gap: 0.4rem; }
+        header a[href="#"] span:first-child { font-size: 0.78rem; }
+        header a[href="#"] span:last-child { font-size: 0.5rem; letter-spacing: 0.04em; }
+        #navLoginBtn { padding: 0.4rem 0.6rem; }
+    }
