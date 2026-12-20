@@ -40,7 +40,7 @@ export const BRIDGE_TOKEN_KEY = "sheerid_bridge_token";
 // افتراضيًا (إلا لو اتضبط SHEERID_WEBHOOK_URL) عشان اكتمال التحقق
 // يصحّي مسار /sheerid/callback عندنا زي تصميم البوت بالظبط.
 export const SITE_CALLBACK_URL =
-  "https://migoai-72.naroelwakel-dot.deno.net/sheerid/callback";
+  "https://bot.migoai.shop/store-api/sheerid/callback";
 
 // عنوان خدمة التحقق بييجي من البيئة (SHEERID_BASE_URL) بس — مفيش
 // نطاق مورّد مكتوب في الكود (إصلاح اللجنة #10: قاعدة العلامة
