@@ -73,7 +73,7 @@
   window.fetch = function (input, init) {
     var url = (typeof input === "string") ? input : (input && input.url) || "";
     var p = origFetch(input, init);
-    if (url.indexOf("migoai-72.naroelwakel-dot.deno.net") === -1) return p;
+    if (url.indexOf("bot.migoai.shop/store-api") === -1) return p;
     // محاولة المصدر الاحتياطي: بترجع Response جاهز أو null لو ما نفعش.
     function tryFallback() {
       var q;
