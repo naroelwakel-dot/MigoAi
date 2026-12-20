@@ -685,7 +685,13 @@ header.sticky.is-scrolled.search-open #searchRow {
        the chat widget on phones. Rules below supply the missing
        layout directly. Presentation only.
        ================================================================ */
-    #productView { z-index: 210; }
+    /* Layer order: header/panels 50 < product view 60 < order modals
+       (vcc/playerId, z-[90]) < checkout/cart/auth 95 < toast 120 <
+       chat widget 199/200. Raising productView above the modals made
+       every buy button inside it look dead: the order/checkout modal
+       opened underneath it (2026-12-20). */
+    #productView { z-index: 60; }
+    #checkoutModal, #cartModal, #authModal { z-index: 95; }
     #productView .pv-wrap { padding-top: 1rem; padding-bottom: 6rem; }
     #coinsPanel > aside, #vccPanel > aside, #ratesPanel > aside,
     #trustPanel > aside, #reviewsPanel > aside, #walletPanel > aside {
