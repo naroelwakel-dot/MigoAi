@@ -22,7 +22,7 @@
   "use strict";
   if (window.MIGO_CLIENT_ERROR_REPORTING === false) return;
 
-  var ENDPOINT = "https://migoai-72.naroelwakel-dot.deno.net/client-error";
+  var ENDPOINT = "https://bot.migoai.shop/store-api/client-error";
   var MAX_REPORTS = 5;
   var sent = 0;
   var seen = {};
