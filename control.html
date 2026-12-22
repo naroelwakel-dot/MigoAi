@@ -583,6 +583,7 @@
     </div>
     <input id="waSearch" type="search" placeholder="ابحث باسم أو رقم…" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-family:inherit; font-size:15px; margin-bottom:8px;">
     <div id="waList"><div class="sub" style="color:var(--muted)">بيحمّل المحادثات…</div></div>
+    <button class="btn secondary hidden" id="waMoreBtn" type="button" style="width:100%; margin-top:10px;">تحميل المزيد</button>
     <div class="row-actions" style="margin-top:12px;">
       <button class="btn secondary" id="waReloadBtn" type="button">تحديث</button>
     </div>
@@ -591,6 +592,7 @@
   <section class="card hidden" id="waChatCard">
     <button class="btn secondary" id="waChatBackBtn" type="button" style="margin-bottom:10px;">رجوع للمحادثات</button>
     <h2 id="waChatTitle"></h2>
+    <button class="btn secondary hidden" id="waOlderBtn" type="button" style="width:100%; margin-bottom:10px;">رسائل أقدم</button>
     <div id="waChat"></div>
   </section>
 </main>
@@ -6575,7 +6577,7 @@ function geminiGatewayLine(g){
 // /control/bot-whatsapp-* (بوابة الأدمن ثم البوت ثم خادم
 // WhatsApp Go على ألفا).
 // ============================================================
-var waState = { loaded: false, tab: "all", convs: [], stats: null };
+var waState = { loaded: false, tab: "all", convs: [], stats: null, offset: 0, total: 0, q: "", chatConv: "", chatOffset: 0, chatTotal: 0, searchTimer: null };
 function waFmtTs(ms){
   if (!ms) return "—";
   try { return new Date(ms).toLocaleString("ar-EG"); } catch (e) { return "—"; }
@@ -6595,8 +6597,16 @@ function ensureWhatsappLoaded(){
   $("waTabAll").addEventListener("click", function(){ waSetTab("all"); });
   $("waTabDeleted").addEventListener("click", function(){ waSetTab("deleted"); });
   $("waSearch").addEventListener("input", function(){
-    if (waState.tab === "all") renderWaConvs();
+    clearTimeout(waState.searchTimer);
+    waState.searchTimer = setTimeout(function(){
+      waState.q = ($("waSearch").value || "").trim();
+      if (waState.tab === "all") loadWaConvs(true);
+    }, 350);
   });
+  $("waMoreBtn").addEventListener("click", function(){
+    if (waState.tab === "deleted") loadWaDeleted(false); else loadWaConvs(false);
+  });
+  $("waOlderBtn").addEventListener("click", loadWaOlder);
   $("waChatBackBtn").addEventListener("click", function(){
     $("waChatCard").classList.add("hidden");
     $("waListCard").classList.remove("hidden");
@@ -6609,19 +6619,31 @@ function waSetTab(tab){
   $("waTabDeleted").className = "btn" + (tab === "deleted" ? "" : " secondary");
   $("waTabAll").style.flex = "1"; $("waTabDeleted").style.flex = "1";
   $("waSearch").style.display = tab === "all" ? "" : "none";
-  if (tab === "deleted") loadWaDeleted(); else renderWaConvs();
+  if (tab === "deleted") loadWaDeleted(true); else loadWaConvs(true);
+}
+function waRetryBox(msg, fnName){
+  return '<div class="msg err">' + esc(msg)
+    + ' <button class="btn secondary" type="button" onclick="' + fnName + '()" style="margin-inline-start:8px;">إعادة المحاولة</button></div>';
 }
 function loadWhatsapp(){
   api("/control/bot-whatsapp-stats").then(function(d){
     waState.stats = d; renderWaStats();
   }).catch(function(e){
-    $("waStats").innerHTML = '<div class="msg err">' + esc(errText(e, "whatsapp")) + "</div>";
+    $("waStats").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
   });
-  api("/control/bot-whatsapp-conversations").then(function(d){
-    waState.convs = d.rows || [];
-    if (waState.tab === "all") renderWaConvs();
+  if (waState.tab === "deleted") loadWaDeleted(true); else loadWaConvs(true);
+}
+function loadWaConvs(reset){
+  if (reset){ waState.offset = 0; waState.convs = []; }
+  var url = "/control/bot-whatsapp-conversations?limit=50&offset=" + waState.offset
+    + (waState.q ? "&q=" + encodeURIComponent(waState.q) : "");
+  api(url).then(function(d){
+    waState.convs = waState.convs.concat(d.rows || []);
+    waState.total = d.total || waState.convs.length;
+    waState.offset = waState.convs.length;
+    renderWaConvs();
   }).catch(function(e){
-    $("waList").innerHTML = '<div class="msg err">' + esc(errText(e, "whatsapp")) + "</div>";
+    $("waList").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
   });
 }
 function renderWaStats(){
@@ -6643,10 +6665,8 @@ function renderWaStats(){
   $("waStats").innerHTML = h;
 }
 function renderWaConvs(){
-  var q = ($("waSearch").value || "").trim();
-  var rows = waState.convs.filter(function(c){
-    return !q || String(c.conv || "").indexOf(q) >= 0;
-  });
+  var rows = waState.convs;
+  $("waMoreBtn").classList.toggle("hidden", waState.convs.length >= waState.total);
   var box = $("waList");
   if (!rows.length){
     box.innerHTML = '<div class="sub" style="color:var(--muted)">'
@@ -6660,6 +6680,7 @@ function renderWaConvs(){
       + '<div style="flex:1; min-width:0;"><b>' + esc(c.conv || "") + "</b>"
       + (c.is_group ? ' <span class="sub" style="color:var(--muted); font-size:11px;">(جروب)</span>' : "")
       + '<div class="sub" style="color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'
+      + (c.last_direction === "out" ? '<span style="color:var(--gold); font-weight:700;">أنت: </span>' : "")
       + (c.last_deleted ? '<span style="color:var(--red); font-weight:700;">🗑 محذوفة: </span>' : "")
       + esc(preview) + "</div></div>"
       + '<div style="text-align:left; font-size:11px; color:var(--muted);">' + esc(waFmtTs(c.last_ts))
@@ -6673,8 +6694,12 @@ function renderWaConvs(){
   });
 }
 function waBubble(m, showConv){
-  var h = '<div style="max-width:85%; margin:6px 0; padding:9px 11px; border-radius:14px; background:var(--surface2);'
-    + (m.deleted ? " border:1px dashed var(--red); background:rgba(229,57,53,.08);" : "") + '">';
+  var isOut = m.direction === "out";
+  var h = '<div style="max-width:85%; margin:6px 0; padding:9px 11px; border-radius:14px; '
+    + (isOut ? "margin-inline-start:auto; background:rgba(212,175,55,.16); border:1px solid var(--gold);"
+             : "margin-inline-end:auto; background:var(--surface2);")
+    + (m.deleted ? " border:1px dashed var(--red); background:rgba(229,57,53,.08);" : "") + '">'
+    + (isOut ? '<div style="font-size:11px; font-weight:700; color:var(--gold);">أنت</div>' : "");
   if (m.deleted){
     h += '<div style="color:var(--red); font-size:11px; font-weight:700;">🗑 حذفها صاحبها'
       + (m.deleted_ts ? " " + esc(waFmtTs(m.deleted_ts)) : "") + " — النص محفوظ عندك</div>";
@@ -6718,32 +6743,80 @@ function waBindMedia(box){
     });
   });
 }
+function waDayLabel(ts){
+  var d = new Date(ts), now = new Date();
+  var same = function(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); };
+  if (same(d, now)) return "اليوم";
+  var y = new Date(now); y.setDate(now.getDate()-1);
+  if (same(d, y)) return "أمس";
+  try { return d.toLocaleDateString("ar-EG", { weekday:"long", day:"numeric", month:"long", year:"numeric" }); }
+  catch(e){ return d.toDateString(); }
+}
+function waChatHtml(rows){
+  var h = "", lastDay = "";
+  rows.forEach(function(m){
+    var day = m.ts ? new Date(m.ts).toDateString() : "";
+    if (day && day !== lastDay){
+      lastDay = day;
+      h += '<div style="text-align:center; margin:14px 0 6px;"><span style="background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:3px 12px; font-size:12px; color:var(--muted);">'
+        + esc(waDayLabel(m.ts)) + "</span></div>";
+    }
+    h += waBubble(m, false);
+  });
+  return h;
+}
 function openWaChat(conv){
+  waState.chatConv = conv; waState.chatOffset = 0; waState.chatTotal = 0;
   $("waChatTitle").textContent = conv;
   $("waChat").innerHTML = '<div class="sub" style="color:var(--muted)">بيحمّل الشات…</div>';
+  $("waOlderBtn").classList.add("hidden");
   $("waListCard").classList.add("hidden");
   $("waChatCard").classList.remove("hidden");
   window.scrollTo({ top: 0 });
-  api("/control/bot-whatsapp-messages?conv=" + encodeURIComponent(conv)).then(function(d){
+  api("/control/bot-whatsapp-messages?limit=100&offset=0&conv=" + encodeURIComponent(conv)).then(function(d){
     var rows = d.rows || [];
-    $("waChat").innerHTML = rows.length
-      ? rows.map(function(m){ return waBubble(m, false); }).join("")
+    waState.chatTotal = d.total || rows.length;
+    waState.chatOffset = rows.length;
+    $("waChat").innerHTML = rows.length ? waChatHtml(rows)
       : '<div class="sub" style="color:var(--muted)">مفيش رسايل محفوظة في المحادثة دي.</div>';
+    $("waOlderBtn").classList.toggle("hidden", waState.chatOffset >= waState.chatTotal);
     waBindMedia($("waChat"));
+    window.scrollTo({ top: document.body.scrollHeight });
   }).catch(function(e){
-    $("waChat").innerHTML = '<div class="msg err">' + esc(errText(e, "whatsapp")) + "</div>";
+    $("waChat").innerHTML = waRetryBox(errText(e, "whatsapp"), "waRetryChat");
   });
 }
-function loadWaDeleted(){
-  $("waList").innerHTML = '<div class="sub" style="color:var(--muted)">بيحمّل المحذوفة…</div>';
-  api("/control/bot-whatsapp-deleted").then(function(d){
+function waRetryChat(){ openWaChat(waState.chatConv); }
+function loadWaOlder(){
+  var btn = $("waOlderBtn"); btn.disabled = true; btn.textContent = "بيحمّل…";
+  api("/control/bot-whatsapp-messages?limit=100&offset=" + waState.chatOffset
+      + "&conv=" + encodeURIComponent(waState.chatConv)).then(function(d){
     var rows = d.rows || [];
-    $("waList").innerHTML = rows.length
-      ? rows.map(function(m){ return waBubble(m, true); }).join("")
-      : '<div class="sub" style="color:var(--muted)">مفيش رسايل محذوفة محفوظة لحد دلوقتي.</div>';
+    waState.chatOffset += rows.length;
+    var oldH = document.body.scrollHeight;
+    $("waChat").innerHTML = waChatHtml(rows) + $("waChat").innerHTML;
+    waBindMedia($("waChat"));
+    window.scrollTo({ top: document.body.scrollHeight - oldH });
+    btn.disabled = false; btn.textContent = "رسائل أقدم";
+    btn.classList.toggle("hidden", waState.chatOffset >= waState.chatTotal);
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = "حاول تاني";
+    alert(errText(e, "whatsapp"));
+  });
+}
+function loadWaDeleted(reset){
+  if (reset){ waState.offset = 0; waState.convs = []; $("waList").innerHTML = '<div class="sub" style="color:var(--muted)">بيحمّل المحذوفة…</div>'; }
+  api("/control/bot-whatsapp-deleted?limit=50&offset=" + waState.offset).then(function(d){
+    var rows = d.rows || [];
+    waState.total = d.total || rows.length;
+    waState.offset += rows.length;
+    var html = rows.map(function(m){ return waBubble(m, true); }).join("");
+    if (reset) $("waList").innerHTML = html || '<div class="sub" style="color:var(--muted)">مفيش رسايل محذوفة محفوظة لحد دلوقتي.</div>';
+    else $("waList").innerHTML += html;
+    $("waMoreBtn").classList.toggle("hidden", waState.offset >= waState.total);
     waBindMedia($("waList"));
   }).catch(function(e){
-    $("waList").innerHTML = '<div class="msg err">' + esc(errText(e, "whatsapp")) + "</div>";
+    $("waList").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
   });
 }
 function ensureGeminiLoaded(){
