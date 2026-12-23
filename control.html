@@ -558,6 +558,37 @@
   </section>
 </main>
 
+<main id="whatsappMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="whatsapp">رجوع</button>
+  <div class="msg" id="waMsg" role="status"></div>
+
+  <section class="card">
+    <h2>واتساب — النسخة الاحتياطية</h2>
+    <div class="sub" style="color:var(--muted); font-size:12px;">دي نسخة الحفظ الزيادة من تطبيق WhatsApp Go على موبايلك: الرسايل اللي وصلتك، والمحذوفة منها بنصها الأصلي. الشاشة دي ليك انت بس، وللعرض فقط.</div>
+    <div id="waStats" style="margin-top:10px;"><div class="sub" style="color:var(--muted)">بيحمّل…</div></div>
+  </section>
+
+  <section class="card" id="waListCard">
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button class="btn" id="waTabAll" type="button" style="flex:1;">المحادثات</button>
+      <button class="btn secondary" id="waTabDeleted" type="button" style="flex:1;">المحذوفة بس</button>
+    </div>
+    <input id="waSearch" type="search" placeholder="ابحث باسم أو رقم…" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-family:inherit; font-size:15px; margin-bottom:8px;">
+    <div id="waList"><div class="sub" style="color:var(--muted)">بيحمّل المحادثات…</div></div>
+    <button class="btn secondary hidden" id="waMoreBtn" type="button" style="width:100%; margin-top:10px;">تحميل المزيد</button>
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn secondary" id="waReloadBtn" type="button">تحديث</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="waChatCard">
+    <button class="btn secondary" id="waChatBackBtn" type="button" style="margin-bottom:10px;">رجوع للمحادثات</button>
+    <h2 id="waChatTitle"></h2>
+    <button class="btn secondary hidden" id="waOlderBtn" type="button" style="width:100%; margin-bottom:10px;">رسائل أقدم</button>
+    <div id="waChat"></div>
+  </section>
+</main>
+
 <main id="pageMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="page">رجوع</button>
   <div class="msg" id="pageMsg" role="status"></div>
@@ -1707,7 +1738,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع", browsers: "المتصفحات" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", whatsapp: "واتساب", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع", browsers: "المتصفحات" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1724,6 +1755,7 @@ function showView(name){
   $("catalogMain").classList.toggle("hidden", name !== "catalog");
   $("suppliersMain").classList.toggle("hidden", name !== "suppliers");
   $("geminiMain").classList.toggle("hidden", name !== "gemini");
+  $("whatsappMain").classList.toggle("hidden", name !== "whatsapp");
   $("pageMain").classList.toggle("hidden", name !== "page");
   $("paymentsMain").classList.toggle("hidden", name !== "payments");
   $("serversMain").classList.toggle("hidden", name !== "servers");
@@ -1747,7 +1779,7 @@ function showView(name){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors" || name === "browsers") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "whatsapp" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors" || name === "browsers") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1786,6 +1818,11 @@ function refreshVisibleView(){
     if (typeof loadGeminiOrders !== "function") return;
     viewRefreshedAt[name] = now;
     loadGeminiOrders(geminiState.offset || 0);
+  } else if (name === "whatsapp") {
+    if (typeof waState === "undefined" || !waState.loaded) return;
+    if (typeof loadWhatsapp !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadWhatsapp();
   } else if (name === "page") {
     if (typeof pageState === "undefined" || !pageState.loaded) return;
     if (typeof loadPageState !== "function") return;
@@ -1979,7 +2016,7 @@ $("sheetBody").addEventListener("click", function(ev){
   showView(view);
   var ensureMap = {
     prices: ensurePricesLoaded, catalog: ensureCatalogLoaded,
-    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, browsers: ensureBrowsersLoaded, fleet: ensureFleetLoaded, connect: ensureConnectLoaded,
+    suppliers: ensureSuppliersLoaded, gemini: ensureGeminiLoaded, whatsapp: ensureWhatsappLoaded, page: ensurePageLoaded, payments: ensurePaymentsLoaded, servers: ensureServersLoaded, browsers: ensureBrowsersLoaded, fleet: ensureFleetLoaded, connect: ensureConnectLoaded,
     partners: ensurePartnersLoaded,
     coupons: ensureCouponsLoaded,
     merchants: ensureMerchantsLoaded, events: ensureEventsLoaded,
@@ -2279,7 +2316,7 @@ var MORE_GROUPS = [
     ["partners", "توريد الشركاء"],
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والقنوات", screens: [
-    ["page", "رسايل الصفحة"], ["channel", "القناة"], ["events", "الأحداث"],
+    ["whatsapp", "واتساب"], ["page", "رسايل الصفحة"], ["channel", "القناة"], ["events", "الأحداث"],
     ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "الفلوس", screens: [
@@ -2639,7 +2676,7 @@ var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
   channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
-  gemini: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1, browsers: 1
+  gemini: 1, whatsapp: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1, browsers: 1
 };
 function backRecordOf(from, to, isBackNav){
   if (isBackNav) return null;
@@ -6594,6 +6631,254 @@ function geminiGatewayLine(g){
   return line;
 }
 /*PURE-GEMINI-END*/
+// ============================================================
+// شاشة «واتساب»: باك اب WhatsApp Go — إحصائيات ومحادثات
+// ومحذوفة وشات كامل بالوسائط. قراءة فقط، والبيانات من
+// /control/bot-whatsapp-* (بوابة الأدمن ثم البوت ثم خادم
+// WhatsApp Go على ألفا).
+// ============================================================
+var waState = { loaded: false, tab: "all", convs: [], stats: null, offset: 0, total: 0, q: "", chatConv: "", chatOffset: 0, chatTotal: 0, searchTimer: null };
+function waFmtTs(ms){
+  if (!ms) return "—";
+  try { return new Date(ms).toLocaleString("ar-EG"); } catch (e) { return "—"; }
+}
+function waKindLabel(kind){
+  if (kind === "image") return "صورة";
+  if (kind === "voice" || kind === "audio") return "رسالة صوتية";
+  if (kind === "video") return "فيديو";
+  if (kind === "document") return "مستند";
+  if (kind === "sticker") return "ملصق";
+  return "";
+}
+function ensureWhatsappLoaded(){
+  if (waState.loaded) return;
+  waState.loaded = true;
+  $("waReloadBtn").addEventListener("click", loadWhatsapp);
+  $("waTabAll").addEventListener("click", function(){ waSetTab("all"); });
+  $("waTabDeleted").addEventListener("click", function(){ waSetTab("deleted"); });
+  $("waSearch").addEventListener("input", function(){
+    clearTimeout(waState.searchTimer);
+    waState.searchTimer = setTimeout(function(){
+      waState.q = ($("waSearch").value || "").trim();
+      if (waState.tab === "all") loadWaConvs(true);
+    }, 350);
+  });
+  $("waMoreBtn").addEventListener("click", function(){
+    if (waState.tab === "deleted") loadWaDeleted(false); else loadWaConvs(false);
+  });
+  $("waOlderBtn").addEventListener("click", loadWaOlder);
+  $("waChatBackBtn").addEventListener("click", function(){
+    $("waChatCard").classList.add("hidden");
+    $("waListCard").classList.remove("hidden");
+  });
+  loadWhatsapp();
+}
+function waSetTab(tab){
+  waState.tab = tab;
+  $("waTabAll").className = "btn" + (tab === "all" ? "" : " secondary");
+  $("waTabDeleted").className = "btn" + (tab === "deleted" ? "" : " secondary");
+  $("waTabAll").style.flex = "1"; $("waTabDeleted").style.flex = "1";
+  $("waSearch").style.display = tab === "all" ? "" : "none";
+  if (tab === "deleted") loadWaDeleted(true); else loadWaConvs(true);
+}
+function waRetryBox(msg, fnName){
+  return '<div class="msg err">' + esc(msg)
+    + ' <button class="btn secondary" type="button" onclick="' + fnName + '()" style="margin-inline-start:8px;">إعادة المحاولة</button></div>';
+}
+function loadWhatsapp(){
+  api("/control/bot-whatsapp-stats").then(function(d){
+    waState.stats = d; renderWaStats();
+  }).catch(function(e){
+    $("waStats").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
+  });
+  if (waState.tab === "deleted") loadWaDeleted(true); else loadWaConvs(true);
+}
+function loadWaConvs(reset){
+  if (reset){ waState.offset = 0; waState.convs = []; }
+  var url = "/control/bot-whatsapp-conversations?limit=50&offset=" + waState.offset
+    + (waState.q ? "&q=" + encodeURIComponent(waState.q) : "");
+  api(url).then(function(d){
+    waState.convs = waState.convs.concat(d.rows || []);
+    waState.total = d.total || waState.convs.length;
+    waState.offset = waState.convs.length;
+    renderWaConvs();
+  }).catch(function(e){
+    $("waList").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
+  });
+}
+function renderWaStats(){
+  var d = waState.stats || {};
+  var pair = d.paired ? "الحفظ التلقائي شغال " : "لسه ما وصلش أول حفظ";
+  var h = '<div style="display:flex; gap:8px; flex-wrap:wrap;">';
+  [["رسالة محفوظة", d.messages || 0], ["محذوفة مسترجعة", d.deleted || 0],
+   ["محادثة", d.conversations || 0]].forEach(function(p){
+    h += '<div style="flex:1; min-width:90px; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center;">'
+      + '<div style="font-size:20px; font-weight:700; color:var(--gold);">' + esc(String(p[1])) + "</div>"
+      + '<div class="sub" style="color:var(--muted); font-size:12px;">' + esc(p[0]) + "</div></div>";
+  });
+  h += "</div>";
+  h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:10px;">الحفظ التلقائي: <b>' + esc(pair) + "</b>"
+    + " · آخر باك اب: " + esc(d.last_backup ? waFmtTs(d.last_backup) : "لسه مفيش") + "</div>";
+  if (!d.paired){
+    h += '<div class="sub" style="color:var(--muted); font-size:13px; margin-top:6px;">الحفظ دايركت وتلقائي: ثبّت تطبيق WhatsApp Go وافتحه وفعّل صلاحيات الإشعارات والملفات والبطارية، والرسايل هتظهر هنا لوحدها من غير أي خطوة تانية.</div>';
+  }
+  $("waStats").innerHTML = h;
+}
+function renderWaConvs(){
+  var rows = waState.convs;
+  $("waMoreBtn").classList.toggle("hidden", waState.convs.length >= waState.total);
+  var box = $("waList");
+  if (!rows.length){
+    box.innerHTML = '<div class="sub" style="color:var(--muted)">'
+      + (waState.convs.length ? "مفيش محادثة بالاسم ده."
+        : "لسه مفيش رسايل محفوظة. أول ما التطبيق يشتغل على موبايلك والرسايل توصله، هتظهر هنا لوحدها.") + "</div>";
+    return;
+  }
+  box.innerHTML = rows.map(function(c, i){
+    var preview = waKindLabel(c.last_kind) || c.preview || "";
+    return '<div class="row" data-wa-conv="' + i + '" style="align-items:flex-start; cursor:pointer;">'
+      + '<div style="flex:1; min-width:0;"><b>' + esc(c.conv || "") + "</b>"
+      + (c.is_group ? ' <span class="sub" style="color:var(--muted); font-size:11px;">(جروب)</span>' : "")
+      + '<div class="sub" style="color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'
+      + (c.last_direction === "out" ? '<span style="color:var(--gold); font-weight:700;">أنت: </span>' : "")
+      + (c.last_deleted ? '<span style="color:var(--red); font-weight:700;">محذوفة: </span>' : "")
+      + esc(preview) + "</div></div>"
+      + '<div style="text-align:left; font-size:11px; color:var(--muted);">' + esc(waFmtTs(c.last_ts))
+      + (c.deleted_n ? '<div style="color:var(--red); font-weight:700;">' + esc(String(c.deleted_n)) + "</div>" : "")
+      + "</div></div>";
+  }).join("");
+  box.querySelectorAll("[data-wa-conv]").forEach(function(el){
+    el.addEventListener("click", function(){
+      openWaChat(rows[+el.getAttribute("data-wa-conv")].conv);
+    });
+  });
+}
+function waBubble(m, showConv){
+  var isOut = m.direction === "out";
+  var h = '<div style="max-width:85%; margin:6px 0; padding:9px 11px; border-radius:14px; '
+    + (isOut ? "margin-inline-start:auto; background:rgba(212,175,55,.16); border:1px solid var(--gold);"
+             : "margin-inline-end:auto; background:var(--surface2);")
+    + (m.deleted ? " border:1px dashed var(--red); background:rgba(229,57,53,.08);" : "") + '">'
+    + (isOut ? '<div style="font-size:11px; font-weight:700; color:var(--gold);">أنت</div>' : "");
+  if (m.deleted){
+    h += '<div style="color:var(--red); font-size:11px; font-weight:700;">حذفها صاحبها'
+      + (m.deleted_ts ? " " + esc(waFmtTs(m.deleted_ts)) : "") + " — النص محفوظ عندك</div>";
+  }
+  if (showConv){
+    h += '<div style="font-size:12px; font-weight:700; color:var(--gold);">' + esc(m.conv || "")
+      + (m.sender && m.sender !== m.conv ? " · " + esc(m.sender) : "") + "</div>";
+  } else if (m.is_group && m.sender){
+    h += '<div style="font-size:12px; font-weight:700; color:var(--gold);">' + esc(m.sender) + "</div>";
+  }
+  var kindLabel = waKindLabel(m.kind);
+  if (m.text) h += '<div style="white-space:pre-wrap; word-break:break-word;">' + esc(m.text) + "</div>";
+  else if (kindLabel) h += "<div>" + esc(kindLabel) + "</div>";
+  if (m.media_file){
+    h += '<div id="waMedia-' + esc(m.uid) + '" data-wa-media="' + esc(m.uid)
+      + '" data-wa-kind="' + esc(m.kind || "") + '" style="margin-top:6px; color:var(--muted); font-size:13px;">بيحمّل…</div>';
+  } else if (m.kind && m.kind !== "text"){
+    h += '<div style="margin-top:6px; color:var(--muted); font-size:12px;">الملف لسه ما وصلش من التليفون — هيظهر هنا لوحده أول ما يوصل</div>';
+  }
+  h += '<div style="font-size:10px; color:var(--muted); text-align:left; margin-top:3px;">' + esc(waFmtTs(m.ts)) + "</div></div>";
+  return h;
+}
+function waBindMedia(box){
+  box.querySelectorAll("[data-wa-media]").forEach(function(holder){
+    var uid = holder.getAttribute("data-wa-media");
+    var kind = holder.getAttribute("data-wa-kind");
+    api("/control/bot-whatsapp-media?uid=" + encodeURIComponent(uid)).then(function(d){
+      var src = "data:" + (d.mime || "application/octet-stream") + ";base64," + (d.data || "");
+      if (kind === "image" || (d.mime || "").indexOf("image/") === 0){
+        holder.innerHTML = '<img alt="صورة محفوظة" style="max-width:100%; border-radius:10px; display:block;" src="' + src + '">';
+      } else if (kind === "video" || (d.mime || "").indexOf("video/") === 0){
+        holder.innerHTML = '<video controls preload="metadata" playsinline style="max-width:100%; border-radius:10px; display:block;" src="' + src + '"></video>';
+      } else if (kind === "voice" || kind === "audio" || (d.mime || "").indexOf("audio/") === 0){
+        holder.innerHTML = '<audio controls style="width:100%;" src="' + src + '"></audio>';
+      } else {
+        holder.innerHTML = '<a class="btn secondary" style="display:block; text-align:center; text-decoration:none;" download href="' + src + '">تنزيل الملف</a>';
+      }
+    }).catch(function(e){
+      holder.innerHTML = '<button class="btn secondary" type="button" style="min-height:40px; font-size:14px;">حاول تاني</button>';
+      holder.querySelector("button").addEventListener("click", function(){ waBindMedia(holder.parentNode); });
+    });
+  });
+}
+function waDayLabel(ts){
+  var d = new Date(ts), now = new Date();
+  var same = function(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); };
+  if (same(d, now)) return "اليوم";
+  var y = new Date(now); y.setDate(now.getDate()-1);
+  if (same(d, y)) return "أمس";
+  try { return d.toLocaleDateString("ar-EG", { weekday:"long", day:"numeric", month:"long", year:"numeric" }); }
+  catch(e){ return d.toDateString(); }
+}
+function waChatHtml(rows){
+  var h = "", lastDay = "";
+  rows.forEach(function(m){
+    var day = m.ts ? new Date(m.ts).toDateString() : "";
+    if (day && day !== lastDay){
+      lastDay = day;
+      h += '<div style="text-align:center; margin:14px 0 6px;"><span style="background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:3px 12px; font-size:12px; color:var(--muted);">'
+        + esc(waDayLabel(m.ts)) + "</span></div>";
+    }
+    h += waBubble(m, false);
+  });
+  return h;
+}
+function openWaChat(conv){
+  waState.chatConv = conv; waState.chatOffset = 0; waState.chatTotal = 0;
+  $("waChatTitle").textContent = conv;
+  $("waChat").innerHTML = '<div class="sub" style="color:var(--muted)">بيحمّل الشات…</div>';
+  $("waOlderBtn").classList.add("hidden");
+  $("waListCard").classList.add("hidden");
+  $("waChatCard").classList.remove("hidden");
+  window.scrollTo({ top: 0 });
+  api("/control/bot-whatsapp-messages?limit=100&offset=0&conv=" + encodeURIComponent(conv)).then(function(d){
+    var rows = d.rows || [];
+    waState.chatTotal = d.total || rows.length;
+    waState.chatOffset = rows.length;
+    $("waChat").innerHTML = rows.length ? waChatHtml(rows)
+      : '<div class="sub" style="color:var(--muted)">مفيش رسايل محفوظة في المحادثة دي.</div>';
+    $("waOlderBtn").classList.toggle("hidden", waState.chatOffset >= waState.chatTotal);
+    waBindMedia($("waChat"));
+    window.scrollTo({ top: document.body.scrollHeight });
+  }).catch(function(e){
+    $("waChat").innerHTML = waRetryBox(errText(e, "whatsapp"), "waRetryChat");
+  });
+}
+function waRetryChat(){ openWaChat(waState.chatConv); }
+function loadWaOlder(){
+  var btn = $("waOlderBtn"); btn.disabled = true; btn.textContent = "بيحمّل…";
+  api("/control/bot-whatsapp-messages?limit=100&offset=" + waState.chatOffset
+      + "&conv=" + encodeURIComponent(waState.chatConv)).then(function(d){
+    var rows = d.rows || [];
+    waState.chatOffset += rows.length;
+    var oldH = document.body.scrollHeight;
+    $("waChat").innerHTML = waChatHtml(rows) + $("waChat").innerHTML;
+    waBindMedia($("waChat"));
+    window.scrollTo({ top: document.body.scrollHeight - oldH });
+    btn.disabled = false; btn.textContent = "رسائل أقدم";
+    btn.classList.toggle("hidden", waState.chatOffset >= waState.chatTotal);
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = "حاول تاني";
+    alert(errText(e, "whatsapp"));
+  });
+}
+function loadWaDeleted(reset){
+  if (reset){ waState.offset = 0; waState.convs = []; $("waList").innerHTML = '<div class="sub" style="color:var(--muted)">بيحمّل المحذوفة…</div>'; }
+  api("/control/bot-whatsapp-deleted?limit=50&offset=" + waState.offset).then(function(d){
+    var rows = d.rows || [];
+    waState.total = d.total || rows.length;
+    waState.offset += rows.length;
+    var html = rows.map(function(m){ return waBubble(m, true); }).join("");
+    if (reset) $("waList").innerHTML = html || '<div class="sub" style="color:var(--muted)">مفيش رسايل محذوفة محفوظة لحد دلوقتي.</div>';
+    else $("waList").innerHTML += html;
+    $("waMoreBtn").classList.toggle("hidden", waState.offset >= waState.total);
+    waBindMedia($("waList"));
+  }).catch(function(e){
+    $("waList").innerHTML = waRetryBox(errText(e, "whatsapp"), "loadWhatsapp");
+  });
+}
 function ensureGeminiLoaded(){
   if (geminiState.loaded) return;
   geminiState.loaded = true;
