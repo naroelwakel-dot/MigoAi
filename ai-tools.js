@@ -112,9 +112,9 @@ const aiProducts = [
         banner: 'images/ai/gemini_pro.webp', bannerAnim: 'images/ai/gemini_pro-anim.webp',
         desc: 'دعوة عائلة جيمناي برو على إيميلك الشخصي: مساحة تخزين 5 تيرا، وضمان 7 أيام لكل شهر اشتراك. التسليم دعوة بتوصلك على حسابك بعد الدفع وتأكيد بلد ملف المدفوعات. ودعوة جيمناي بلس متاحة بـ75 جنيه.',
         packages: [
-            { id: 'gemini_pro_invite_3m', name: 'جيمناي برو دعوة عائلة — 3 شهور — 250 ج.م', duration: 'دعوة عائلة 3 شهور', price: 250, oos: true },
-            { id: 'gemini_pro_invite_6m', name: 'جيمناي برو دعوة عائلة — 6 شهور — 350 ج.م', duration: 'دعوة عائلة 6 شهور', price: 350, oos: true },
-            { id: 'gemini_plus_invite', name: 'جيمناي بلس دعوة عائلة — 75 ج.م', duration: 'بلس دعوة عائلة', price: 75, oos: true }
+            { id: 'gemini_pro_invite_3m', name: 'جيمناي برو دعوة عائلة — 3 شهور — 250 ج.م', duration: 'دعوة عائلة 3 شهور', price: 250 },
+            { id: 'gemini_pro_invite_6m', name: 'جيمناي برو دعوة عائلة — 6 شهور — 350 ج.م', duration: 'دعوة عائلة 6 شهور', price: 350 },
+            { id: 'gemini_plus_invite', name: 'جيمناي بلس دعوة عائلة — 75 ج.م', duration: 'بلس دعوة عائلة', price: 75 }
         ]
     },
     // اشتراك الطلاب (Google Student): منتج تحقق — السعر ثابت بقرار
