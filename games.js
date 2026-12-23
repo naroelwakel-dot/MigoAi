@@ -7,6 +7,7 @@ const gamesData = [
   {
     id: "pubg",
     name: "بابجي موبايل (PUBG)",
+    description: "شحن بابجي موبايل (PUBG) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Midasbuy الرسمي",
     banner: 'images/games/pubg-poster.webp', bannerAnim: 'images/games/pubg.webp',
     badge: "تسليم فوري بالـ ID ⚡",
@@ -30,6 +31,7 @@ const gamesData = [
   {
     id: "roblox",
     name: "روبلوكس (Roblox)",
+    description: "شحن روبلوكس (Roblox) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Codashop / Razer",
     banner: 'images/games/roblox-poster.webp', bannerAnim: 'images/games/roblox.webp',
     badge: "شحن فوري بالـ ID ⚡",
@@ -46,6 +48,7 @@ const gamesData = [
   {
     id: "freefire",
     name: "فري فاير (Free Fire)",
+    description: "شحن فري فاير (Free Fire) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "تسليم فوري بالـ ID",
     banner: 'images/games/freefire-poster.webp', bannerAnim: 'images/games/freefire.webp',
     badge: "تسليم فوري بالـ ID ⚡",
@@ -63,6 +66,7 @@ const gamesData = [
   {
     id: "clashofclans",
     name: "كلاش أوف كلانس (Clash of Clans)",
+    description: "شحن كلاش أوف كلانس (Clash of Clans) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Supercell الرسمي",
     banner: 'images/games/clashofclans-poster.webp', bannerAnim: 'images/games/clashofclans.webp',
     badge: "شحن آمن بالـ Tag ⚡",
@@ -79,6 +83,7 @@ const gamesData = [
   {
     id: "fcmobile",
     name: "فيفا موبايل (FC Mobile)",
+    description: "شحن فيفا موبايل (FC Mobile) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "EA Sports",
     banner: 'images/games/fcmobile-poster.webp', bannerAnim: 'images/games/fcmobile.webp',
     badge: "تسليم فوري بالـ ID ⚡",
@@ -96,6 +101,7 @@ const gamesData = [
   {
     id: "brawlstars",
     name: "براول ستارز (Brawl Stars)",
+    description: "شحن براول ستارز (Brawl Stars) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Supercell ID",
     banner: 'images/games/brawlstars-poster.webp', bannerAnim: 'images/games/brawlstars.webp',
     badge: "شحن فوري بالـ Tag ⚡",
@@ -112,6 +118,7 @@ const gamesData = [
   {
     id: "genshin",
     name: "جينشين إمباكت (Genshin Impact)",
+    description: "شحن جينشين إمباكت (Genshin Impact) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Codashop المعتمد",
     banner: 'images/games/genshin-poster.webp', bannerAnim: 'images/games/genshin.webp',
     badge: "يتطلب اختيار السيرفر 🌐",
@@ -130,6 +137,7 @@ const gamesData = [
   {
     id: "mlbb",
     name: "موبايل ليجندز (MLBB)",
+    description: "شحن موبايل ليجندز (MLBB) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "تسليم فوري",
     banner: 'images/games/mlbb-poster.webp', bannerAnim: 'images/games/mlbb.webp',
     badge: "يتطلب Zone ID 🎯",
@@ -150,6 +158,7 @@ const gamesData = [
   {
     id: "codm",
     name: "كول أوف ديوتي (CODM)",
+    description: "شحن كول أوف ديوتي (CODM) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Activision",
     banner: 'images/games/codm-poster.webp', bannerAnim: 'images/games/codm.webp',
     badge: "شحن CP فوري ⚡",
@@ -166,6 +175,7 @@ const gamesData = [
   {
     id: "valorant",
     name: "فالورانت (VALORANT)",
+    description: "شحن فالورانت (VALORANT) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Riot Games",
     banner: 'images/games/valorant-poster.webp', bannerAnim: 'images/games/valorant.webp',
     badge: "نقاط فالورانت VP ⚡",
@@ -182,6 +192,7 @@ const gamesData = [
   {
     id: "fortnite",
     name: "فورتنايت (Fortnite)",
+    description: "شحن فورتنايت (Fortnite) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Epic Games",
     banner: 'images/games/fortnite-poster.webp', bannerAnim: 'images/games/fortnite.webp',
     badge: "شحن فيبوكس V-Bucks ⚡",
@@ -197,6 +208,7 @@ const gamesData = [
   {
     id: "wildrift",
     name: "وايلد ريفت (LoL Wild Rift)",
+    description: "شحن وايلد ريفت (LoL Wild Rift) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Riot ID",
     banner: 'images/games/wildrift-poster.webp', bannerAnim: 'images/games/wildrift.webp',
     badge: "شحن Wild Cores فوري ⚡",
@@ -212,6 +224,7 @@ const gamesData = [
   {
     id: "arenabreakout",
     name: "أرينا بريك آوت (Arena)",
+    description: "شحن أرينا بريك آوت (Arena) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Level Infinite",
     banner: 'images/games/arenabreakout-poster.webp', bannerAnim: 'images/games/arenabreakout.webp',
     badge: "تسليم فوري بالمعرّف ⚡",
@@ -230,6 +243,7 @@ const gamesData = [
   {
     id: "honorofkings",
     name: "هونر أوف كينجز (Honor of Kings)",
+    description: "شحن هونر أوف كينجز (Honor of Kings) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Tencent Games",
     banner: 'images/games/honorofkings-poster.webp', bannerAnim: 'images/games/honorofkings.webp',
     badge: "شحن توكنز رسمي ⚡",
@@ -248,6 +262,7 @@ const gamesData = [
   {
     id: "diablo",
     name: "ديابلو إيمورتال (Diablo)",
+    description: "شحن ديابلو إيمورتال (Diablo) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Blizzard",
     banner: 'images/games/diablo-poster.webp', bannerAnim: 'images/games/diablo.webp',
     badge: "شحن أوربس وسيرفرات ⚡",
@@ -267,6 +282,7 @@ const gamesData = [
   {
     id: "topeleven",
     name: "توب إلفن (Top Eleven)",
+    description: "شحن توب إلفن (Top Eleven) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "Nordeus",
     banner: 'images/games/topeleven-poster.webp', bannerAnim: 'images/games/topeleven.webp',
     badge: "رموز وتوكنز فورية ⚡",

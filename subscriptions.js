@@ -7,20 +7,19 @@ const subscriptionsData = [
   // --- 2. برامج التصميم والإنتاجية (Design & Productivity) ---
   {
     id: "adobe_cc",
-    oos: true,
     name: "Adobe Creative Cloud",
     provider: "Adobe الرسمي",
     category: "design",
     badge: "الحزمة الشاملة 🎨",
     banner: "images/subs/adobe_cc.webp", bannerAnim: "images/subs/adobe_cc-anim.webp",
-    description: "جميع برامج أدوبي الرسمية مع تفعيل خاص واشتراكات مدعومة.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف. المتاح من أدوبي هو Adobe Express في بطاقته المنفصلة.",
     packages: [
-      { id: "adobe_1m", name: "شهر واحد (خاص) — 699 ج.م", duration: "شهر واحد", price: 699 },
-      { id: "adobe_3m", name: "3 شهور (خاص) — 1099 ج.م", duration: "3 شهور", price: 1099 },
-      { id: "adobe_4m", name: "4 شهور (خاص) — 1399 ج.م", duration: "4 شهور", price: 1399 },
-      { id: "adobe_5m", name: "5 شهور (خاص) — 1799 ج.م", duration: "5 شهور", price: 1799 },
-      { id: "adobe_6m", name: "6 شهور (خاص) — 2199 ج.م", duration: "6 شهور", price: 2199 },
-      { id: "adobe_shared_4m", name: "اشتراك Shared (جهاز واحد - 4 شهور) — 899 ج.م", duration: "4 شهور Shared", price: 899 }
+      { id: "adobe_1m", name: "شهر واحد (خاص) — 699 ج.م", duration: "شهر واحد", price: 699, oos: true },
+      { id: "adobe_3m", name: "3 شهور (خاص) — 1099 ج.م", duration: "3 شهور", price: 1099, oos: true },
+      { id: "adobe_4m", name: "4 شهور (خاص) — 1399 ج.م", duration: "4 شهور", price: 1399, oos: true },
+      { id: "adobe_5m", name: "5 شهور (خاص) — 1799 ج.م", duration: "5 شهور", price: 1799, oos: true },
+      { id: "adobe_6m", name: "6 شهور (خاص) — 2199 ج.م", duration: "6 شهور", price: 2199, oos: true },
+      { id: "adobe_shared_4m", name: "اشتراك Shared (جهاز واحد - 4 شهور) — 899 ج.م", duration: "4 شهور Shared", price: 899, oos: true }
     ]
   },
   {
@@ -30,7 +29,7 @@ const subscriptionsData = [
     category: "design",
     badge: "تفعيل رسمي مباشر ✒️",
     banner: "images/subs/adobe_express.webp", bannerAnim: "images/subs/adobe_express-anim.webp",
-    description: "رابط تفعيل رسمي مباشر لإنشاء تصاميم السوشيال ميديا بسرعة.",
+    description: "اشتراك Adobe Express لمدة 12 شهر برابط تفعيل رسمي: تصاميم سوشيال ميديا وفيديوهات قصيرة وقوالب جاهزة. التسليم رابط التفعيل بعد تأكيد الدفع.",
     packages: [
       { id: "adobe_exp_12m", name: "12 شهر (Adobe Express 12M) — 107 ج.م", duration: "12 شهر", price: 107 }
     ]
@@ -42,20 +41,19 @@ const subscriptionsData = [
     category: "design",
     badge: "تصميم واجهات UI/UX 📐",
     banner: "images/subs/figma_pro.webp", bannerAnim: "images/subs/figma_pro-anim.webp",
-    description: "خطة سنتين مع رصيد لتصميم المواقع والتطبيقات.",
+    description: "خطة Figma Pro Edu لمدة سنتين لتصميم واجهات المواقع والتطبيقات والعمل الجماعي على الملفات. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "figma_2y", name: "Figma Pro Edu 2yrs — 330 ج.م", duration: "سنتان", price: 330 }
     ]
   },
   {
     id: "canva_pro",
-    oos: true,
     name: "Canva Pro",
     provider: "Canva الرسمي",
     category: "design",
     badge: "الأكثر مبيعاً 🖌️",
     banner: "images/subs/canva_pro.webp", bannerAnim: "images/subs/canva_pro-anim.webp",
-    description: "خيارات متعددة للتفعيل لفتح كافة الميزات والقوالب المدفوعة.",
+    description: "اشتراك Canva Pro لفتح القوالب والعناصر المدفوعة وأدوات التصميم الاحترافية. اختر المدة وطريقة التفعيل المناسبة من الباقات، والتسليم بعد تأكيد الدفع.",
     packages: [
       { id: "canva_2yrs", name: "سنتان (انضمام فريق Edu) — 56 ج.م", duration: "سنتان", price: 56 },
       { id: "canva_2y_fw", name: "سنتان (تفعيل بضمان كامل FW) — 119 ج.م", duration: "سنتان (FW)", price: 119 },
@@ -72,7 +70,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "إدارة المشاريع 📖",
     banner: "images/subs/notion_plus.webp", bannerAnim: "images/subs/notion_plus-anim.webp",
-    description: "إدارة المهام والملاحظات وقواعد البيانات باحترافية تامة.",
+    description: "اشتراك Notion لإدارة المهام والملاحظات وقواعد البيانات والمشاريع. اختر Plus لمدة سنة أو Business Coupon لمدة 3 شهور، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "notion_1y", name: "Notion Plus 12M — 231 ج.م", duration: "سنة واحدة", price: 231 },
       { id: "notion_biz_coupon_3m", name: "Notion Business Coupon — 3 شهور — 68 ج.م", duration: "3 شهور", price: 68 }
@@ -85,7 +83,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حزمة أوفيس كاملة 📊",
     banner: "images/subs/ms_office_365.webp", bannerAnim: "images/subs/ms_office_365-anim.webp",
-    description: "جميع برامج أوفيس الرسمية (Word, Excel, PowerPoint) وتخزين سحابي.",
+    description: "اشتراك Microsoft Office 365 لمدة سنة واحدة: Word وExcel وPowerPoint وباقي برامج أوفيس مع تخزين سحابي حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "office_1y", name: "Office 365 Plus 1year — 147 ج.م", duration: "سنة واحدة", price: 147 }
     ]
@@ -97,7 +95,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "أدوات PDF شاملة 📄",
     banner: "images/subs/ilovepdf.webp", bannerAnim: "images/subs/ilovepdf-anim.webp",
-    description: "تعديل وتحويل ودمج وضغط ملفات الـ PDF بلا قيود.",
+    description: "اشتراك iLovePDF Premium لمدة سنة واحدة: تعديل وتحويل ودمج وضغط وتوقيع ملفات PDF بحدود الخطة المدفوعة. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "ilovepdf_1y", name: "iLovePdf Premium 1Y — 94 ج.م", duration: "سنة واحدة", price: 94 }
     ]
@@ -109,7 +107,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "تطوير مهني وتوظيف 💼",
     banner: "images/subs/linkedin_career.webp", bannerAnim: "images/subs/linkedin_career-anim.webp",
-    description: "ترقية الحساب للحصول على ميزات التوظيف ودورات التعلم.",
+    description: "ترقية LinkedIn Career لمدة 3 أشهر: مزايا توظيف وبحث متقدم ودورات تعلم حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "linkedin_3m", name: "3 أشهر — 168 ج.م", duration: "3 أشهر", price: 168 }
     ]
@@ -121,7 +119,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "تعلم لغات 🗣️",
     banner: "images/subs/duolingo_super.webp", bannerAnim: "images/subs/duolingo_super-anim.webp",
-    description: "تعلم اللغات بدون إعلانات وبقلوب غير محدودة ومراجعة الأخطاء.",
+    description: "اشتراك Duolingo Super لمدة 12 شهر: تعلم لغات بدون إعلانات وبقلوب غير محدودة ومراجعة أخطاء. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "duolingo_12m", name: "12 شهر — 123 ج.م", duration: "12 شهر", price: 123 }
     ]
@@ -133,7 +131,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "لوحة عمل مدى الحياة 📋",
     banner: "images/subs/miro_panel.webp", bannerAnim: "images/subs/miro_panel-anim.webp",
-    description: "لوحة عمل مرئية وتفاعلية للعصف الذهني والفرق ومدى الحياة.",
+    description: "لوحة Miro للعمل المرئي والعصف الذهني الجماعي بخطة مدى الحياة حسب شروط الباقة. التسليم بعد تأكيد الدفع.",
     packages: [
       { id: "miro_life", name: "Miro Lifetime Panel — 628 ج.م", duration: "مدى الحياة", price: 628 }
     ]
@@ -145,7 +143,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حساب موثق ✉️",
     banner: "images/subs/gmail_accounts.webp", bannerAnim: "images/subs/gmail_accounts-anim.webp",
-    description: "حساب جاهز وموثق بالكامل للتسليم الفوري والاستخدام المباشر.",
+    description: "حساب Gmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. غيّر كلمة السر وبيانات الاسترداد فور الاستلام عشان الحساب يبقى بتاعك بالكامل.",
     packages: [
       { id: "gmail_1acc", name: "Gmails Accounts — 62 ج.م", duration: "حساب دائم", price: 62 }
     ]
@@ -157,7 +155,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "تفعيل فوري 📭",
     banner: "images/subs/outlook_accounts.webp", bannerAnim: "images/subs/outlook_accounts-anim.webp",
-    description: "حساب مايكروسوفت رسمي جاهز وموثق للتسليم الفوري.",
+    description: "حساب Outlook / Hotmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. غيّر كلمة السر وبيانات الاسترداد فور الاستلام.",
     packages: [
       { id: "outlook_1acc", name: "Emails Outlook/hotmail — 6 ج.م", duration: "حساب دائم", price: 6 }
     ]
@@ -171,7 +169,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "بث ترفيهي عربي 📺",
     banner: "images/subs/shahid_vip.webp", bannerAnim: "images/subs/shahid_vip-anim.webp",
-    description: "اشتراك رسمي لمتابعة أحدث الأعمال والمسلسلات العربية الحصرية.",
+    description: "اشتراك شاهد VIP لمتابعة المسلسلات والأعمال العربية الحصرية بدون إعلانات حسب الخطة. اختر المدة المناسبة، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "shahid_7m", name: "Shahid VIP 7M — 144 ج.م", duration: "7 أشهر", price: 144 },
       { id: "shahid_1m", name: "شهر واحد — 205 ج.م", duration: "شهر واحد", price: 205 }
@@ -184,7 +182,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "بدون إعلانات ▶️",
     banner: "images/subs/youtube_premium.webp", bannerAnim: "images/subs/youtube_premium-anim.webp",
-    description: "مشاهدة بدون فواصل إعلانية، تشغيل في الخلفية، واشتراك Music.",
+    description: "اشتراك YouTube Premium: مشاهدة بدون إعلانات وتشغيل في الخلفية وتنزيل الفيديوهات وYouTube Music. اختر شهر أو 3 أشهر، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "yt_1m", name: "شهر واحد — 82 ج.م", duration: "شهر واحد", price: 82 },
       { id: "yt_3m", name: "3 أشهر — 250 ج.م", duration: "3 أشهر", price: 250 }
@@ -197,7 +195,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "أفلام ومسلسلات 🍿",
     banner: "images/subs/prime_video.webp", bannerAnim: "images/subs/prime_video-anim.webp",
-    description: "مكتبة سينمائية ضخمة بجودة 4K على حساب رسمي ومضمون.",
+    description: "اشتراك Amazon Prime Video لمدة 6 أشهر: أفلام ومسلسلات بجودة عالية حسب المحتوى المتاح في منطقتك. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "prime_6m", name: "Prime Video 6M — 251 ج.م", duration: "6 أشهر", price: 251 }
     ]
@@ -209,7 +207,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "صوت مكاني فائق 🎧",
     banner: "images/subs/apple_music.webp", bannerAnim: "images/subs/apple_music-anim.webp",
-    description: "استماع لملايين المقاطع الموسيقية بنقاء Spatial Audio وبدون إعلانات.",
+    description: "اشتراك Apple Music لمدة 5 أشهر: ملايين الأغاني بدون إعلانات وبجودة صوت عالية وSpatial Audio للأجهزة الداعمة. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "apple_music_5m", name: "5 أشهر — 161 ج.م", duration: "5 أشهر", price: 161 }
     ]
@@ -221,7 +219,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "موسيقى بدون قيود 🎵",
     banner: "images/subs/spotify_premium.webp", bannerAnim: "images/subs/spotify_premium-anim.webp",
-    description: "استماع وتحميل بلا اتصال بالإنترنت وتخطي لا محدود للمسارات.",
+    description: "اشتراك Spotify Premium: استماع بدون إعلانات وتحميل للاستماع بدون إنترنت وتخطي غير محدود. اختر باقة الرابط أو الحساب، والتسليم بعد تأكيد الدفع.",
     packages: [
       { id: "spotify_1m", name: "Spotify premium 1M — 94 ج.م", duration: "شهر واحد", price: 94 },
       { id: "spotify_3m_link", name: "3 أشهر (رابط) — 83 ج.م", duration: "3 أشهر (رابط)", price: 83 },
@@ -235,7 +233,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "حساب Admin بضمان 🎬",
     banner: "images/subs/netflix_premium.webp", bannerAnim: "images/subs/netflix_premium-anim.webp",
-    description: "حساب مسؤول Admin رسمي كامل بدقة Ultra HD 4K مع ضمان الاستمرارية.",
+    description: "حساب Netflix Premium كامل بدقة Ultra HD 4K حسب دعم جهازك وسرعة اتصالك. التسليم بيانات الحساب بعد تأكيد الدفع.",
     packages: [
       { id: "netflix_full", name: "حساب كامل — 310 ج.م", duration: "حساب كامل", price: 310 }
     ]
@@ -249,7 +247,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حماية فائقة 🔒",
     banner: "images/subs/express_vpn.webp", bannerAnim: "images/subs/express_vpn-anim.webp",
-    description: "تصفح آمن وسريع مع خوادم عالمية فائقة السرعة.",
+    description: "اشتراك ExpressVPN لمدة شهر واحد: تصفح آمن ومشفر وخوادم في دول كتير حول العالم. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
       { id: "express_1m", name: "ExpressVPN 1M — 100 ج.م", duration: "شهر واحد", price: 100 }
     ]
@@ -261,7 +259,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حماية وVPN 🔒",
     banner: "images/subs/nordvpn.webp", bannerAnim: "images/subs/nordvpn-anim.webp",
-    description: "اشتراك NordVPN لكود تفعيل ثلاث شهور.",
+    description: "اشتراك NordVPN لمدة 3 أشهر بكود تفعيل أو باقة Basic: تصفح آمن ومشفر وحماية على شبكات الواي فاي العامة. التسليم بعد تأكيد الدفع.",
     packages: [
       { id: "nordvpn_coupon_3m", name: "NordVPN Coupon — 3 شهور — 289 ج.م", duration: "3 شهور (Coupon)", price: 289 },
       { id: "nordvpn_basic_3m", name: "NordVPN Basic — 3 شهور — 289 ج.م", duration: "3 شهور (Basic)", price: 289 }
@@ -269,15 +267,14 @@ const subscriptionsData = [
   },
   {
     id: "coursera_premium",
-    oos: true,
     name: "Coursera Premium",
     provider: "Coursera",
     category: "productivity",
     badge: "تعلم وكورسات 📚",
     banner: "images/subs/coursera_premium.webp", bannerAnim: "images/subs/coursera_premium-anim.webp",
-    description: "اشتراك Coursera Premium للوصول لكل الكورسات والشهادات.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف، ومش بنستقبل طلبات جديدة على كورسيرا.",
     packages: [
-      { id: "coursera_12m", name: "Coursera Premium — 12 شهر — 302 ج.م", duration: "12 شهر", price: 302 }
+      { id: "coursera_12m", name: "Coursera Premium — غير متاح حاليًا", duration: "12 شهر", price: 302, oos: true }
     ]
   }
 ];

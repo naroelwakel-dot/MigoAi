@@ -5,7 +5,7 @@
 
 const SESSION_STORAGE_KEY = 'migo_active_member_v2';
 const CART_STORAGE_KEY = 'migo_cart_v2';
-const DENO_API_URL = "https://bot.migoai.shop/store-api";
+const DENO_API_URL = "https://migoai-72.naroelwakel-dot.deno.net";
 const WHATSAPP_NUMBER = "201020323432";
 
 // تهيئة المتغيرات التشغيلية
@@ -1082,7 +1082,7 @@ function renderVccCards() {
                             <span id="vcc_price_${v.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="vcc_pkg_${v.id}" onchange="updateCardPriceDisplay('vcc', '${v.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-amber-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1183,7 +1183,6 @@ function renderProductivity() {
     if (!container || !subList.length) return;
 
     container.innerHTML = subList.map(p => {
-        const oos = !!p.oos;
         const pkgs = p.packages || [{ name: p.name, price: 0 }];
         const defaultPrice = calculateAutoPrice(pkgs[0].price);
         const bannerUrl = p.banner || "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80";
@@ -1194,7 +1193,7 @@ function renderProductivity() {
                 <div class="h-24 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-2.5 flex flex-col justify-between">
                         <span class="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded-full font-bold w-fit">
-                            ${oos ? 'نفد المخزون' : (p.badge || 'إنتاجية')}
+                            ${p.badge || 'إنتاجية'}
                         </span>
                         <h3 class="font-bold text-xs sm:text-sm text-white">${p.name}</h3>
                     </div>
@@ -1208,13 +1207,13 @@ function renderProductivity() {
                             <span id="prod_price_${p.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="prod_pkg_${p.id}" onchange="updateCardPriceDisplay('prod', '${p.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-cyan-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${(oos || pkg.oos) ? ' disabled' : ''}>${pkg.name}${(oos || pkg.oos) ? ' — نفد المخزون' : ''}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
                         </select>
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex gap-2">
-                        <button ${oos ? 'disabled' : `onclick="handleSubscriptionAction('${p.id}', true)"`} class="flex-1 ${oos ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'} font-bold text-[10px] py-1.5 rounded-lg">${oos ? 'نفد المخزون' : 'اشترِ الآن ⚡'}</button>
-                        <button ${oos ? 'disabled' : `onclick="handleSubscriptionAction('${p.id}', false)"`} class="sky-btn font-bold text-[10px] px-3 py-1.5 rounded-lg ${oos ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}">أضف للسلة 🛒</button>
+                        <button onclick="handleSubscriptionAction('${p.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] py-1.5 rounded-lg cursor-pointer">اشترِ الآن ⚡</button>
+                        <button onclick="handleSubscriptionAction('${p.id}', false)" class="sky-btn font-bold text-[10px] px-3 py-1.5 rounded-lg cursor-pointer">أضف للسلة 🛒</button>
                     </div>
                 </div>
             </div>
@@ -1254,7 +1253,7 @@ function renderEntertainment() {
                             <span id="ent_price_${e.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="ent_pkg_${e.id}" onchange="updateCardPriceDisplay('ent', '${e.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-purple-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1304,7 +1303,7 @@ function renderAI() {
                             <span id="ai_price_${a.id}" class="text-xs font-extrabold text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="ai_pkg_${a.id}" onchange="updateCardPriceDisplay('ai', '${a.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-indigo-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1326,7 +1325,7 @@ function handleAIAction(itemId, isExpress = false) {
     const pkgs = prod.packages || [{ name: prod.tag, price: prod.price, duration: prod.tag }];
     const idx = selectEl ? parseInt(selectEl.value, 10) : 0;
     const selectedPkg = pkgs[idx] || pkgs[0];
-    if (selectedPkg.oos) return showToast('نفد المخزون', 'error');
+    if (selectedPkg.oos) { alert('المنتج ده غير متاح حاليًا — المخزون خلص للأسف.'); return; }
     const finalPrice = calculateAutoPrice(selectedPkg.price);
 
     const cartItem = {
@@ -1359,7 +1358,7 @@ function handleSubscriptionAction(itemId, isExpress = false, pkgIndex = null) {
         }
     }
 
-    if (item.oos || selectedPkg.oos) return showToast('نفد المخزون', 'error');
+    if (selectedPkg.oos) { alert('المنتج ده غير متاح حاليًا — المخزون خلص للأسف.'); return; }
     const finalPrice = calculateAutoPrice(selectedPkg.price);
 
     const cartItem = {

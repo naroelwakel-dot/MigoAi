@@ -42,6 +42,7 @@ const liveCoinsData = [
   {
     id: "bigo",
     name: "BIGO Live",
+    description: "شحن BIGO Live بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "شحن بالـ ID",
     banner: "images/live/bigo.webp", bannerAnim: "images/live/bigo-anim.webp",
     badge: "شحن فوري بالـ ID ⚡",
@@ -58,6 +59,7 @@ const liveCoinsData = [
   {
     id: "chamet",
     name: "Chamet",
+    description: "شحن Chamet بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "تسليم فوري",
     banner: "images/live/chamet.webp", bannerAnim: "images/live/chamet-anim.webp",
     badge: "تسليم فوري بالمعرّف ⚡",
@@ -74,6 +76,7 @@ const liveCoinsData = [
   {
     id: "poppo",
     name: "Poppo Live",
+    description: "شحن Poppo Live بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "شحن فوري بالمعرف",
     banner: "images/live/poppo.webp", bannerAnim: "images/live/poppo-anim.webp",
     badge: "شحن فوري ⚡",
@@ -91,6 +94,7 @@ const liveCoinsData = [
   {
     id: "yallaludo",
     name: "Yalla Ludo (يلا لودو)",
+    description: "شحن Yalla Ludo (يلا لودو) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "يلا لودو الرسمي",
     banner: "images/live/yallaludo.webp",
     badge: "شحن ماسات فوري ⚡",
@@ -108,6 +112,7 @@ const liveCoinsData = [
   {
     id: "sugo",
     name: "SUGO (سوجو)",
+    description: "شحن SUGO (سوجو) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "سوجو الرسمي",
     banner: "images/live/sugo.webp",
     badge: "تسليم فوري ⚡",
@@ -124,6 +129,7 @@ const liveCoinsData = [
   {
     id: "meyo",
     name: "MeYo (ميو)",
+    description: "شحن MeYo (ميو) بالمعرّف مباشرة على حسابك من غير ما نحتاج كلمة السر. اختر الباقة وادخل المعرّف صح، والشحن بيتم بعد تأكيد الدفع.",
     provider: "ميو الرسمي",
     banner: "images/live/meyo.webp",
     badge: "تسليم فوري ⚡",

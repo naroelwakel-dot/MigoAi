@@ -13,7 +13,7 @@ const aiProducts = [
         name: 'Claude AI',
         tag: 'اشتراكات Claude الرسمية',
         banner: 'images/ai/ai_claude.webp', bannerAnim: 'images/ai/ai_claude-anim.webp',
-        desc: 'حساب خاص مفعل على بريدك وبدون VPN.',
+        desc: 'اشتراك Claude على حسابك الشخصي بدون VPN. اختر الباقة المناسبة: Pro للاستخدام اليومي، أو Max بحدود استخدام أعلى، أو Team لفريق عمل حتى 5 أعضاء. التسليم تفعيل على بريدك بعد تأكيد الدفع.',
         packages: [
             { id: 'ai_claude_pro', name: 'Claude AI Pro — شهر واحد — 1,955 ج.م', duration: 'شهر واحد', price: 1955 },
             { id: 'ai_claude_max5', name: 'Claude Max 5x — 5,775 ج.م', duration: '5 أضعاف Pro', price: 5775 },
@@ -28,7 +28,7 @@ const aiProducts = [
         name: 'GitHub Copilot (شهر)',
         tag: 'مساعد البرمجة الذكي',
         price: 420,
-        desc: 'إكمال الأكواد البرمجية وتحليل الأخطاء داخل VS Code مباشرة',
+        desc: 'اشتراك GitHub Copilot لمدة شهر واحد: إكمال أكواد واقتراحات برمجية ومساعدة في تحليل الأخطاء داخل محرر الأكواد. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_github_copilot.webp', bannerAnim: 'images/ai/ai_github_copilot-anim.webp'
     },
     {
@@ -36,15 +36,15 @@ const aiProducts = [
         name: 'Cursor AI Pro',
         tag: 'محرر المبرمجين الذكي',
         price: 1250,
-        desc: 'أقوى IDE برمجي مدعوم بالذكاء الاصطناعي لكتابة المشاريع',
+        desc: 'اشتراك Cursor AI Pro لمدة شهر واحد: محرر برمجة مدعوم بالذكاء الاصطناعي لكتابة المشاريع وتعديلها وفهم قواعد الكود. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_cursor_pro.webp', bannerAnim: 'images/ai/ai_cursor_pro-anim.webp'
     },
     {
         id: 'ai_chatgpt',
         name: 'ChatGPT Plus (شهر)',
         tag: 'GPT-4o الأصلي',
-        price: 753,
-        desc: 'حساب مفعل بكامل مميزات التحليل، التصفح وتوليد الصور DALL-E',
+        price: 550,
+        desc: 'اشتراك ChatGPT Plus لمدة شهر واحد مع ضمان يوم واحد من التفعيل. التسليم على حسابك بعد تأكيد الدفع، وبيشمل مزايا بلس الرسمية زي النماذج المتقدمة وتوليد الصور حسب حدود الخطة.',
         banner: 'images/ai/ai_chatgpt.webp', bannerAnim: 'images/ai/ai_chatgpt-anim.webp'
     },
     {
@@ -52,7 +52,7 @@ const aiProducts = [
         name: 'Perplexity Pro',
         tag: 'محرك البحث الذكي',
         price: 739,
-        desc: 'بحث علمي وتحليلي متقدم مع Claude 3.5 و GPT-4o',
+        desc: 'اشتراك Perplexity Pro لمدة شهر واحد: بحث وتحليل متقدم مع إجابات موثقة بالمصادر ونماذج ذكاء اصطناعي متعددة حسب حدود الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_perplexity_pro.webp', bannerAnim: 'images/ai/ai_perplexity_pro-anim.webp'
     },
     {
@@ -63,7 +63,7 @@ const aiProducts = [
             { id: 'ai_super_grok_main', name: 'Super Grok — 980 ج.م', duration: 'إيلون ماسك الذكي', price: 980 },
             { id: 'ai_super_grok_plus', name: 'Grok Plus — شهر واحد — 384 ج.م', duration: 'Grok Plus — شهر واحد', price: 384 }
         ],
-        desc: 'اشتراك رسمي في أقوى نماذج Grok غير المقيدة',
+        desc: 'اشتراك Grok لمدة شهر واحد للوصول لنماذج xAI المتقدمة بحدود استخدام أعلى من المجاني. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_super_grok.webp', bannerAnim: 'images/ai/ai_super_grok-anim.webp'
     },
 
@@ -73,7 +73,7 @@ const aiProducts = [
         name: 'Midjourney',
         tag: 'توليد الصور الاحترافي',
         banner: 'images/ai/ai_midjourney.webp', bannerAnim: 'images/ai/ai_midjourney-anim.webp',
-        desc: 'اشتراكات Midjourney الرسمية لتوليد الصور بالذكاء الاصطناعي.',
+        desc: 'اشتراك Midjourney لمدة شهر واحد لتوليد صور احترافية بالذكاء الاصطناعي. باقة Standard للاستخدام المعتاد، وباقة Pro بحدود أعلى ووضع التخفي. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         packages: [
             { id: 'ai_midjourney_std', name: 'Midjourney Standard — 1,850 ج.م', duration: 'Standard (Fast + Relax)', price: 1850 },
             { id: 'ai_midjourney_pro', name: 'Midjourney Pro — 3,700 ج.م', duration: 'Pro + وضع التخفي', price: 3700 }
@@ -84,7 +84,7 @@ const aiProducts = [
         name: 'Suno AI Pro (شهر)',
         tag: 'إنتاج الأغاني والموسيقى',
         price: 825,
-        desc: '2,500 نقطة (500 أغنية) مع حقوق الملكية التجارية الكاملة',
+        desc: 'اشتراك Suno AI Pro لمدة شهر واحد: 2,500 نقطة لإنتاج الأغاني والموسيقى بالذكاء الاصطناعي مع حقوق استخدام تجاري حسب شروط الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_suno_pro.webp', bannerAnim: 'images/ai/ai_suno_pro-anim.webp'
     },
     {
@@ -92,7 +92,7 @@ const aiProducts = [
         name: 'ElevenLabs Creator',
         tag: 'دوبلاج وأصوات AI',
         price: 1350,
-        desc: '100,000 حرف شهرياً واستنساخ الأصوات بدقة بشرية فائقة',
+        desc: 'اشتراك ElevenLabs Creator لمدة شهر واحد: تحويل نص لصوت واستنساخ أصوات بحد شهري 100,000 حرف حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         banner: 'images/ai/ai_elevenlabs.webp', bannerAnim: 'images/ai/ai_elevenlabs-anim.webp'
     },
     {
@@ -110,24 +110,24 @@ const aiProducts = [
         name: 'Google Gemini Pro',
         tag: 'عرض حصري ⚡',
         banner: 'images/ai/gemini_pro.webp', bannerAnim: 'images/ai/gemini_pro-anim.webp',
-        desc: 'اشتراك رسمي متكامل مع وصول دائم لأحدث النماذج المتقدمة.',
+        desc: 'دعوة عائلة جيمناي برو على إيميلك الشخصي: مساحة تخزين 5 تيرا، وضمان 7 أيام لكل شهر اشتراك. التسليم دعوة بتوصلك على حسابك بعد الدفع وتأكيد بلد ملف المدفوعات. ودعوة جيمناي بلس متاحة بـ75 جنيه.',
         packages: [
-            { id: 'gemini_pro_invite_3m', name: 'جيمناي برو دعوة عائلة — 3 شهور — 250 ج.م', duration: '3 شهور', price: 250, oos: true },
-            { id: 'gemini_pro_invite_6m', name: 'جيمناي برو دعوة عائلة — 6 شهور — 350 ج.م', duration: '6 شهور', price: 350, oos: true },
-            { id: 'gemini_plus_invite', name: 'جيمناي بلس دعوة عائلة — 75 ج.م', duration: 'دعوة عائلة', price: 75, oos: true }
+            { id: 'gemini_pro_invite_3m', name: 'جيمناي برو دعوة عائلة — 3 شهور — 250 ج.م', duration: 'دعوة عائلة 3 شهور', price: 250, oos: true },
+            { id: 'gemini_pro_invite_6m', name: 'جيمناي برو دعوة عائلة — 6 شهور — 350 ج.م', duration: 'دعوة عائلة 6 شهور', price: 350, oos: true },
+            { id: 'gemini_plus_invite', name: 'جيمناي بلس دعوة عائلة — 75 ج.م', duration: 'بلس دعوة عائلة', price: 75, oos: true }
         ]
     },
     // اشتراك الطلاب (Google Student): منتج تحقق — السعر ثابت بقرار
-    // المالك (280 ج) واسم السلة «Google Student (سنة كاملة)» هو مفتاح
+    // المالك (250 ج) واسم السلة «Google Student (سنة كاملة)» هو مفتاح
     // الكتالوج ومسار التحقق الآلي على صفحة الفاتورة بعد الدفع.
     {
         id: 'google_student',
         name: 'Google Student',
         tag: 'اشتراك الطلاب الرسمي 🎓',
         banner: 'images/ai/gemini_pro.webp', bannerAnim: 'images/ai/gemini_pro-anim.webp',
-        desc: 'خطة الطلاب الرسمية: Google AI Pro لمدة سنة كاملة. بعد الدفع هتكمل خطوة تحقق الطالب من صفحة فاتورتك (لينك التحقق الرسمي)، والتفعيل بيتم تلقائيًا أول ما التحقق ينجح.',
+        desc: 'رسوم تحقق الطالب 250 جنيه لخطة Google AI Pro للطلاب لمدة سنة كاملة على حسابك الشخصي، ومساحة التخزين 5 تيرا. بعد الدفع هتكمل خطوة تحقق الطالب من صفحة فاتورتك، ولازم بطاقة Visa لإكمال عرض جوجل. ما تفتحش لينك التحقق بنفسك قبل ما نرشدك.',
         packages: [
-            { id: 'google_student_1y', name: 'Google AI Pro — سنة كاملة (تحقق طلاب) — 280 ج.م', duration: 'سنة كاملة', price: 280 }
+            { id: 'google_student_1y', name: 'Google AI Pro — سنة كاملة (تحقق طلاب) — 250 ج.م', duration: 'سنة كاملة', price: 250 }
         ]
     },
 
@@ -163,7 +163,7 @@ const aiProducts = [
         name: 'CapCut Pro + AI',
         tag: 'مونتاج وذكاء اصطناعي 🎬',
         banner: 'images/ai/capcut_pro.webp', bannerAnim: 'images/ai/capcut_pro-anim.webp',
-        desc: 'مونتاج فيديو احترافي، إزالة خلفيات، وفلاتر ذكية بلا حدود.',
+        desc: 'اشتراك CapCut Pro للمونتاج الاحترافي وأدوات الذكاء الاصطناعي زي إزالة الخلفية والقوالب المدفوعة. اختر المدة أو باقة الكريديت المناسبة، والتسليم تفعيل على حسابك بعد تأكيد الدفع.',
         packages: [
             { id: 'capcut_7d', name: '7 أيام — 62 ج.م', duration: '7 أيام', price: 62 },
             { id: 'capcut_1m', name: 'شهر واحد — 187 ج.م', duration: 'شهر واحد', price: 187 },
@@ -175,7 +175,7 @@ const aiProducts = [
         name: 'Lovable Pro Lite',
         tag: 'تطوير ويب بالذكاء 💻',
         banner: 'images/ai/lovable_pro.webp', bannerAnim: 'images/ai/lovable_pro-anim.webp',
-        desc: 'بناء وتطوير تطبيقات ومواقع كاملة عبر الأوامر النصية المباشرة.',
+        desc: 'اشتراك Lovable Pro Lite لمدة 12 شهر: بناء وتطوير تطبيقات ومواقع من أوامر نصية مباشرة. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         packages: [
             { id: 'lovable_12m', name: '12 شهر (سنة) — 732 ج.م', duration: 'سنة واحدة', price: 732 }
         ]
@@ -185,7 +185,7 @@ const aiProducts = [
         name: 'Framer AI',
         tag: 'تصميم مواقع تفاعلية 🌐',
         banner: 'images/ai/framer_ai.webp', bannerAnim: 'images/ai/framer_ai-anim.webp',
-        desc: 'تصميم ونشر مواقع ويب حديثة وسريعة الاستجابة بالذكاء الاصطناعي.',
+        desc: 'اشتراك Framer AI لمدة سنة واحدة: تصميم ونشر مواقع ويب حديثة وسريعة الاستجابة بمساعدة الذكاء الاصطناعي. التسليم تفعيل على حسابك بعد تأكيد الدفع.',
         packages: [
             { id: 'framer_1y', name: 'سنة واحدة (Framer AI 1Y) — 439 ج.م', duration: 'سنة واحدة', price: 439 }
         ]
@@ -199,11 +199,11 @@ const aiProducts = [
         name: 'API Claude Tokens',
         tag: 'مفاتيح Claude للمطورين',
         banner: 'images/ai/ai_api_claude.webp', bannerAnim: 'images/ai/ai_api_claude-anim.webp',
-        desc: 'مفاتيح API رسمية تُسلَّم فوراً ومخصصة للبرمجة.',
+        desc: 'رصيد API للمطورين يُسلَّم بمفتاح جاهز للاستخدام في البرمجة وأدوات التطوير. باقة رصيد 100 دولار صالحة 30 يوماً بسعر 550 جنيه، والاستهلاك بيتحسب من الرصيد حسب الاستخدام الفعلي.',
         packages: [
             { id: 'ai_api_claude10', name: '10M Tokens — 75 ج.م', duration: 'يومي', price: 75 },
             { id: 'ai_api_claude50', name: '50M Tokens — 285 ج.م', duration: 'يومان', price: 285 },
-            { id: 'ai_api_claude_100', name: '30D رصيد $100 — 150 ج.م', duration: '30 يوماً', price: 150 }
+            { id: 'ai_api_claude_100', name: '30D رصيد $100 — 550 ج.م', duration: '30 يوماً', price: 550 }
         ]
     },
     {
@@ -211,7 +211,7 @@ const aiProducts = [
         name: 'API CODEX Tokens',
         tag: 'مفاتيح CODEX للمطورين',
         banner: 'images/ai/ai_api_codex.webp', bannerAnim: 'images/ai/ai_api_codex-anim.webp',
-        desc: 'مفاتيح API مخصصة لمحررات الأكواد والمطورين.',
+        desc: 'رصيد API للمطورين ومحررات الأكواد يُسلَّم بمفتاح جاهز للاستخدام. اختر حجم الرصيد المناسب، والاستهلاك بيتحسب من الرصيد حسب الاستخدام الفعلي.',
         packages: [
             { id: 'ai_api_codex10', name: '10M Tokens — 75 ج.م', duration: 'يومي', price: 75 },
             { id: 'ai_api_codex50', name: '50M Tokens — 185 ج.م', duration: 'يومان', price: 185 },
