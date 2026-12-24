@@ -66,7 +66,7 @@
    مجاني بيجمع أكتر من API في مكان واحد (نفس المصادر اللي البوت بيستخدمها).
    الملف ده بيُحمَّل بعد app.js فبيغلّف fetch من غير ما نلمس المنطق الأصلي. */
 (function () {
-  var SHARED = "https://migostore-bot.naroelwakel-dot.deno.net/id";
+  var SHARED = "https://bot.migoai.shop/store-api/";
   if (!window.fetch || window.__migoIdFallback) return;
   window.__migoIdFallback = true;
   var origFetch = window.fetch.bind(window);

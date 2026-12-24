@@ -5,7 +5,7 @@
 
 const SESSION_STORAGE_KEY = 'migo_active_member_v2';
 const CART_STORAGE_KEY = 'migo_cart_v2';
-const DENO_API_URL = "https://migoai-72.naroelwakel-dot.deno.net";
+const DENO_API_URL = "https://bot.migoai.shop/store-api";
 const WHATSAPP_NUMBER = "201020323432";
 
 // تهيئة المتغيرات التشغيلية
@@ -1705,7 +1705,7 @@ async function verifyPlayerAccount() {
     if (statusBox) {
         statusBox.className = "p-2.5 rounded-xl text-xs font-bold text-center border bg-sky-500/15 border-sky-500/40 text-sky-300";
         statusBox.classList.remove('hidden');
-        statusBox.innerText = "⏳ جاري الاستعلام المباشر من سيرفر Deno...";
+        statusBox.innerText = "⏳ جاري الاستعلام المباشر من السيرفر...";
     }
 
     let query = `/?game=${encodeURIComponent(game)}&id=${encodeURIComponent(uid)}`;
