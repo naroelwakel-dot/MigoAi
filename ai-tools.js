@@ -281,7 +281,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
     if (badge) badge.remove();
   };
 
-  var ANIM_BADGE = '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">\u25B6</span>';
+  var ANIM_BADGE = '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">\u25B6</span>';
 
   function cardHtml(a) {
     var pkgs = a.packages || [{ name: a.tag || a.name, price: a.price, duration: a.tag }];
@@ -408,7 +408,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
           '<span class="text-xs font-bold text-white">API Token</span>' +
           '<span class="text-[10px] text-slate-400">مفاتيح ورصيد المطورين</span>');
       } else if (a.getAttribute('onclick') && a.getAttribute('onclick').indexOf('toggleSidebar') !== -1) {
-        cloneLink(a, '#sec-apitoken', '<span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-key text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">مفاتيح API والرصيد</span></span>');
+        cloneLink(a, '#sec-apitoken', '<span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-key text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">مفاتيح API والرصيد</span></span>');
       } else {
         cloneLink(a, '#sec-apitoken', 'API Token');
       }
@@ -419,7 +419,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
       var l = aiLinks[k];
       if (l.className && l.className.indexOf('sky-card') !== -1) continue;
       if (l.getAttribute('onclick') && l.getAttribute('onclick').indexOf('toggleSidebar') !== -1) {
-        if (l.textContent.indexOf('APIs') !== -1) l.innerHTML = '<span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-robot text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">الذكاء الاصطناعي</span></span>';
+        if (l.textContent.indexOf('APIs') !== -1) l.innerHTML = '<span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-robot text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">الذكاء الاصطناعي</span></span>';
       } else if (l.textContent.indexOf('AI & APIs') !== -1) {
         l.textContent = 'الذكاء الاصطناعي';
       }

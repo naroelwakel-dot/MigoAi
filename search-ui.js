@@ -23,7 +23,7 @@
     btn.id = 'searchToggleBtn';
     btn.setAttribute('aria-label', 'بحث');
     btn.setAttribute('aria-expanded', 'false');
-    btn.className = 'w-9 h-9 rounded-xl border border-white/15 bg-[#171c24] flex items-center justify-center text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer';
+    btn.className = 'w-9 h-9 rounded-xl border border-white/15 bg-[#0d1738] flex items-center justify-center text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer';
     btn.innerHTML = '<i class="fa-solid fa-magnifying-glass text-xs"></i>';
     anchor.insertAdjacentElement('afterend', btn);
 

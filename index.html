@@ -18,7 +18,7 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
   <meta name="description" content="اشتراكات وأدوات ذكاء اصطناعي (Gemini وChatGPT وClaude وغيرها) بأسعار منافسة وتسليم فوري، بالإضافة لشحن الألعاب بالـ ID وكوينز تيك توك ونجوم تليجرام وبطاقات VCC دولية — كل الأسعار بالجنيه المصري ودفع محلي مع دعم مباشر.">
   <link rel="canonical" href="https://migoai.shop/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#0b0d11">
+  <meta name="theme-color" content="#050a1f">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Migo AI Solution">
@@ -127,22 +127,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed top-5 left-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
   <!-- Global Header Engine -->
-  <header class="border-b border-white/10 sticky top-0 z-50 backdrop-blur-2xl bg-[#0b0d11]/85 transition-all relative">
+  <header class="border-b border-white/10 sticky top-0 z-50 backdrop-blur-2xl bg-[#050a1f]/85 transition-all relative">
    <div class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none" style="background-image:url('https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/fc5ae269c18e408ea0865ba815576344.webp');"></div>
    <div class="max-w-6xl mx-auto px-4 py-3 relative z-10">
     <div class="flex justify-between items-center gap-3">
      <div class="flex items-center gap-2.5 shrink-0">
-      <button type="button" onclick="toggleSidebar()" aria-label="القائمة" class="w-9 h-9 rounded-xl border border-white/15 bg-[#171c24] flex items-center justify-center text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
+      <button type="button" onclick="toggleSidebar()" aria-label="القائمة" class="w-9 h-9 rounded-xl border border-white/15 bg-[#0d1738] flex items-center justify-center text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
        <i class="fa-solid fa-bars text-xs"></i>
       </button>
-      <button type="button" onclick="openCartModal()" aria-label="سلة المشتريات" class="relative w-9 h-9 flex items-center justify-center rounded-xl border border-white/15 bg-[#171c24] text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
+      <button type="button" onclick="openCartModal()" aria-label="سلة المشتريات" class="relative w-9 h-9 flex items-center justify-center rounded-xl border border-white/15 bg-[#0d1738] text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17 18C15.9 18 15 18.9 15 20C15 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM7 18C5.9 18 5 18.9 5 20C5 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18Z"/></svg>
        <span id="cartBadge" class="absolute -top-1 -right-1 bg-blue-500 text-white text-[9px] font-bold font-mono-code w-4 h-4 rounded-full flex items-center justify-center shadow shadow-blue-500/50">0</span>
       </button>
       <button type="button" id="navLoginBtn" onclick="openAuthModal('login')" class="agentql-btn-primary px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer">
        <span class="font-en-sans text-[11px] font-semibold">Sign In</span>
       </button>
-      <div id="navUserBadge" class="hidden items-center gap-2 border border-white/15 bg-[#171c24] px-3 py-1.5 rounded-xl">
+      <div id="navUserBadge" class="hidden items-center gap-2 border border-white/15 bg-[#0d1738] px-3 py-1.5 rounded-xl">
        <div class="text-right">
         <div id="navUserName" class="text-[11px] font-bold text-white truncate max-w-[70px]"></div>
        </div>
@@ -163,10 +163,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mt-3 relative">
      <label for="liveSearchInput" class="sr-only">بحث شامل في المتجر</label>
      <div class="relative flex items-center">
-       <input type="text" id="liveSearchInput" oninput="handleSearchInput(this.value)" placeholder="ابحث في كافة الألعاب، كوينز تيك توك، بطاقات VCC، خدمات السوشيال، والأدوات..." class="w-full bg-[#12151b] border border-white/10 focus:border-white/30 focus:bg-[#171c24] rounded-xl px-4 py-2.5 pl-10 text-xs text-slate-100 placeholder-slate-500 outline-none transition">
+       <input type="text" id="liveSearchInput" oninput="handleSearchInput(this.value)" placeholder="ابحث في كافة الألعاب، كوينز تيك توك، بطاقات VCC، خدمات السوشيال، والأدوات..." class="w-full bg-[#0a1230] border border-white/10 focus:border-white/30 focus:bg-[#0d1738] rounded-xl px-4 py-2.5 pl-10 text-xs text-slate-100 placeholder-slate-500 outline-none transition">
        <button type="button" aria-label="مسح البحث" onclick="document.getElementById('liveSearchInput').value=''; document.getElementById('searchResultsDropdown').classList.add('hidden');" class="absolute left-2 text-slate-400 hover:text-white text-sm w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
      </div>
-     <div id="searchResultsDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-[#14181f] border border-white/15 rounded-2xl p-2 shadow-2xl z-50 max-h-80 overflow-y-auto custom-scrollbar backdrop-blur-xl"></div>
+     <div id="searchResultsDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-[#0d1738] border border-white/15 rounded-2xl p-2 shadow-2xl z-50 max-h-80 overflow-y-auto custom-scrollbar backdrop-blur-xl"></div>
     </div>
    </div>
   </header>
@@ -218,7 +218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
    </div>
       <!-- Dragon Hero fixed dragon -->
-   <div id="dragonHero" class="dragon-hero w-full max-w-6xl mx-auto rounded-2xl mb-4 border border-white/10 bg-[#12151b]" dir="rtl">
+   <div id="dragonHero" class="dragon-hero w-full max-w-6xl mx-auto rounded-2xl mb-4 border border-white/10 bg-[#0a1230]" dir="rtl">
     <img class="dh-img" src="images/hero/dragon-alt1-poster.webp" data-anim="images/hero/dragon-alt1-anim.webp" data-static="images/hero/dragon-alt1-poster.webp" alt="شحن الألعاب والخدمات الرقمية بسرعة النار" loading="eager" fetchpriority="high" decoding="async">
     <div class="dh-veil"></div>
     <div class="dh-content">
@@ -256,16 +256,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
   <!-- Complete Store Modules & -->
   <main class="max-w-6xl mx-auto px-4 py-4 space-y-8">
-   <section id="sec-gemini" class="sky-surface p-5 sm:p-6 scroll-mt-24" aria-label="اشتراك جيمناي برو وبلس في مصر">
-    <div class="mb-4"><span class="pill-badge font-mono-code">GEMINI</span><h2 class="text-lg font-bold text-white mt-1">اشتراك جيمناي برو وجيمناي بلس في مصر</h2>
-    <p class="text-xs text-slate-400 mt-1">أقوى منتجاتنا أول رف: دعوة عائلة على بريدك الشخصي، مساحة 5 تيرا، ضمان 7 أيام لكل شهر، دفع إنستاباي وفودافون كاش. التوفر محدود.</p></div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-     <a href="gemini-pro-egypt.html" class="sky-card p-4 block"><h3 class="font-bold text-white">جيمناي برو — دعوة عائلة</h3><p class="text-xs text-slate-400 mt-1">مساحة تخزين 5 تيرا على حسابك الشخصي.</p><p class="text-sm font-bold text-white mt-2">3 شهور بـ250 جنيه · 6 شهور بـ350 جنيه</p></a>
-     <a href="gemini-plus-egypt.html" class="sky-card p-4 block"><h3 class="font-bold text-white">جيمناي بلس — دعوة عائلة</h3><p class="text-xs text-slate-400 mt-1">على بريدك الشخصي وبيفضل على حسابك. التوفر محدود.</p><p class="text-sm font-bold text-white mt-2">75 جنيه</p></a>
-     <a href="#sec-ai" class="sky-card p-4 block"><h3 class="font-bold text-white">شحن Muse ⚡</h3><p class="text-xs text-slate-400 mt-1">توكنز لحساب Muse بتاعك، شحن بعد تأكيد الدفع.</p><p class="text-sm font-bold text-white mt-2">1B بـ25 · 3B بـ50 · 30B بـ250 جنيه</p></a>
-     <a href="https://t.me/MigoSmartAssistantBot" target="_blank" rel="noopener" class="sky-card p-4 block"><h3 class="font-bold text-white">مساعد ميجو الذكي 🤖</h3><p class="text-xs text-slate-400 mt-1">مساعدنا الذكي على تيليجرام: يجاوب ويكتب ويفهم الصور والمستندات.</p><p class="text-sm font-bold text-white mt-2">جرّبه دلوقتي</p></a>
-    </div>
-   </section>
    <!-- Section 1: Coins & Telegram -->
    <!-- Section 2: Live Apps -->
    <section id="sec-live" class="sky-surface p-5 sm:p-6 scroll-mt-24">
@@ -313,15 +303,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <!-- Active Platform Console -->
     <div class="sky-card overflow-hidden">
-     <div class="h-32 sm:h-40 relative overflow-hidden bg-[#12151b]">
+     <div class="h-32 sm:h-40 relative overflow-hidden bg-[#0a1230]">
       <img id="selectedPlatformBannerImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Banner" class="absolute inset-0 w-full h-full object-cover object-center opacity-70">
-      <div class="absolute inset-0 bg-gradient-to-t from-[#171c24] via-[#171c24]/80 to-[#171c24]/30 p-4 flex flex-col justify-between z-10">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0d1738] via-[#0d1738]/80 to-[#0d1738]/30 p-4 flex flex-col justify-between z-10">
        <div class="flex justify-between items-start">
         <span class="pill-badge font-mono-code">AUTOMATED DISPATCH</span>
         <span id="selectedServiceBadgeId" class="text-slate-400 font-mono-code text-xs">ID: #2410</span>
        </div>
        <div class="flex items-center gap-2.5">
-        <div id="selectedPlatformIconContainer" class="w-9 h-9 rounded-lg bg-[#0b0d11]/60 border border-white/15 flex items-center justify-center p-2 text-white"></div>
+        <div id="selectedPlatformIconContainer" class="w-9 h-9 rounded-lg bg-[#050a1f]/60 border border-white/15 flex items-center justify-center p-2 text-white"></div>
         <div>
          <h3 id="selectedPlatformTitle" class="font-bold text-sm sm:text-base text-white">تيك توك (TikTok)</h3>
          <span class="text-[11px] text-slate-400">سيرفرات موثقة وبضمان عدم النقص</span>
@@ -329,29 +319,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        </div>
       </div>
      </div>
-     <div class="p-4 bg-[#14181f]">
+     <div class="p-4 bg-[#0d1738]">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
        <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="smmCategorySelect">القسم:</label>
-        <select id="smmCategorySelect" onchange="onSMMCategoryChange()" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
+        <select id="smmCategorySelect" onchange="onSMMCategoryChange()" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
        </div>
        <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="smmServiceSelect">الخدمة:</label>
-        <select id="smmServiceSelect" onchange="onSMMServiceChange()" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
+        <select id="smmServiceSelect" onchange="onSMMServiceChange()" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
        </div>
       </div>
-      <div class="mb-3 bg-[#1f2530] border border-white/10 rounded-xl p-2.5 flex flex-wrap gap-2 text-xs items-center justify-between" id="smmServiceMeta"></div>
+      <div class="mb-3 bg-[#16224d] border border-white/10 rounded-xl p-2.5 flex flex-wrap gap-2 text-xs items-center justify-between" id="smmServiceMeta"></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
        <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="smmLinkInput">رابط الحساب أو المنشور:</label>
-        <input type="url" id="smmLinkInput" placeholder="https://..." class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
+        <input type="url" id="smmLinkInput" placeholder="https://..." class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
        </div>
        <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="smmQtyInput">الكمية المطلوبة: <span id="smmLimitsNote" class="text-slate-400 font-mono-code text-[11px]"></span></label>
-        <input type="number" id="smmQtyInput" value="1000" min="10" oninput="calculateSMMCost()" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code font-bold outline-none">
+        <input type="number" id="smmQtyInput" value="1000" min="10" oninput="calculateSMMCost()" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code font-bold outline-none">
        </div>
       </div>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#1f2530] border border-white/10 rounded-xl p-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#16224d] border border-white/10 rounded-xl p-3">
        <div>
         <span class="text-[11px] text-slate-400 block font-mono-code">TOTAL COST</span>
         <div class="text-lg font-bold text-white font-mono-code" id="smmPriceEGP">0.00 ج.م</div>
@@ -432,13 +422,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="https://sitecheck.sucuri.net/results/https/migoai.shop" target="_blank" rel="noopener" title="Sucuri — لا برمجيات خبيثة ✓" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Sucuri_Inc._logo.png" alt="Sucuri" loading="lazy" style="height:16px;width:auto;max-width:100%;display:block" onerror="this.parentElement.style.display='none'"></a>
     <a href="https://www.ssllabs.com/ssltest/analyze.html?d=migoai.shop" target="_blank" rel="noopener" title="SSL Labs — تشفير الاتصال: B" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Qualys_Shield_Logo.svg" alt="Qualys" loading="lazy" style="height:16px;width:auto;max-width:100%;display:block" onerror="this.parentElement.style.display='none'"></a>
     <a href="https://transparencyreport.google.com/safe-browsing/search?url=migoai.shop" target="_blank" rel="noopener" title="Safe Browsing — غير مصنف كموقع خطر ✓" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" loading="lazy" style="height:16px;width:auto;max-width:100%;display:block" onerror="this.parentElement.style.display='none'"></a>
-    <a href="https://pagespeed.web.dev/analysis?url=https://migoai.shop" target="_blank" rel="noopener" title="PageSpeed — أداء سطح المكتب ٩٣" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0" fill="none" stroke="#f2b53d" stroke-width="2.4" stroke-linecap="round"/><line x1="12" y1="15" x2="16.5" y2="10" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="#12151b"/></svg></a>
+    <a href="https://pagespeed.web.dev/analysis?url=https://migoai.shop" target="_blank" rel="noopener" title="PageSpeed — أداء سطح المكتب ٩٣" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><line x1="12" y1="15" x2="16.5" y2="10" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="#0a1230"/></svg></a>
     <a href="https://observatory.mozilla.org/analyze/migoai.shop" target="_blank" rel="noopener" title="Observatory — التقييم B — ٧٠/١٠٠" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#7c3aed" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#7c3aed" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="#7c3aed"/></svg></a>
     <a href="https://securityheaders.com/?q=https%3A%2F%2Fmigoai.shop&amp;followRedirects=on" target="_blank" rel="noopener" title="SecurityHeaders — التقييم A" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4" rx="1.5" fill="#0ea5e9"/><rect x="4" y="10.5" width="16" height="4" rx="1.5" fill="#64748b"/><rect x="4" y="17" width="10" height="4" rx="1.5" fill="#64748b"/></svg></a>
     <a href="https://www.virustotal.com/gui/domain/migoai.shop" target="_blank" rel="noopener" title="VirusTotal — ٠ من ٩٢ — لا تصنيف ضار" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#2563eb" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 10.5l2 2 4-4" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="https://www.immuniweb.com/websec/migoai.shop/wwWpKoYF/" target="_blank" rel="noopener" title="ImmuniWeb — الدرجة A" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="#0ea5e9" stroke-width="1.8"/><path d="M8.5 12h2l1.5-3 2 5 1.5-2h1" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="https://dnsviz.net/d/migoai.shop/dnssec/" target="_blank" rel="noopener" title="DNSSEC — سلسلة ثقة سليمة ✓" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="none" stroke="#b8860b" stroke-width="2.4"/><path d="M11.5 10.5L20 2.5M17 5.5l3 3M14.5 8l2.5 2.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/></svg></a>
-    <a href="https://cpa.gov.eg" target="_blank" rel="noopener" title="حماية المستهلك — قناة الشكاوى الرسمية" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="#b8860b" stroke-width="1.8"/><path d="M9 12l2 2 4-4" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a href="https://dnsviz.net/d/migoai.shop/dnssec/" target="_blank" rel="noopener" title="DNSSEC — سلسلة ثقة سليمة ✓" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="none" stroke="#6d28d9" stroke-width="2.4"/><path d="M11.5 10.5L20 2.5M17 5.5l3 3M14.5 8l2.5 2.5" fill="none" stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+    <a href="https://cpa.gov.eg" target="_blank" rel="noopener" title="حماية المستهلك — قناة الشكاوى الرسمية" style="display:inline-flex;align-items:center;min-width:0;background:#fff;border-radius:7px;padding:4px 6px;line-height:0;text-decoration:none"><svg width="16" height="16" style="max-width:100%;height:auto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="#6d28d9" stroke-width="1.8"/><path d="M9 12l2 2 4-4" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/></svg></a>
    </div>
    <p style="margin-top:10px;color:#64748b">وجود شعار أي جهة هنا معناه إن موقعنا اتفحص من خلالها بس — مش شهادة ولا اعتماد منها.</p>
   </footer>
@@ -456,11 +446,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="space-y-3 mb-4">
       <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="vccEmailInput">البريد الإلكتروني (لاستلام تفاصيل الكارت):</label>
-        <input type="email" id="vccEmailInput" placeholder="example@gmail.com" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
+        <input type="email" id="vccEmailInput" placeholder="example@gmail.com" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
       </div>
       <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="vccPurposeInput">الغرض من البطاقة (اختياري):</label>
-        <input type="text" id="vccPurposeInput" placeholder="إعلانات ممولة، شات جي بي تي، متاجر رقمية..." class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
+        <input type="text" id="vccPurposeInput" placeholder="إعلانات ممولة، شات جي بي تي، متاجر رقمية..." class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
       </div>
     </div>
     <div class="flex gap-2">
@@ -474,19 +464,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div class="sky-surface max-w-md w-full p-5 relative shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar">
     <button type="button" onclick="closePlayerIdModal()" aria-label="إغلاق" class="absolute top-4 left-4 text-slate-400 hover:text-white border border-white/10 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
     <div class="text-center mb-4">
-      <div id="modalTargetIcon" class="w-14 h-14 rounded-xl bg-[#1f2530] border border-white/10 mx-auto flex items-center justify-center mb-2 overflow-hidden"></div>
+      <div id="modalTargetIcon" class="w-14 h-14 rounded-xl bg-[#16224d] border border-white/10 mx-auto flex items-center justify-center mb-2 overflow-hidden"></div>
       <h3 id="modalTargetTitle" class="text-base font-bold text-white">شحن الحساب</h3>
       <p id="modalTargetPkg" class="text-xs text-slate-400 font-bold mt-0.5 font-mono-code"></p>
     </div>
     <div class="space-y-3 mb-4">
       <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="modalSelectGame">الخدمة / اللعبة:</label>
-        <select id="modalSelectGame" onchange="onModalGameSelectChange()" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></select>
+        <select id="modalSelectGame" onchange="onModalGameSelectChange()" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></select>
       </div>
       <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="modalInputPlayerId"><span id="modalIdLabel">معرف اللاعب أو اليوزر نيم</span> <span class="text-red-400">*</span>:</label>
         <div class="flex gap-2">
-            <input type="text" id="modalInputPlayerId" placeholder="اكتب الـ ID أو @username" class="flex-1 bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
+            <input type="text" id="modalInputPlayerId" placeholder="اكتب الـ ID أو @username" class="flex-1 bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
             <button type="button" id="verifyAccountBtn" onclick="verifyPlayerAccount()" class="shrink-0 agentql-btn-primary px-3 rounded-xl text-xs cursor-pointer transition flex items-center gap-1 font-mono-code">
                 <span>Check</span>
             </button>
@@ -494,11 +484,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div id="modalZoneGroup" class="hidden">
         <label class="block text-xs font-medium text-slate-400 mb-1" for="modalInputZoneId">معرف السيرفر (Zone ID):</label>
-        <input type="text" id="modalInputZoneId" placeholder="مثال: 1234" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
+        <input type="text" id="modalInputZoneId" placeholder="مثال: 1234" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none">
       </div>
       <div>
         <label class="block text-xs font-medium text-slate-400 mb-1" for="modalInputPlayerName">اسم الحساب المسترجع (Nickname):</label>
-        <input type="text" id="modalInputPlayerName" placeholder="يظهر هنا تلقائياً بعد الفحص" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
+        <input type="text" id="modalInputPlayerName" placeholder="يظهر هنا تلقائياً بعد الفحص" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none">
       </div>
       <div id="verifyStatusBox" class="hidden p-2.5 rounded-xl text-xs font-medium text-center border"></div>
     </div>
@@ -510,7 +500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Coins & VCC Slide-Over Panels (moved out of the homepage flow 2026-11-16; open from the drawer) -->
   <div id="coinsPanel" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleCoins()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#12151b] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
+   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#0a1230] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
     <div class="flex justify-between items-center pb-3 border-b border-white/10">
      <span class="font-bold text-white text-sm">🪙 عملات تيك توك ونجوم تليجرام</span>
      <button type="button" onclick="toggleCoins()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -534,7 +524,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div id="vccPanel" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleVcc()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#12151b] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
+   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#0a1230] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
     <div class="flex justify-between items-center pb-3 border-b border-white/10">
      <span class="font-bold text-white text-sm">💳 بطاقات الدفع الدولي (VCC)</span>
      <button type="button" onclick="toggleVcc()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -556,7 +546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Token & Model Rates Slide-Over Panel (moved out of sec-ai 2026-11-16, per owner) -->
   <div id="ratesPanel" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleRates()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#12151b] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
+   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#0a1230] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
     <div class="flex justify-between items-center pb-3 border-b border-white/10">
      <span class="font-bold text-white text-sm">💱 أسعار التوكن وباقات الـ API</span>
      <button type="button" onclick="toggleRates()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -568,19 +558,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="text-[10px] text-slate-400 font-mono-code">Per 1M Tokens</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 font-mono-code text-xs">
-          <div class="bg-[#12151b] p-2.5 rounded-xl border border-white/10">
+          <div class="bg-[#0a1230] p-2.5 rounded-xl border border-white/10">
             <span class="font-bold text-white block">Claude 3.7 Sonnet</span>
             <span class="text-[11px] text-slate-400">In: 71 ج.م | Out: 355 ج.م</span>
           </div>
-          <div class="bg-[#12151b] p-2.5 rounded-xl border border-white/10">
+          <div class="bg-[#0a1230] p-2.5 rounded-xl border border-white/10">
             <span class="font-bold text-white block">GPT-4o</span>
             <span class="text-[11px] text-slate-400">In: 71 ج.م | Out: 355 ج.م</span>
           </div>
-          <div class="bg-[#12151b] p-2.5 rounded-xl border border-white/10">
+          <div class="bg-[#0a1230] p-2.5 rounded-xl border border-white/10">
             <span class="font-bold text-white block">Gemini 2.5 Pro</span>
             <span class="text-[11px] text-slate-400">In: 35.5 ج.م | Out: 213 ج.م</span>
           </div>
-          <div class="bg-[#12151b] p-2.5 rounded-xl border border-white/10">
+          <div class="bg-[#0a1230] p-2.5 rounded-xl border border-white/10">
             <span class="font-bold text-white block">DeepSeek R1</span>
             <span class="text-[11px] text-slate-400">In: 17.7 ج.م | Out: 53.2 ج.م</span>
           </div>
@@ -588,15 +578,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="pt-2 border-t border-white/10">
           <span class="text-xs font-semibold text-slate-300 block mb-2 font-mono-code">API CREDIT BUNDLES:</span>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono-code">
-            <button onclick="expressCheckout({id: 'api_10', name: 'باقة المطور (10$ API)', type: 'api', price: 620, details: 'صلاحية دائمة بدون انتهاء'})" class="p-2.5 rounded-xl bg-[#12151b] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
+            <button onclick="expressCheckout({id: 'api_10', name: 'باقة المطور (10$ API)', type: 'api', price: 620, details: 'صلاحية دائمة بدون انتهاء'})" class="p-2.5 rounded-xl bg-[#0a1230] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
               <span class="text-xs text-slate-300 block">Starter (10$)</span>
               <span class="text-xs font-bold text-white">620 ج.م</span>
             </button>
-            <button onclick="expressCheckout({id: 'api_30', name: 'باقة المحترفين (30$ API)', type: 'api', price: 1860, details: '+5$ رصيد إضافي مجاني'})" class="p-2.5 rounded-xl bg-[#12151b] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
+            <button onclick="expressCheckout({id: 'api_30', name: 'باقة المحترفين (30$ API)', type: 'api', price: 1860, details: '+5$ رصيد إضافي مجاني'})" class="p-2.5 rounded-xl bg-[#0a1230] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
               <span class="text-xs text-slate-300 block">Pro (30$)</span>
               <span class="text-xs font-bold text-white">1,860 ج.م</span>
             </button>
-            <button onclick="expressCheckout({id: 'api_125', name: 'باقة الشركات (125$ API)', type: 'api', price: 7750, details: '+25$ رصيد إضافي مجاني'})" class="p-2.5 rounded-xl bg-[#12151b] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
+            <button onclick="expressCheckout({id: 'api_125', name: 'باقة الشركات (125$ API)', type: 'api', price: 7750, details: '+25$ رصيد إضافي مجاني'})" class="p-2.5 rounded-xl bg-[#0a1230] border border-white/10 hover:border-white/30 text-center transition cursor-pointer">
               <span class="text-xs text-slate-300 block">Business (125$)</span>
               <span class="text-xs font-bold text-white">7,750 ج.م</span>
             </button>
@@ -609,7 +599,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Trust & Value Slide-Over Panel (moved out of the homepage flow 2026-11-16; opens from the drawer) -->
   <div id="trustPanel" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleTrust()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#12151b] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
+   <aside class="fixed top-0 right-0 h-full w-[42rem] max-w-[94vw] bg-[#0a1230] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
     <div class="flex justify-between items-center pb-3 border-b border-white/10">
      <span class="font-bold text-white text-sm">🛡️ متجر رقمي موثوق</span>
      <button type="button" onclick="toggleTrust()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -636,27 +626,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      </div>
      <!-- Customer Trust Strip -->
      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-8 pt-6 border-t border-white/10 text-center relative z-10">
-              <div class="bg-[#12151b] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
+              <div class="bg-[#0a1230] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
         <i class="fa-solid fa-award text-[13px]" style="color:var(--accent-bright)"></i>
         <div class="text-sm font-bold text-white">ضمان رسمي</div>
         <div class="text-[11px] text-slate-400 tracking-wide">تعويض فوري</div>
        </div>
-<div class="bg-[#12151b] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
+<div class="bg-[#0a1230] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
          <i class="fa-solid fa-bolt text-[13px]" style="color:var(--accent-bright)"></i>
          <div class="text-sm font-bold text-white">تسليم فوري</div>
          <div class="text-[11px] text-slate-400 tracking-wide">خلال دقائق</div>
        </div>
-       <div class="bg-[#12151b] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
+       <div class="bg-[#0a1230] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
          <i class="fa-solid fa-shield-halved text-[13px]" style="color:var(--accent-bright)"></i>
          <div class="text-sm font-bold text-white">دفع آمن</div>
          <div class="text-[11px] text-slate-400 tracking-wide">بالجنيه المصري</div>
        </div>
-       <div class="bg-[#12151b] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
+       <div class="bg-[#0a1230] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
          <i class="fa-solid fa-id-card text-[13px]" style="color:var(--accent-bright)"></i>
          <div class="text-sm font-bold text-white">شحن بالـ ID</div>
          <div class="text-[11px] text-slate-400 tracking-wide">بدون كلمة مرور</div>
        </div>
-       <div class="bg-[#12151b] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
+       <div class="bg-[#0a1230] p-3 rounded-xl border border-white/10 flex flex-col items-center gap-1 hover:border-white/25 transition">
          <i class="fa-solid fa-headset text-[13px]" style="color:var(--accent-bright)"></i>
          <div class="text-sm font-bold text-white">دعم مباشر</div>
          <div class="text-[11px] text-slate-400 tracking-wide">واتساب يوميًا</div>
@@ -669,7 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Customer Reviews Slide-Over Panel (moved out of the homepage flow 2026-11-16; opens from the drawer) -->
   <div id="reviewsPanel" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleReviews()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-[26rem] max-w-[92vw] bg-[#12151b] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
+   <aside class="fixed top-0 right-0 h-full w-[26rem] max-w-[92vw] bg-[#0a1230] border-l border-white/10 z-10 p-4 overflow-y-auto shadow-2xl custom-scrollbar">
     <div class="flex justify-between items-center pb-3 border-b border-white/10">
      <span class="font-bold text-white text-sm">⭐ آراء عملائنا</span>
      <button type="button" onclick="toggleReviews()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -692,7 +682,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <option value="1">★☆☆☆☆ سيئ</option>
        </select>
        <textarea id="rvBody" rows="3" placeholder="اكتب رأيك في الخدمة…" class="w-full bg-white/5 border border-white/10 rounded-lg px-2.5 py-2 text-xs text-white placeholder:text-gray-500"></textarea>
-       <button type="button" onclick="submitVerifiedReview()" class="w-full py-2 rounded-lg text-xs font-bold text-[#12151b] cursor-pointer" style="background:linear-gradient(135deg,#f2b53d,#d99a1f)">إرسال التقييم</button>
+       <button type="button" onclick="submitVerifiedReview()" class="w-full py-2 rounded-lg text-xs font-bold text-[#0a1230] cursor-pointer" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">إرسال التقييم</button>
        <p id="rvMsg" class="text-[10px] leading-relaxed"></p>
       </div>
       <a href="invoice.html" class="inline-block mt-3 text-[11px] text-amber-300 hover:text-amber-200">🧾 عاوز فاتورة طلبك؟ افتح الفاتورة الرقمية</a>
@@ -703,42 +693,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Responsive Sliding Drawer Sidebar (brand refresh 2026-11-16) -->
   <div id="sidebarContainer" class="fixed inset-0 z-50 hidden">
    <div onclick="toggleSidebar()" class="fixed inset-0 bg-black/80 backdrop-blur-md"></div>
-   <aside class="fixed top-0 right-0 h-full w-80 max-w-[88vw] z-10 p-4 flex flex-col justify-between overflow-y-auto shadow-2xl custom-scrollbar" style="background:linear-gradient(180deg,#151a23 0%,#0c0f14 100%);border-left:1px solid rgba(242,181,61,.25)">
+   <aside class="fixed top-0 right-0 h-full w-80 max-w-[88vw] z-10 p-4 flex flex-col justify-between overflow-y-auto shadow-2xl custom-scrollbar" style="background:linear-gradient(180deg,#151a23 0%,#0c0f14 100%);border-left:1px solid rgba(124,58,237,.25)">
     <div>
-     <div class="flex justify-between items-center pb-3" style="border-bottom:1px solid rgba(242,181,61,.25)">
+     <div class="flex justify-between items-center pb-3" style="border-bottom:1px solid rgba(124,58,237,.25)">
       <div class="flex items-center gap-2.5">
-       <div class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center" style="background:rgba(242,181,61,.12);border:1px solid rgba(242,181,61,.35)"><svg viewBox="0 0 48 48" class="w-6 h-6" role="img" aria-label="Migo AI Solution logo"><defs><linearGradient id="migoOrbitDrawer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d27a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><circle cx="24" cy="24" r="8.5" fill="url(#migoOrbitDrawer)" class="migo-core"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="url(#migoOrbitDrawer)" stroke-width="2.2" stroke-linecap="round" class="migo-ring"/><g class="migo-spin"><circle cx="24" cy="7.5" r="3" fill="#ffe9a8"/></g></svg></div>
+       <div class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center" style="background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.35)"><svg viewBox="0 0 48 48" class="w-6 h-6" role="img" aria-label="Migo AI Solution logo"><defs><linearGradient id="migoOrbitDrawer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><circle cx="24" cy="24" r="8.5" fill="url(#migoOrbitDrawer)" class="migo-core"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="url(#migoOrbitDrawer)" stroke-width="2.2" stroke-linecap="round" class="migo-ring"/><g class="migo-spin"><circle cx="24" cy="7.5" r="3" fill="#a5f3fc"/></g></svg></div>
        <div>
         <div class="font-bold text-white text-sm leading-tight">Migo AI Solution</div>
-        <div class="text-[10px] tracking-wide" style="color:#f3cf6b">متجر الخدمات الرقمية</div>
+        <div class="text-[10px] tracking-wide" style="color:#22d3ee">متجر الخدمات الرقمية</div>
        </div>
       </div>
-      <button type="button" onclick="toggleSidebar()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:border-[#f2b53d]/50 flex items-center justify-center cursor-pointer">✕</button>
+      <button type="button" onclick="toggleSidebar()" aria-label="إغلاق" class="w-7 h-7 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:border-[#7c3aed]/50 flex items-center justify-center cursor-pointer">✕</button>
      </div>
-     <div class="mt-4 text-[10px] font-bold tracking-widest" style="color:#f3cf6b">تسوق</div>
+     <div class="mt-4 text-[10px] font-bold tracking-widest" style="color:#22d3ee">تسوق</div>
      <div class="mt-2 space-y-1">
-      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleCoins()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-coins text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">عملات تيك توك وتليجرام</span></span></a>
-      <a href="#sec-live" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-tower-broadcast text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">برامج البث والدردشة (Live)</span></span></a>
-      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleVcc()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-credit-card text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">بطاقات الدفع الدولي (VCC)</span></span></a>
-      <a href="#sec-games" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-gamepad text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">شحن الألعاب بالـ ID</span></span></a>
-      <a href="#sec-social" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-hashtag text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">خدمات السوشيال ميديا</span></span></a>
-      <a href="#sec-productivity" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-pen-ruler text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">أدوات وبرامج المصممين</span></span></a>
-      <a href="#sec-entertainment" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-clapperboard text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">الترفيه والبث</span></span></a>
-      <a href="#sec-ai" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-robot text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">الذكاء الاصطناعي و الـ APIs</span></span></a>
-      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleRates()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-microchip text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">أسعار التوكن وباقات الـ API</span></span></a>
-      <a href="catalog.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-tags text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">كل الأسعار والمنتجات</span></span></a>
+      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleCoins()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-coins text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">عملات تيك توك وتليجرام</span></span></a>
+      <a href="#sec-live" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-tower-broadcast text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">برامج البث والدردشة (Live)</span></span></a>
+      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleVcc()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-credit-card text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">بطاقات الدفع الدولي (VCC)</span></span></a>
+      <a href="#sec-games" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-gamepad text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">شحن الألعاب بالـ ID</span></span></a>
+      <a href="#sec-social" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-hashtag text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">خدمات السوشيال ميديا</span></span></a>
+      <a href="#sec-productivity" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-pen-ruler text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">أدوات وبرامج المصممين</span></span></a>
+      <a href="#sec-entertainment" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-clapperboard text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">الترفيه والبث</span></span></a>
+      <a href="#sec-ai" onclick="toggleSidebar()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-robot text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">الذكاء الاصطناعي و الـ APIs</span></span></a>
+      <a href="javascript:void(0)" onclick="toggleSidebar(); toggleRates()" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-microchip text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">أسعار التوكن وباقات الـ API</span></span></a>
+      <a href="catalog.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-tags text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">كل الأسعار والمنتجات</span></span></a>
      </div>
-     <div class="mt-4 text-[10px] font-bold tracking-widest" style="color:#f3cf6b">عن ميجو</div>
+     <div class="mt-4 text-[10px] font-bold tracking-widest" style="color:#22d3ee">عن ميجو</div>
      <div class="mt-2 space-y-1">
-      <a href="about.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-circle-info text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">من نحن</span></span></a>
-      <a href="trust.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-shield-halved text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">الثقة والشفافية</span></span></a>
-      <button type="button" onclick="toggleSidebar(); toggleReviews();" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer text-right"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-star text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">آراء عملائنا</span></span></button>
-      <button type="button" onclick="toggleSidebar(); toggleTrust();" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#f2b53d]/30 transition flex items-center justify-between gap-2 cursor-pointer text-right"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(242,181,61,.13)"><i class="fa-solid fa-award text-[12px]" style="color:#f3cf6b"></i></span><span class="text-[13px] font-medium">متجر رقمي موثوق</span></span></button>
+      <a href="about.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-circle-info text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">من نحن</span></span></a>
+      <a href="trust.html" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-shield-halved text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">الثقة والشفافية</span></span></a>
+      <button type="button" onclick="toggleSidebar(); toggleReviews();" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer text-right"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-star text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">آراء عملائنا</span></span></button>
+      <button type="button" onclick="toggleSidebar(); toggleTrust();" class="group w-full px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#7c3aed]/30 transition flex items-center justify-between gap-2 cursor-pointer text-right"><span class="flex items-center gap-2.5"><span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,.13)"><i class="fa-solid fa-award text-[12px]" style="color:#22d3ee"></i></span><span class="text-[13px] font-medium">متجر رقمي موثوق</span></span></button>
      </div>
      <div class="mt-4 pt-3 grid grid-cols-2 gap-2 text-xs" style="border-top:1px solid rgba(255,255,255,.08)">
-       <a href="https://www.facebook.com/share/1EmHemdAPw/" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#f2b53d]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-facebook-f" style="color:#f3cf6b"></i>Facebook</a>
-       <a href="https://wa.me/201020323432?text=مرحباً%20Migo%20AI،%20أحتاج%20مساعدة" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#f2b53d]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp" style="color:#f3cf6b"></i>WhatsApp</a>
-       <a href="https://t.me/gemeniiipro_bot" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#f2b53d]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-telegram" style="color:#f3cf6b"></i>Telegram Bot</a>
+       <a href="https://www.facebook.com/share/1EmHemdAPw/" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#7c3aed]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-facebook-f" style="color:#22d3ee"></i>Facebook</a>
+       <a href="https://wa.me/201020323432?text=مرحباً%20Migo%20AI،%20أحتاج%20مساعدة" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#7c3aed]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp" style="color:#22d3ee"></i>WhatsApp</a>
+       <a href="https://t.me/gemeniiipro_bot" target="_blank" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-center hover:border-[#7c3aed]/40 hover:text-white transition flex items-center justify-center gap-2"><i class="fa-brands fa-telegram" style="color:#22d3ee"></i>Telegram Bot</a>
      </div>
     </div>
     <div class="pt-3 mt-4" style="border-top:1px solid rgba(255,255,255,.08)">
@@ -751,31 +741,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div class="sky-surface max-w-md w-full p-6 relative shadow-2xl">
     <button type="button" onclick="closeAuthModal()" aria-label="إغلاق" class="absolute top-4 left-4 text-slate-400 hover:text-white border border-white/10 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
     <div class="text-center mb-5">
-     <div class="w-9 h-9 rounded-xl flex items-center justify-center mx-auto mb-2" style="background:linear-gradient(135deg,#f3cf6b,#b8860b)"><svg viewBox="0 0 32 32" class="w-5 h-5" aria-hidden="true"><path d="M6 24V9l10 9 10-9v15" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.5" cy="7.5" r="2.6" fill="#ffffff"/></svg></div>
+     <div class="w-9 h-9 rounded-xl flex items-center justify-center mx-auto mb-2" style="background:linear-gradient(135deg,#22d3ee,#6d28d9)"><svg viewBox="0 0 32 32" class="w-5 h-5" aria-hidden="true"><path d="M6 24V9l10 9 10-9v15" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25.5" cy="7.5" r="2.6" fill="#ffffff"/></svg></div>
      <h3 class="text-base font-bold text-white font-en-sans">Customer Portal</h3>
     </div>
-    <div id="authTabs" class="grid grid-cols-2 gap-1 bg-[#1f2530] p-1 rounded-xl mb-4 border border-white/10 font-mono-code text-xs">
+    <div id="authTabs" class="grid grid-cols-2 gap-1 bg-[#16224d] p-1 rounded-xl mb-4 border border-white/10 font-mono-code text-xs">
      <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-1.5 font-bold rounded-lg transition sky-active-tab cursor-pointer">Sign In</button>
      <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-1.5 font-medium rounded-lg transition text-slate-400 cursor-pointer">Register</button>
     </div>
     <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="loginEmail">البريد الإلكتروني:</label><input type="email" id="loginEmail" required class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-white/30 outline-none"></div>
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="loginPassword">الرقم السري:</label><input type="password" id="loginPassword" required class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-white/30 outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="loginEmail">البريد الإلكتروني:</label><input type="email" id="loginEmail" required class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-white/30 outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="loginPassword">الرقم السري:</label><input type="password" id="loginPassword" required class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-white/30 outline-none"></div>
      <button type="submit" class="w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer font-en-sans">Sign In</button>
      <button type="button" onclick="handleForgotPassword()" class="mt-1 w-full text-center text-[11px] text-sky-300 hover:text-sky-200 cursor-pointer">نسيت كلمة السر؟</button>
     </form>
     <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regName">الاسم الكامل:</label><input type="text" id="regName" required minlength="3" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></div>
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regEmail">البريد الإلكتروني:</label><input type="email" id="regEmail" required class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regPhone">رقم الهاتف:</label><input type="tel" id="regPhone" required class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
-     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regPassword">الرقم السري:</label><input type="password" id="regPassword" required minlength="6" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regName">الاسم الكامل:</label><input type="text" id="regName" required minlength="3" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regEmail">البريد الإلكتروني:</label><input type="email" id="regEmail" required class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regPhone">رقم الهاتف:</label><input type="tel" id="regPhone" required class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
+     <div><label class="block text-xs font-medium text-slate-400 mb-1" for="regPassword">الرقم السري:</label><input type="password" id="regPassword" required minlength="6" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none"></div>
      <button type="submit" class="w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer font-en-sans">Create Account</button>
     </form>
     <!-- Customer Wallet (Package 9): shown instead of the auth forms
          when a real Supabase session exists. Data loads via
          refreshWalletUI()/loadWalletData() in app.js. -->
     <div id="walletPanel" class="hidden space-y-3">
-     <div class="bg-[#1f2530] border border-amber-400/30 rounded-xl p-3.5 text-center">
+     <div class="bg-[#16224d] border border-amber-400/30 rounded-xl p-3.5 text-center">
       <p class="text-[11px] text-slate-400 mb-0.5">رصيد محفظتك</p>
       <p id="walletBalanceText" class="text-lg font-extrabold text-amber-300 font-mono-code">—</p>
       <p id="walletPendingText" class="hidden text-[10px] text-sky-300 mt-1"></p>
@@ -784,13 +774,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           confirmed from signed exchange data — credited automatically,
           no admin step. Intent + instructions via app.js
           (createWalletAutoIntent / loadWalletAutoIntents). -->
-     <div class="bg-[#1f2530] border border-emerald-400/30 rounded-xl p-3.5 space-y-2">
+     <div class="bg-[#16224d] border border-emerald-400/30 rounded-xl p-3.5 space-y-2">
       <p class="text-xs font-bold text-white">شحن تلقائي — Binance / Bybit ⚡</p>
       <p class="text-[10px] text-slate-400 leading-relaxed">حوّل USDT من حسابك على نفس المنصة بالمبلغ الدقيق اللي هيظهر لك — الرصيد بيزيد تلقائيًا أول ما الإيداع يتأكد، من غير مراجعة يدوية.</p>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletAutoRail">المنصة:</label><select id="walletAutoRail" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"><option value="binance">Binance</option><option value="bybit">Bybit</option></select></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletAutoAmount">مبلغ الشحن (ج.م):</label><input type="number" id="walletAutoAmount" min="1" step="0.01" placeholder="مثال: 500" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletAutoRail">المنصة:</label><select id="walletAutoRail" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"><option value="binance">Binance</option><option value="bybit">Bybit</option></select></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletAutoAmount">مبلغ الشحن (ج.م):</label><input type="number" id="walletAutoAmount" min="1" step="0.01" placeholder="مثال: 500" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
       <button type="button" onclick="createWalletAutoIntent()" class="w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer">إنشاء تعليمات الشحن</button>
-      <div id="walletAutoInstructions" class="hidden space-y-2 bg-[#12151b] border border-white/10 rounded-xl p-3">
+      <div id="walletAutoInstructions" class="hidden space-y-2 bg-[#0a1230] border border-white/10 rounded-xl p-3">
        <p class="text-[11px] text-slate-300 leading-relaxed">حوّل المبلغ ده <b>بالظبط</b> — أي اختلاف في الكسور بيمنع الشحن التلقائي:</p>
        <div class="flex items-center justify-between gap-2"><span id="walletAutoUsdt" class="font-mono-code text-base font-extrabold text-emerald-300">—</span><button type="button" onclick="copyWalletAutoText('walletAutoUsdt')" class="text-[10px] text-sky-300 border border-white/10 rounded-lg px-2 py-1 cursor-pointer shrink-0">نسخ</button></div>
        <p class="text-[11px] text-slate-400">إلى العنوان/المعرّف:</p>
@@ -800,14 +790,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div id="walletAutoIntents" class="space-y-1.5 text-[11px] text-slate-300"></div>
      </div>
-     <div class="bg-[#1f2530] border border-white/10 rounded-xl p-3.5 space-y-2">
+     <div class="bg-[#16224d] border border-white/10 rounded-xl p-3.5 space-y-2">
       <p class="text-xs font-bold text-white">شحن يدوي بالتحويل</p>
       <p class="text-[10px] text-slate-400 leading-relaxed">حوّل المبلغ بأي وسيلة دفع عادية الأول، وبعدين سجّل التحويل هنا برقم التليفون اللي حوّلت منه والمبلغ — ورقم العملية أو صورة الإيصال لو متوفرين بيسرّعوا التأكيد.</p>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupAmount">مبلغ الشحن (ج.م):</label><input type="number" id="walletTopupAmount" min="1" step="0.01" placeholder="مثال: 500" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupMethod">وسيلة التحويل:</label><select id="walletTopupMethod" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"></select></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupSender">رقم التليفون اللي حوّلت منه:</label><input type="text" id="walletTopupSender" placeholder="مثال: 010xxxxxxxx" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupRef">رقم العملية (اختياري — بيسرّع التأكيد):</label><input type="text" id="walletTopupRef" placeholder="مثال: 123456789012" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"><p class="text-[10px] text-slate-500 mt-1 leading-relaxed">هتلاقي الرقم ده في إيصال التحويل جوه تطبيق المحفظة أو البنك بتاعك — لو كتبته التأكيد بيبقى أسرع، وبيمنع تسجيل نفس التحويل مرتين.</p></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupProof">صورة الإيصال (اختياري):</label><input type="file" id="walletTopupProof" accept="image/*" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 outline-none focus:border-white/30"></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupAmount">مبلغ الشحن (ج.م):</label><input type="number" id="walletTopupAmount" min="1" step="0.01" placeholder="مثال: 500" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupMethod">وسيلة التحويل:</label><select id="walletTopupMethod" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"></select></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupSender">رقم التليفون اللي حوّلت منه:</label><input type="text" id="walletTopupSender" placeholder="مثال: 010xxxxxxxx" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupRef">رقم العملية (اختياري — بيسرّع التأكيد):</label><input type="text" id="walletTopupRef" placeholder="مثال: 123456789012" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"><p class="text-[10px] text-slate-500 mt-1 leading-relaxed">هتلاقي الرقم ده في إيصال التحويل جوه تطبيق المحفظة أو البنك بتاعك — لو كتبته التأكيد بيبقى أسرع، وبيمنع تسجيل نفس التحويل مرتين.</p></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletTopupProof">صورة الإيصال (اختياري):</label><input type="file" id="walletTopupProof" accept="image/*" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 outline-none focus:border-white/30"></div>
       <button type="button" id="walletTopupSubmitBtn" onclick="submitWalletTopup()" class="w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer">تسجيل طلب الشحن</button>
      </div>
      <!-- Claim-by-ref (Package 12): Binance / Bybit deposit
@@ -815,11 +805,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           The claim is an assertion — the exchange record itself
           (via the deposit watcher + RPCs of migration 014) is
           the only proof that moves money. -->
-     <div class="bg-[#1f2530] border border-white/10 rounded-xl p-3.5 space-y-2">
+     <div class="bg-[#16224d] border border-white/10 rounded-xl p-3.5 space-y-2">
       <p class="text-xs font-bold text-white">تأكيد إيداع Binance / Bybit برقم العملية</p>
       <p class="text-[10px] text-slate-400 leading-relaxed">حوّلت USDT من حسابك على Binance أو Bybit؟ الصق رقم العملية / Transaction ID من تطبيق المنصة وهنأكد الإيداع من سجل المنصة نفسه — الرصيد بيظهر تلقائيًا أول ما الإيداع يثبت.</p>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletClaimRail">المنصة:</label><select id="walletClaimRail" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"><option value="binance">Binance</option><option value="bybit">Bybit</option></select></div>
-      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletClaimRef">رقم العملية / Transaction ID:</label><input type="text" id="walletClaimRef" placeholder="الصق الرقم من تطبيق المنصة" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletClaimRail">المنصة:</label><select id="walletClaimRail" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/30"><option value="binance">Binance</option><option value="bybit">Bybit</option></select></div>
+      <div><label class="block text-[11px] font-medium text-slate-400 mb-1" for="walletClaimRef">رقم العملية / Transaction ID:</label><input type="text" id="walletClaimRef" placeholder="الصق الرقم من تطبيق المنصة" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30"></div>
       <button type="button" id="walletClaimSubmitBtn" onclick="submitWalletClaim()" class="w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer">أكّد الإيداع</button>
       <p id="walletClaimStatus" class="hidden text-[11px] leading-relaxed"></p>
       <div id="walletClaimsList" class="space-y-1.5 text-[11px] text-slate-300"></div>
@@ -843,11 +833,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="border-t border-white/10 pt-3 space-y-2">
      <div class="flex gap-2">
       <label for="cartCouponInput" class="sr-only">كود الخصم</label>
-      <input type="text" id="cartCouponInput" placeholder="كود الخصم" class="flex-1 bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code focus:border-white/30 outline-none uppercase">
+      <input type="text" id="cartCouponInput" placeholder="كود الخصم" class="flex-1 bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code focus:border-white/30 outline-none uppercase">
       <button type="button" onclick="applyCartCoupon()" class="sky-btn text-xs font-bold px-3 py-2 cursor-pointer font-mono-code">Apply</button>
      </div>
      <div id="cartCouponStatus" class="hidden text-[10px] font-bold"></div>
-     <div class="bg-[#1f2530] border border-white/10 rounded-xl p-2.5 text-xs font-mono-code">
+     <div class="bg-[#16224d] border border-white/10 rounded-xl p-2.5 text-xs font-mono-code">
       <div class="flex justify-between text-slate-400 mb-1"><span>Subtotal:</span> <span id="cartSubtotal">0 ج.م</span></div>
       <div class="flex justify-between text-blue-400 mb-1 hidden" id="cartDiscountRow"><span>Discount:</span> <span id="cartDiscountAmount">-0 ج.م</span></div>
       <div class="flex justify-between text-white font-bold text-base border-t border-white/10 pt-1 mt-1"><span>Total:</span> <span id="cartTotal" class="text-white">0 ج.م</span></div>
@@ -902,11 +892,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="text-[10px] font-medium text-white">بطاقة بنكية</span>
      </button>
      <button type="button" onclick="document.getElementById('installmentsBox').classList.toggle('hidden')" class="sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl flex items-center justify-center shadow" style="background:linear-gradient(135deg,#f3cf6b,#b8860b)"><i class="fa-solid fa-layer-group text-white text-lg"></i></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center shadow" style="background:linear-gradient(135deg,#22d3ee,#6d28d9)"><i class="fa-solid fa-layer-group text-white text-lg"></i></span>
       <span class="text-[10px] font-medium text-white">التقسيط BNPL</span>
      </button>
      <button type="button" id="walletPayBtn" onclick="selectPaymentMethod('wallet', '💰 محفظة الموقع', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex-col items-center justify-center gap-1.5 cursor-pointer hidden">
-      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shadow" style="background:linear-gradient(135deg,#f3cf6b,#b8860b)">💰</span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shadow" style="background:linear-gradient(135deg,#22d3ee,#6d28d9)">💰</span>
       <span class="text-[10px] font-medium text-white">محفظة الموقع</span>
      </button>
     </div>
@@ -941,13 +931,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      </div>
     </div>
     <!-- Active Details Display -->
-    <div id="checkoutDetailsBox" class="hidden bg-[#1f2530] border border-white/10 p-3.5 rounded-xl text-center mb-3">
+    <div id="checkoutDetailsBox" class="hidden bg-[#16224d] border border-white/10 p-3.5 rounded-xl text-center mb-3">
      <h3 id="checkoutPayTitle" class="text-xs font-bold text-white mb-1.5 font-mono-code"></h3>
      <div id="checkoutPayContent" class="text-xs text-slate-300"></div>
     </div>
     <div class="mb-3 text-right">
       <label class="block text-xs font-medium text-slate-400 mb-1" for="senderAccountInput">رقم المحفظة / الحساب الذي قمت بالتحويل منه: <span class="text-red-400">*</span></label>
-      <input type="text" id="senderAccountInput" placeholder="مثال: 010xxxxxxxx أو يوزر إنستاباي / باينانس" class="w-full bg-[#1f2530] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30">
+      <input type="text" id="senderAccountInput" placeholder="مثال: 010xxxxxxxx أو يوزر إنستاباي / باينانس" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30">
     </div>
     <div id="confirmRetryHint" class="hidden mb-3 text-center text-[11px] leading-relaxed text-amber-300 bg-amber-400/10 border border-amber-300/20 rounded-xl px-3 py-2"></div>
     <button type="button" id="confirmPaymentBtn" onclick="finalizeOrderWhatsApp()" class="hidden w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer font-mono-code">
@@ -1115,7 +1105,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>function handleForgotPassword(){var i=document.getElementById('loginEmail'),e=i&&i.value?i.value.trim().toLowerCase():'';if(!e)return showToast('اكتب بريدك','error');window.__sbClient().then(function(c){return c.auth.resetPasswordForEmail(e,{redirectTo:'https://migoai.shop/'})}).then(function(r){showToast(r&&r.error?r.error.message:'بعتنالك لينك الاستعادة')}).catch(function(){showToast('تعذّر الاتصال','error')})}
 (function(){if(location.hash.indexOf('type=recovery')===-1)return;function rec(){if(!window.__sbClient){setTimeout(rec,400);return}
 var w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000a';
-w.innerHTML='<div style="background:#141414;color:#fff;padding:18px;border-radius:12px;width:300px;max-width:90vw"><p style="margin:0 0 10px">كلمة السر الجديدة (6+)</p><input id="migoRecPw" type="password" minlength="6" autocomplete="new-password" style="width:100%;padding:9px;border-radius:8px;border:1px solid #444;background:#1d1d1d;color:#fff;box-sizing:border-box"><div style="display:flex;gap:8px;margin-top:10px"><button id="migoRecOk" style="flex:1;padding:9px;border:0;border-radius:8px;background:#b8860b;color:#fff;font-weight:700">حفظ</button><button id="migoRecCancel" style="padding:9px;border:1px solid #444;border-radius:8px;background:0;color:#ccc">إلغاء</button></div></div>';
+w.innerHTML='<div style="background:#141414;color:#fff;padding:18px;border-radius:12px;width:300px;max-width:90vw"><p style="margin:0 0 10px">كلمة السر الجديدة (6+)</p><input id="migoRecPw" type="password" minlength="6" autocomplete="new-password" style="width:100%;padding:9px;border-radius:8px;border:1px solid #444;background:#1d1d1d;color:#fff;box-sizing:border-box"><div style="display:flex;gap:8px;margin-top:10px"><button id="migoRecOk" style="flex:1;padding:9px;border:0;border-radius:8px;background:#6d28d9;color:#fff;font-weight:700">حفظ</button><button id="migoRecCancel" style="padding:9px;border:1px solid #444;border-radius:8px;background:0;color:#ccc">إلغاء</button></div></div>';
 document.body.appendChild(w);var i=document.getElementById('migoRecPw');i.focus();
 document.getElementById('migoRecCancel').onclick=function(){w.remove()};
 document.getElementById('migoRecOk').onclick=function(){var p=i.value;if(!p||p.length<6)return showToast('قصيرة','error');window.__sbClient().then(function(k){return k.auth.updateUser({password:p})}).then(function(r){if(r&&r.error){showToast(r.error.message,'error')}else{w.remove();showToast('تم تغيير كلمة السر')}}).catch(function(){showToast('تعذّر الاتصال','error')})}}
@@ -1957,7 +1947,7 @@ else window.addEventListener('load', function () { __wrapRecorder(0); });
       <div id="productViewBody"></div>
     </div>
   </div>
-  <button type="button" onclick="closeProductView()" aria-label="إغلاق" style="position:absolute;bottom:18px;inset-inline-end:18px;z-index:70;width:52px;height:52px;border-radius:9999px;background:#F2B53D;color:#0b0d11;font-size:22px;font-weight:900;border:none;box-shadow:0 10px 28px rgba(0,0,0,.55);cursor:pointer">✕</button>
+  <button type="button" onclick="closeProductView()" aria-label="إغلاق" style="position:absolute;bottom:18px;inset-inline-end:18px;z-index:70;width:52px;height:52px;border-radius:9999px;background:#7c3aed;color:#050a1f;font-size:22px;font-weight:900;border:none;box-shadow:0 10px 28px rgba(0,0,0,.55);cursor:pointer">✕</button>
 </div>
 <div id="cardStore" class="hidden"></div>
 <script src="analytics.js?v=2026-12-08-2"></script>

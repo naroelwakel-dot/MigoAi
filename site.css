@@ -4,14 +4,14 @@
         so app.js keeps working untouched)
        ============================================================ */
     :root {
-        --bg-void: #0b0d11;
-        --bg-panel: #14181f;
-        --bg-card: #171c24;
-        --bg-elev: #1f2530;
+        --bg-void: #050a1f;
+        --bg-panel: #0d1738;
+        --bg-card: #0d1738;
+        --bg-elev: #16224d;
         --border-subtle: rgba(255, 255, 255, 0.08);
         --border-hover: rgba(212, 175, 55, 0.50);
         --accent: #d4af37;
-        --accent-bright: #f2d27a;
+        --accent-bright: #67e8f9;
         --accent-deep: #a8842a;
         --accent-glow: rgba(212, 175, 55, 0.22);
         --text-soft: #b3ac9c;
@@ -27,7 +27,7 @@
             radial-gradient(62% 46% at -2% 16%, rgba(249, 115, 22, 0.08), transparent 70%),
             linear-gradient(rgba(242, 210, 122, 0.028) 1px, transparent 1px),
             linear-gradient(90deg, rgba(242, 210, 122, 0.028) 1px, transparent 1px),
-            linear-gradient(180deg, #0b0d11 0%, #07080b 52%, #0b0d11 100%);
+            linear-gradient(180deg, #050a1f 0%, #07080b 52%, #050a1f 100%);
         background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 46px 46px, 100% 100%;
         background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
         background-position: 50% -8%, 104% 108%, -4% 12%, 0 0, 0 0, center center;
@@ -89,7 +89,7 @@
     }
 
     .agentql-btn-primary {
-        background: linear-gradient(135deg, #f3cf6b, #b8860b);
+        background: linear-gradient(135deg, #22d3ee, #6d28d9);
         color: #2a1e05;
         font-weight: 800;
         border: 1px solid rgba(255, 231, 150, 0.45);
@@ -167,7 +167,7 @@
     .text-gray-400 { color: var(--text-soft) !important; }
 
     .bg-amber-500, .bg-amber-400 {
-        background: linear-gradient(135deg, #f3cf6b, #b8860b) !important;
+        background: linear-gradient(135deg, #22d3ee, #6d28d9) !important;
         color: #2a1e05 !important;
     }
     .hover\:bg-amber-400:hover { filter: brightness(1.08); }
@@ -350,7 +350,7 @@
 .coin-picker-price { color: #fbbf24; font-weight: 700; white-space: nowrap; }
 
 /* ---- Customer auth: email code field ---- */
-.otp-input{width:100%;background:#12151b;border:1px solid rgba(212,175,55,.30);border-radius:12px;padding:10px;color:#fff;text-align:center;letter-spacing:6px;font-weight:700}
+.otp-input{width:100%;background:#0a1230;border:1px solid rgba(212,175,55,.30);border-radius:12px;padding:10px;color:#fff;text-align:center;letter-spacing:6px;font-weight:700}
 .otp-hint{font-size:10px;color:#b3ac9c;margin-top:6px;text-align:center}
 
 /* ============================================================
@@ -433,12 +433,12 @@
    button were blue; recoloured to the site's gold identity.
    ============================================================ */
 #cartBadge {
-    background: linear-gradient(135deg, #f3cf6b, #b8860b);
+    background: linear-gradient(135deg, #22d3ee, #6d28d9);
     color: #2a1e05;
     box-shadow: 0 3px 10px -3px rgba(212, 175, 55, 0.85);
 }
 a[aria-label="تواصل مع الدعم الفني"] {
-    background: linear-gradient(135deg, #f3cf6b, #b8860b) !important;
+    background: linear-gradient(135deg, #22d3ee, #6d28d9) !important;
     color: #2a1e05 !important;
     box-shadow: 0 12px 26px -10px rgba(212, 175, 55, 0.75) !important;
 }
@@ -505,7 +505,7 @@ header.sticky.is-scrolled.search-open #searchRow {
     .migo-chat__btn {
         position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px;
         border-radius: 50%; border: 2px solid var(--accent, #d4af37);
-        background: radial-gradient(circle at 50% 40%, #1b2130 0%, #0b0d11 78%);
+        background: radial-gradient(circle at 50% 40%, #1b2130 0%, #050a1f 78%);
         display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
         box-shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 0 rgba(212,175,55,.45);
         animation: migo-fab-pulse 2.6s ease-out infinite;
@@ -522,13 +522,13 @@ header.sticky.is-scrolled.search-open #searchRow {
     .migo-chat__panel {
         position: fixed; bottom: 20px; right: 20px; width: 340px; max-width: calc(100vw - 32px);
         height: 460px; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
-        background: var(--bg-panel, #14181f); border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+        background: var(--bg-panel, #0d1738); border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
         border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.55);
     }
     .migo-chat__panel[hidden] { display: none; }
     .migo-chat__head {
         display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
-        background: var(--bg-elev, #1f2530); border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+        background: var(--bg-elev, #16224d); border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08));
         color: #fff; font-weight: 700;
     }
     .migo-chat__x {
@@ -559,32 +559,32 @@ header.sticky.is-scrolled.search-open #searchRow {
 
     .migo-chat__body {
         flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-        background: var(--bg-void, #0b0d11);
+        background: var(--bg-void, #050a1f);
     }
     .migo-chat__msg {
         max-width: 85%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.7;
         white-space: pre-wrap; word-break: break-word;
     }
     .migo-chat__msg--bot {
-        align-self: flex-start; background: var(--bg-card, #171c24); color: #e8e6df;
+        align-self: flex-start; background: var(--bg-card, #0d1738); color: #e8e6df;
         border: 1px solid var(--border-subtle, rgba(255,255,255,.08)); border-bottom-right-radius: 4px;
     }
     .migo-chat__msg--me {
-        align-self: flex-end; background: var(--accent, #d4af37); color: #14181f; font-weight: 600;
+        align-self: flex-end; background: var(--accent, #d4af37); color: #0d1738; font-weight: 600;
         border-bottom-left-radius: 4px;
     }
     .migo-chat__form {
-        display: flex; gap: 8px; padding: 10px; background: var(--bg-elev, #1f2530);
+        display: flex; gap: 8px; padding: 10px; background: var(--bg-elev, #16224d);
         border-top: 1px solid var(--border-subtle, rgba(255,255,255,.08));
     }
     .migo-chat__in {
         flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
-        background: var(--bg-void, #0b0d11); color: #fff; font-family: inherit; font-size: 14px; outline: none;
+        background: var(--bg-void, #050a1f); color: #fff; font-family: inherit; font-size: 14px; outline: none;
     }
     .migo-chat__in:focus { border-color: var(--border-hover, rgba(212,175,55,.5)); }
     .migo-chat__form button {
         padding: 0 16px; border-radius: 10px; border: none; cursor: pointer; font-family: inherit; font-weight: 700;
-        background: linear-gradient(145deg, var(--accent-bright, #f2d27a), var(--accent-deep, #a8842a)); color: #14181f;
+        background: linear-gradient(145deg, var(--accent-bright, #67e8f9), var(--accent-deep, #a8842a)); color: #0d1738;
     }
     .migo-chat__form button:hover { filter: brightness(1.06); }
     @media (max-width: 480px) {
@@ -652,16 +652,16 @@ header.sticky.is-scrolled.search-open #searchRow {
     [id^="game_price_"], [id^="live_price_"], [id^="vcc_price_"],
     [id^="prod_price_"], [id^="ent_price_"], [id^="ai_price_"],
     #tt_price_display, #tg_price_display {
-        color: #f2b53d !important; font-size: 14px !important; font-weight: 800 !important;
+        color: #7c3aed !important; font-size: 14px !important; font-weight: 800 !important;
     }
 
     /* primary purchase buttons: official gold gradient, calmer shadow,
        clear hover / active / disabled states, thumb-sized */
     .sky-card button[class*="bg-amber-500"] {
-        background: linear-gradient(135deg, #f3cf6b, #f2b53d) !important;
+        background: linear-gradient(135deg, #22d3ee, #7c3aed) !important;
         color: #241a02 !important;
         border: 1px solid rgba(255, 231, 150, 0.35);
-        box-shadow: 0 6px 14px -8px rgba(242, 181, 61, 0.55);
+        box-shadow: 0 6px 14px -8px rgba(124, 58, 237, 0.55);
         min-height: 42px;
         transition: filter 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
@@ -674,7 +674,7 @@ header.sticky.is-scrolled.search-open #searchRow {
     .sky-card .sky-btn:active { transform: translateY(0); background: #2a3242; }
     .sky-card .sky-btn:disabled { opacity: 0.55; }
     .sky-card select { min-height: 42px; }
-    .sky-card select:focus { border-color: rgba(242, 181, 61, 0.6) !important; }
+    .sky-card select:focus { border-color: rgba(124, 58, 237, 0.6) !important; }
     .coin-picker-btn { min-height: 42px; }
 
     /* ================================================================

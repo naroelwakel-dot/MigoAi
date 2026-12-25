@@ -434,7 +434,7 @@ function applySiteContent(content) {
     if (maintMsg) {
         var overlay = document.createElement('div');
         overlay.id = 'siteMaintenanceOverlay';
-        overlay.setAttribute('style', 'position:fixed;inset:0;z-index:300;background:#0B0D11;color:#E2E8F0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;');
+        overlay.setAttribute('style', 'position:fixed;inset:0;z-index:300;background:#050a1f;color:#E2E8F0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;');
         overlay.innerHTML = '<div style="max-width:32rem;">' +
             '<div style="font-size:2rem;margin-bottom:12px;">🛠️</div>' +
             '<div style="font-weight:bold;font-size:1.25rem;margin-bottom:8px;">متجر ميجو</div>' +
@@ -449,7 +449,7 @@ function applySiteContent(content) {
         var bar = document.createElement(ann.url ? 'a' : 'div');
         bar.id = 'siteAnnouncementBar';
         if (ann.url) bar.href = ann.url;
-        bar.setAttribute('style', 'display:block;background:#F2B53D;color:#12151B;text-align:center;font-weight:bold;font-size:13px;padding:8px 12px;line-height:1.7;');
+        bar.setAttribute('style', 'display:block;background:#7c3aed;color:#0a1230;text-align:center;font-weight:bold;font-size:13px;padding:8px 12px;line-height:1.7;');
         bar.textContent = ann.text;
         document.body.insertBefore(bar, document.body.firstChild);
     }
@@ -800,8 +800,8 @@ function renderCoinsAndStars() {
             const defaultFinalPrice = calculateAutoPrice(ttPkgs[0].price);
             ttContainer.innerHTML = `
                 <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                    <div class="h-28 sm:h-32 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
-                        <img src="${ttBanner}"${ttAnim ? ` data-anim="${ttAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${ttAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                    <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
+                        <img src="${ttBanner}"${ttAnim ? ` data-anim="${ttAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${ttAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                             <div class="flex justify-between items-start">
                                 <span class="text-xs font-bold text-pink-400 bg-pink-500/20 px-2.5 py-0.5 rounded-full border border-pink-500/40 backdrop-blur-md">عملات تيك توك</span>
@@ -839,8 +839,8 @@ function renderCoinsAndStars() {
             const defaultFinalPrice = calculateAutoPrice(tgPkgs[0].price);
             tgContainer.innerHTML = `
                 <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                    <div class="h-28 sm:h-32 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
-                        <img src="${tgBanner}"${tgAnim ? ` data-anim="${tgAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${tgAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                    <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
+                        <img src="${tgBanner}"${tgAnim ? ` data-anim="${tgAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${tgAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                             <div class="flex justify-between items-start">
                                 <span class="text-xs font-bold text-sky-400 bg-sky-500/20 px-2.5 py-0.5 rounded-full border border-sky-500/40 backdrop-blur-md">نجوم تليجرام</span>
@@ -954,7 +954,7 @@ function renderGames() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <div class="flex justify-between items-start">
                             <span class="text-[9px] font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-500/40 backdrop-blur-md">
@@ -1011,7 +1011,7 @@ function renderLiveApps() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <div>
                             <span class="text-[9px] font-bold text-rose-300 bg-rose-500/20 px-2.5 py-0.5 rounded-full border border-rose-500/40 backdrop-blur-md">
@@ -1065,7 +1065,7 @@ function renderVccCards() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-bold w-fit">
                             ${v.badge || 'فيزا دولية'}
@@ -1190,7 +1190,7 @@ function renderProductivity() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-24 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-2.5 flex flex-col justify-between">
                         <span class="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded-full font-bold w-fit">
                             ${p.badge || 'إنتاجية'}
@@ -1236,7 +1236,7 @@ function renderEntertainment() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-24 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-2.5 flex flex-col justify-between">
                         <span class="text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2 py-0.5 rounded-full font-bold w-fit">
                             ${e.badge || 'ترفيه وبث'}
@@ -1286,7 +1286,7 @@ function renderAI() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#12151b]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <span class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full font-bold w-fit">
                             ${a.badge || a.tag || 'ذكاء اصطناعي'}
@@ -1425,7 +1425,7 @@ function selectSMMPlatform(pid) {
                 smmBadge = document.createElement('span');
                 smmBadge.id = 'smmAnimBadge';
                 smmBadge.className = 'migo-anim-badge';
-                smmBadge.setAttribute('style', 'position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #F2B53D;color:#F3CF6B;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)');
+                smmBadge.setAttribute('style', 'position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)');
                 smmBadge.textContent = '▶';
                 holder.appendChild(smmBadge);
             }
@@ -1842,7 +1842,7 @@ function selectPaymentMethod(methodKey, displayName, btnElement) {
                 const appName = methodKey === 'binance' ? 'Binance' : 'Bybit';
                 content.innerHTML += `<div class="mt-3 text-right">
                     <label class="block text-xs font-medium text-slate-300 mb-1" for="exchangeTxIdInput">حط رقم العملية هنا: <span class="text-red-400">*</span></label>
-                    <input type="text" id="exchangeTxIdInput" placeholder="مثال: رقم العملية من تطبيق ${appName}" class="w-full bg-[#12151b] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30">
+                    <input type="text" id="exchangeTxIdInput" placeholder="مثال: رقم العملية من تطبيق ${appName}" class="w-full bg-[#0a1230] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30">
                 </div>`;
             }
         } else if (methodData.type === 'bnpl') {
@@ -2335,13 +2335,13 @@ function renderWalletHistory(data) {
     const stAr = { pending: 'بانتظار الاعتماد ⏳', credited: 'تم الشحن ✅', rejected: 'مرفوض ❌' };
     let html = '';
     (data.topups || []).forEach(function (t) {
-        html += '<div class="flex justify-between items-center bg-[#12151b] border border-white/10 rounded-lg px-2.5 py-1.5">'
+        html += '<div class="flex justify-between items-center bg-[#0a1230] border border-white/10 rounded-lg px-2.5 py-1.5">'
             + '<span>طلب شحن — ' + (stAr[t.status] || t.status) + '</span>'
             + '<span class="font-mono-code text-amber-300">' + __walletFmt(t.amount_egp) + '</span></div>';
     });
     (data.transactions || []).forEach(function (t) {
         const amt = Number(t.amount_egp || 0);
-        html += '<div class="flex justify-between items-center bg-[#12151b] border border-white/10 rounded-lg px-2.5 py-1.5">'
+        html += '<div class="flex justify-between items-center bg-[#0a1230] border border-white/10 rounded-lg px-2.5 py-1.5">'
             + '<span>' + (kindAr[t.kind] || t.kind) + (t.order_ref ? ' — طلب ' + t.order_ref : '') + '</span>'
             + '<span class="font-mono-code ' + (amt >= 0 ? 'text-emerald-300' : 'text-red-300') + '">'
             + (amt >= 0 ? '+' : '') + __walletFmt(amt) + '</span></div>';
@@ -2504,7 +2504,7 @@ async function loadWalletClaims() {
         rows.slice(0, 5).forEach(function (t) {
             const railName = t.rail === 'bybit' ? 'Bybit' : 'Binance';
             const refShort = String(t.exchange_ref || '');
-            html += '<div class="flex justify-between items-center bg-[#12151b] border border-white/10 rounded-lg px-2.5 py-1.5">'
+            html += '<div class="flex justify-between items-center bg-[#0a1230] border border-white/10 rounded-lg px-2.5 py-1.5">'
                 + '<span>' + railName + ' — ' + (stAr[t.status] || t.status) + '</span>'
                 + '<span class="font-mono-code text-slate-400">' + (refShort.length > 14 ? refShort.slice(0, 14) + '…' : refShort) + '</span></div>';
         });
@@ -2604,7 +2604,7 @@ async function loadWalletAutoIntents() {
         };
         let html = '';
         rows.slice(0, 5).forEach(function (t) {
-            html += '<div class="flex justify-between items-center bg-[#12151b] border border-white/10 rounded-lg px-2.5 py-1.5">'
+            html += '<div class="flex justify-between items-center bg-[#0a1230] border border-white/10 rounded-lg px-2.5 py-1.5">'
                 + '<span>' + __walletRailAr(t.rail) + ' — ' + (stAr[t.status] || t.status) + '</span>'
                 + '<span class="font-mono-code text-emerald-300">' + Number(t.unique_amount || 0).toFixed(3) + ' USDT</span></div>';
         });
