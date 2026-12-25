@@ -814,3 +814,18 @@ input,select,textarea{background:#ffffff !important;color:#0a1230 !important}
 .bg-white\/5{background-color:#f4f6fb !important}
 .border-white\/10,.border-white\/15{border-color:rgba(10,18,48,.12) !important}
 aside .text-white{color:#0a1230 !important}
+
+/* COMPACT FOOTER (Saher 2026-12-25): small, tight, columns */
+footer{font-size:13px !important;line-height:1.7 !important;padding:22px 14px 86px !important;margin-top:28px !important;text-align:center}
+footer p{font-size:13px !important;margin:4px 0 !important;line-height:1.7 !important}
+footer a{font-size:13px !important;line-height:1.7 !important}
+footer > div{display:flex !important;flex-wrap:wrap !important;gap:2px 14px !important;justify-content:center !important;margin-top:6px !important;max-width:640px;margin-inline:auto !important}
+footer img{height:13px !important}
+footer svg{width:13px !important;height:13px !important}
+@media (max-width:600px){
+  footer{font-size:12.5px !important;padding:18px 12px 84px !important}
+  footer p,footer a{font-size:12.5px !important}
+  footer > div{gap:1px 12px !important}
+  h1{font-size:26px !important;line-height:1.45 !important}
+  section h2{font-size:17px !important}
+}
