@@ -56,11 +56,13 @@ const gamesData = [
     apiServiceId: "free_fire",
     idPlaceholder: "أدخل معرّف اللاعب (Player ID)",
     packages: [
-      { id: "ff_110", name: "110 Diamonds", price: 55 },
-      { id: "ff_231", name: "231 Diamonds", price: 110 },
-      { id: "ff_583", name: "583 Diamonds", price: 265 },
-      { id: "ff_1188", name: "1188 Diamonds", price: 530 },
-      { id: "ff_2420", name: "2420 Diamonds", price: 1050 }
+      { id: "ff_50", name: "50 Diamonds", price: 30 },
+      { id: "ff_100", name: "100 Diamonds", price: 55 },
+      { id: "ff_210", name: "210 Diamonds", price: 110 },
+      { id: "ff_310", name: "310 Diamonds", price: 165 },
+      { id: "ff_520", name: "520 Diamonds", price: 275 },
+      { id: "ff_1060", name: "1060 Diamonds", price: 550 },
+      { id: "ff_2200", name: "2200 Diamonds", price: 1100 }
     ]
   },
   {

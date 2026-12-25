@@ -53,11 +53,13 @@
   "desc": "تسليم فوري بالـ ID. المصدر: تسليم فوري بالـ ID",
   "needs": "أدخل معرّف اللاعب (Player ID)",
   "packages": [
-   "110 Diamonds",
-   "231 Diamonds",
-   "583 Diamonds",
-   "1188 Diamonds",
-   "2420 Diamonds"
+   "50 Diamonds",
+   "100 Diamonds",
+   "210 Diamonds",
+   "310 Diamonds",
+   "520 Diamonds",
+   "1060 Diamonds",
+   "2200 Diamonds"
   ],
   "group": "شحن ألعاب بالـ ID"
  },
