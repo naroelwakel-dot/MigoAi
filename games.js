@@ -62,7 +62,9 @@ const gamesData = [
       { id: "ff_310", name: "310 Diamonds", price: 165 },
       { id: "ff_520", name: "520 Diamonds", price: 275 },
       { id: "ff_1060", name: "1060 Diamonds", price: 550 },
-      { id: "ff_2200", name: "2200 Diamonds", price: 1100 }
+      { id: "ff_2200", name: "2200 Diamonds", price: 1100 },
+      { id: "ff_weekly", name: "العضوية الأسبوعية (450 جوهرة / 7 أيام: 100 فورًا + 50 كل يوم)", price: 105 },
+      { id: "ff_monthly", name: "العضوية الشهرية (2600 جوهرة / 30 يوم: 500 فورًا + 70 كل يوم)", price: 545 }
     ]
   },
   {
