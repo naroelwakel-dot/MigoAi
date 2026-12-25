@@ -1354,6 +1354,22 @@ function handleAIAction(itemId, isExpress = false) {
     if (selectedPkg.oos) { alert('المنتج ده غير متاح حاليًا — المخزون خلص للأسف.'); return; }
     const finalPrice = calculateAutoPrice(selectedPkg.price);
 
+    // شحن Muse المباشر: كود الدعوة (6 حروف) إلزامي وبيتفحص قبل السلة
+    if (prod.id === 'muse_topup') {
+        const code = (prompt('اكتب كود دعوة Muse بتاعك (6 حروف/أرقام) عشان نشحن عليه مباشرة:') || '').trim().toUpperCase();
+        if (!/^[A-Z0-9]{6}$/.test(code)) { alert('الكود لازم يكون 6 حروف/أرقام بالظبط.'); return; }
+        fetch(`${DENO_API_URL}/muse/code-status?code=${encodeURIComponent(code)}`)
+            .then(r => r.json()).then(d => {
+                if (d && d.can_boost === false) { alert('الكود ده وصل حد الشحن المسموح، كلّمنا قبل الدفع.'); return; }
+                const cartItem = { id: `${prod.id}_${Date.now()}`, name: `${prod.name} (${selectedPkg.duration || selectedPkg.name})`, type: 'ai', price: finalPrice, details: `كود دعوة Muse: ${code}` };
+                if (isExpress) expressCheckout(cartItem); else addToCart(cartItem);
+            }).catch(() => {
+                const cartItem = { id: `${prod.id}_${Date.now()}`, name: `${prod.name} (${selectedPkg.duration || selectedPkg.name})`, type: 'ai', price: finalPrice, details: `كود دعوة Muse: ${code}` };
+                if (isExpress) expressCheckout(cartItem); else addToCart(cartItem);
+            });
+        return;
+    }
+
     const cartItem = {
         id: `${prod.id}_${Date.now()}`,
         name: `${prod.name} (${selectedPkg.duration || selectedPkg.name})`,

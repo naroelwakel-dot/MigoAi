@@ -83,10 +83,6 @@ import {
   handleControlGeminiRequest,
 } from "./control/gemini.ts";
 import {
-  type ControlWhatsappDeps,
-  handleControlWhatsappRequest,
-} from "./control/whatsapp.ts";
-import {
   type ControlPageDeps,
   handleControlPageRequest,
 } from "./control/page.ts";
@@ -163,10 +159,6 @@ import {
   type ControlGuardsDeps,
   handleControlGuardsRequest,
 } from "./control/guards.ts";
-import {
-  type ControlCompanyDeps,
-  handleControlCompanyRequest,
-} from "./control/company.ts";
 import {
   type ControlReviewsDeps,
   handleControlReviewsRequest,
@@ -642,21 +634,6 @@ function getControlGeminiDeps(): ControlGeminiDeps {
   return _controlGeminiDeps;
 }
 
-let _controlWhatsappDeps: ControlWhatsappDeps | null = null;
-function getControlWhatsappDeps(): ControlWhatsappDeps {
-  if (_controlWhatsappDeps) return _controlWhatsappDeps;
-  _controlWhatsappDeps = {
-    botClient: new BridgeBotControlProxyClient({
-      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
-      bridgeTokenOf: controlBridgeTokenOf(),
-    }),
-    isAdmin,
-    corsOf: (r: Request) => corsHeaders(r),
-    logError,
-  };
-  return _controlWhatsappDeps;
-}
-
 let _controlPaymentsDeps: ControlPaymentsDeps | null = null;
 function getControlPaymentsDeps(): ControlPaymentsDeps {
   if (_controlPaymentsDeps) return _controlPaymentsDeps;
@@ -1022,21 +999,6 @@ function getControlGuardsDeps(): ControlGuardsDeps {
     logError,
   };
   return _controlGuardsDeps;
-}
-
-let _controlCompanyDeps: ControlCompanyDeps | null = null;
-function getControlCompanyDeps(): ControlCompanyDeps {
-  if (_controlCompanyDeps) return _controlCompanyDeps;
-  _controlCompanyDeps = {
-    botClient: new BridgeBotControlProxyClient({
-      baseUrlOf: () => bridgeBaseUrl((n) => Deno.env.get(n)),
-      bridgeTokenOf: controlBridgeTokenOf(),
-    }),
-    isAdmin,
-    corsOf: (r: Request) => corsHeaders(r),
-    logError,
-  };
-  return _controlCompanyDeps;
 }
 
 let _controlReviewsDeps: ControlReviewsDeps | null = null;
@@ -1744,7 +1706,7 @@ async function lookupFortnite(q: string): Promise<{ name: string; info: string }
 // ----------------------------------------------------------------------------
 // Keyed Game-ID providers. Set ANY ONE key as a Deno environment variable:
 //   VOLSEVER_API_KEY    gateway: https://gate.volsever.com/proxy/api/game/<slug>?id=&zone=
-//   NEFERBYTE_API_KEY   https://api.neferbyte.com/game-id-checker/<slug>/<id>[/<server>]
+//   NEFERBYTE_API_KEY   https://igc.neferbyte.com/v1/<slug>/<id>[/<server>]
 //   RAPIDAPI_KEY        https://id-game-checker.p.rapidapi.com/<slug>?id=<id>
 // No key is hard-coded in this file.
 // ----------------------------------------------------------------------------
@@ -1778,7 +1740,7 @@ async function volseverLookup(slug: string, id: string, zone: string): Promise<{
 async function neferbyteLookup(slug: string, id: string, server: string): Promise<{ name: string; info: string }> {
   const key = envKey("NEFERBYTE_API_KEY", "NEFERBYTE_KEY");
   if (!key) return { name: "", info: `nef:${slug}:no-key` };
-  let url = `https://api.neferbyte.com/game-id-checker/${slug}/${encodeURIComponent(id)}`;
+  let url = `https://igc.neferbyte.com/v1/${slug}/${encodeURIComponent(id)}`;
   if (server) url += `/${encodeURIComponent(server)}`;
   const d = await getJson(
     url,
@@ -1883,33 +1845,29 @@ const ROUTES: Record<string, Step[]> = {
   freefire: [
     { p: "isan", path: "ff" },
     { p: "vol", slug: "free-fire-global" },
-    { p: "nef", slug: "free-fire" },
+    { p: "nef", slug: "ff-global" },
     { p: "cosh", slug: "freefire" },
   ],
   clashofclans: [{ p: "vol", slug: "clash-of-clans" }],
   brawlstars: [{ p: "vol", slug: "brawl-stars" }],
-  fcmobile: [
-    { p: "vol", slug: "ea-sports-fc-mobile-indonesia" },
-  ],
+  fcmobile: [], // only regional (Indonesia) slug existed; global rule 2026-12-25
   mlbb: [
     { p: "isan", path: "ml", zone: true },
     { p: "vol", slug: "mobile-legends", zone: true },
     { p: "nef", slug: "mobile-legends", zone: true },
     { p: "cosh", slug: "mlbb" },
   ],
+  // Global only. NeferByte cod-mobile removed 2026-12-25: it returned
+  // success with username == id for ANY number (fake verification).
   codm: [
     { p: "isan", path: "codm" },
-    { p: "vol", slug: "call-of-duty-mobile-indonesia" },
     { p: "vol", slug: "codm-us" },
-    { p: "nef", slug: "cod-mobile" },
-    { p: "cosh", slug: "codm" },
   ],
+  // Global only (isan, Name#Tag). Indonesia/Singapore Volsever slugs and
+  // Codashop id_ID removed 2026-12-25; NeferByte valorant slug demands an
+  // undocumented tag field (tag_field_required for every format tried).
   valorant: [
     { p: "isan", path: "valo" },
-    { p: "vol", slug: "valorant-indonesia" },
-    { p: "vol", slug: "valorant-singapore" },
-    { p: "nef", slug: "valorant" },
-    { p: "cosh", slug: "valorant" },
   ],
   wildrift: [{ p: "vol", slug: "league-of-legends-wild-rift" }],
   arenabreakout: [
@@ -1926,8 +1884,8 @@ const ROUTES: Record<string, Step[]> = {
   // ---- live apps ----
   bigo: [{ p: "vol", slug: "bigo-live" }, { p: "nef", slug: "bigo-live" }],
   chamet: [{ p: "vol", slug: "chamet" }],
-  poppo: [{ p: "vol", slug: "poppo-live" }],
-  yallaludo: [{ p: "vol", slug: "yalla-ludo" }],
+  poppo: [{ p: "nef", slug: "poppo" }, { p: "vol", slug: "poppo-live" }],
+  yallaludo: [{ p: "nef", slug: "ludo" }, { p: "vol", slug: "yalla-ludo" }],
   sugo: [{ p: "vol", slug: "sugo" }],
   meyo: [{ p: "vol", slug: "meyo" }],
 };
@@ -2621,6 +2579,34 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // فحص كود دعوة Muse قبل الشراء (MusePromote Partner API) — عام،
+  // بيرجع can_boost بس من غير أي بيانات حساب.
+  if (req.method === "GET" && url.pathname.replace(/\/+$/, "").endsWith("/muse/code-status")) {
+    const code = (url.searchParams.get("code") || "").trim().toUpperCase();
+    const headers = corsHeaders(req);
+    if (!/^[A-Z0-9]{6}$/.test(code)) {
+      return new Response(JSON.stringify({ ok: false, error: "invalid_code" }), { status: 400, headers });
+    }
+    if (rateLimited(req)) {
+      return new Response(JSON.stringify({ ok: false, error: "rate_limited" }), { status: 429, headers });
+    }
+    try {
+      const key = Deno.env.get("MUSEPROMOTE_API_KEY") || "";
+      if (!key) throw new Error("key_missing");
+      const r = await fetchWithTimeout(
+        `https://mwhrnueow.click/v1/code-status?code=${encodeURIComponent(code)}`,
+        { headers: { "X-API-Key": key, "User-Agent": "Mozilla/5.0 MigoAI/1.0" } }, 8000);
+      const d = await r.json().catch(() => ({}));
+      return new Response(JSON.stringify({
+        ok: r.ok, can_boost: d.can_boost ?? null,
+        boosters: d.boosters ?? null, max_boosters: d.max_boosters ?? null,
+      }), { status: r.ok ? 200 : 502, headers });
+    } catch (e) {
+      logError("muse.code_status", "check failed", e);
+      return new Response(JSON.stringify({ ok: false, error: "check_failed" }), { status: 502, headers });
+    }
+  }
+
   // الحزمة 6: مسارات التنفيذ (محمية بـ isAdmin) — قبل /chat والتحقق.
   // الكنس بيتنادى من مجدول خارجي كل 20 ثانية (نمط sheerid-sweep) بنفس
   // ترويسة الأدمن؛ والتنفيذ الفوري بيتنادى بعد تأكيد دفع أي طلب.
@@ -2799,11 +2785,6 @@ Deno.serve(async (req: Request) => {
         getControlGeminiDeps(),
       );
       if (geminiRes) return geminiRes;
-      const whatsappRes = await handleControlWhatsappRequest(
-        req,
-        getControlWhatsappDeps(),
-      );
-      if (whatsappRes) return whatsappRes;
       const pageRes = await handleControlPageRequest(
         req,
         getControlPageDeps(),
@@ -2894,11 +2875,6 @@ Deno.serve(async (req: Request) => {
         getControlGuardsDeps(),
       );
       if (guardsRes) return guardsRes;
-      const companyRes = await handleControlCompanyRequest(
-        req,
-        getControlCompanyDeps(),
-      );
-      if (companyRes) return companyRes;
       const reviewsRes = await handleControlReviewsRequest(
         req,
         getControlReviewsDeps(),
@@ -2949,8 +2925,15 @@ Deno.serve(async (req: Request) => {
     }
   }
   let game = (url.searchParams.get("game") || "").toLowerCase().trim();
-  const id = (url.searchParams.get("id") || "").trim();
+  let id = (url.searchParams.get("id") || "").trim();
   const zoneId = (url.searchParams.get("zoneId") || "").trim();
+  if ((game === "valorant" || game === "wildrift" || game === "wild_rift") && !id.includes("#")) {
+    if (zoneId) id = `${id}#${zoneId.replace(/^#/, "")}`;
+    else {
+      const m = id.match(/^(.+?)\s+#?(\w{3,5})$/);
+      if (m) id = `${m[1]}#${m[2]}`;
+    }
+  }
 
   if (ALIASES[game]) game = ALIASES[game];
 
@@ -3025,8 +3008,12 @@ Deno.serve(async (req: Request) => {
           if (!isNumeric && step.p === "jollymax") continue;
           const r = await runStep(step, id, zoneId);
           trace.push(r.info);
-          logCall(game, step.p, !!r.name);
-          foundName = r.name;
+          // A provider echoing the id back as "username" is NOT verification
+          // (NeferByte cod-mobile did this for any number). Valorant is the
+          // exception: isan echoes the full Riot ID only when it exists.
+          const verified = r.name && (game === "valorant" || game === "fortnite" || r.name !== id);
+          logCall(game, step.p, !!verified);
+          foundName = verified ? r.name : "";
           if (foundName) break;
         }
       }
