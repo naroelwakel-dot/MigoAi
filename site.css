@@ -799,3 +799,18 @@ input::placeholder,textarea::placeholder{color:#8a97ad !important}
 .border-indigo-500\/40,.border-purple-500\/40,.border-cyan-500\/40,.border-violet-500\/40,.border-emerald-500\/40,.border-pink-500\/40{border-color:rgba(124,58,237,.30) !important}
 .custom-scrollbar::-webkit-scrollbar-track{background:#f4f6fb}
 .custom-scrollbar::-webkit-scrollbar-thumb{background:#cbd5e1}
+
+/* WHITE v2: every section/card/FAQ/form white, price pills violet-cyan */
+section,aside,details,.sky-surface,.sky-card{background-color:#ffffff !important}
+.dragon-hero{background-color:#0a1230 !important}
+details summary{color:#0a1230 !important}
+details p{color:#5b6b84 !important}
+.bg-amber-500,.bg-yellow-500,.bg-orange-500{background:linear-gradient(135deg,#7c3aed,#22d3ee) !important;color:#fff !important}
+.text-amber-400,.text-yellow-400,.text-orange-400,.text-amber-300,.text-yellow-300{color:#6d28d9 !important}
+.bg-amber-500\/20,.bg-yellow-500\/20,.bg-orange-500\/20{background-color:rgba(124,58,237,.12) !important}
+.border-amber-500\/40,.border-yellow-500\/40,.border-orange-500\/40{border-color:rgba(124,58,237,.35) !important}
+[class*="rounded-full"][class*="bg-"]{border-color:rgba(124,58,237,.30)}
+input,select,textarea{background:#ffffff !important;color:#0a1230 !important}
+.bg-white\/5{background-color:#f4f6fb !important}
+.border-white\/10,.border-white\/15{border-color:rgba(10,18,48,.12) !important}
+aside .text-white{color:#0a1230 !important}

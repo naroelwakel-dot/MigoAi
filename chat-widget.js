@@ -51,11 +51,11 @@
   var PERSONAS = [
     { id: 'omar', name: 'عمر', avatar: LOGO_SRC, t: 'scale(1.16) translateX(6%)',
       greet: 'أهلاً! 👋 أنا عمر من فريق Migo AI. اسألني عن أي سعر أو خدمة.' },
-    { id: 'karim', name: 'كريم', avatar: 'https://cdn-public.eesel.ai/074824bf-1845-4f1a-84b0-bee6be6e26c4/d4192abd-748b-421a-b849-2768da08e88e/ea36d1a1e873470282608cc1d4491dfb.webp',
+    { id: 'karim', name: 'كريم', avatar: 'favicon.svg',
       greet: 'هاي! 👋 كريم معاك من Migo AI. اطلب أي سعر أو خدمة وأنا معاك.' },
-    { id: 'mirna', name: 'ميرنا', avatar: 'https://cdn-public.eesel.ai/074824bf-1845-4f1a-84b0-bee6be6e26c4/d4192abd-748b-421a-b849-2768da08e88e/56f37bb0272c42cd854e8574bda31747.webp',
+    { id: 'mirna', name: 'ميرنا', avatar: 'favicon.svg',
       greet: 'أهلاً بيك! 👋 أنا ميرنا من فريق Migo AI، أقدر أساعدك في إيه؟' },
-    { id: 'habiba', name: 'حبيبة', avatar: 'https://cdn-public.eesel.ai/074824bf-1845-4f1a-84b0-bee6be6e26c4/d4192abd-748b-421a-b849-2768da08e88e/1612572bc8ea4e3eba8ca4ee8b1de9dd.webp',
+    { id: 'habiba', name: 'حبيبة', avatar: 'favicon.svg',
       greet: 'يا هلا! 👋 حبيبة معاك من Migo AI، قولّي محتاج إيه.' }
   ];
   var LAST_KEY = 'migo_chat_last';
