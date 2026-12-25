@@ -1632,7 +1632,7 @@ function openPlayerIdModal(targetName, pkgLabel, price, isExpress = false, iconK
     const titleEl = document.getElementById('modalTargetTitle');
     const pkgEl = document.getElementById('modalTargetPkg');
     if (titleEl) titleEl.innerText = targetName;
-    if (pkgEl) pkgEl.innerText = `الباقة: ${pkgLabel} (${price.toLocaleString()} جنيه)`;
+    if (pkgEl) pkgEl.innerText = `الباقة: ${cleanPkgLabel({ name: pkgLabel })} — ${price.toLocaleString('en-US')} جنيه`;
     
     const select = document.getElementById('modalSelectGame');
     if (select) {
@@ -1658,7 +1658,13 @@ function openPlayerIdModal(targetName, pkgLabel, price, isExpress = false, iconK
 
     if (idLabel) {
         if (iconKey === 'tiktok' || iconKey === 'telegram') idLabel.innerText = "اسم المستخدم (Username بدون @)";
+        else if (iconKey === 'freefire') idLabel.innerText = "معرّف لاعب فري فاير (Player ID)";
         else idLabel.innerText = "معرف اللاعب أو التطبيق (Player ID)";
+    }
+    if (idInp) {
+        const numericGame = ['freefire','pubg','mlbb','codm','roblox','genshin'].includes(iconKey);
+        idInp.inputMode = numericGame ? 'numeric' : 'text';
+        idInp.placeholder = iconKey === 'freefire' ? 'اكتب معرّف اللاعب (أرقام فقط)' : 'اكتب الـ ID أو @username';
     }
 
     const statusBox = document.getElementById('verifyStatusBox');
@@ -1726,6 +1732,7 @@ async function verifyPlayerAccount() {
         && (zoneIdEl ? zoneIdEl.value.trim() : '') === zoneId;
 
     if (!uid) return showToast('أدخل المعرف أو اسم المستخدم أولاً!', 'error');
+    if (game === 'freefire' && !/^\d{5,15}$/.test(uid)) return showToast('معرّف لاعب فري فاير لازم يكون أرقام فقط (5-15 رقم).', 'error');
 
     if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.innerText = "جاري..."; }
     if (statusBox) {
@@ -1780,6 +1787,9 @@ function submitPlayerIdModal() {
     const playerName = nameEl ? nameEl.value.trim() : '';
     const zoneId = zoneEl ? zoneEl.value.trim() : '';
     if (!playerId) return showToast('يرجى إدخال المعرف المطلوب!', 'error');
+    if (currentModalItem && currentModalItem.gameKey === 'freefire' && !/^\d{5,15}$/.test(playerId)) {
+        return showToast('معرّف لاعب فري فاير لازم يكون أرقام فقط (5-15 رقم). راجعه من ملفك في اللعبة.', 'error');
+    }
 
     let detailStr = `معرّف/حساب: ${playerId}`;
     if (zoneId) detailStr += ` (Zone: ${zoneId})`;
