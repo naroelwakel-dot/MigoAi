@@ -83,7 +83,6 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
   <!-- Fonts & Core Assets -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn-public.eesel.ai">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <!-- Preload the above the -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzSBC45I.woff2">
@@ -177,7 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        <button type="button" onclick="handleLogout()" class="text-slate-400 hover:text-red-400 text-[10px] font-medium cursor-pointer">خروج</button>
       </div>
      </div>
-     <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+     <a href="./" class="flex items-center gap-2.5 min-w-0 group">
       <div class="truncate text-left">
        <span class="text-sm font-bold tracking-tight text-white block truncate font-en-sans">Migo AI Solution</span>
        <span class="text-[9px] text-slate-400 font-medium block font-en-sans tracking-wider uppercase">AI SOLUTION</span>
@@ -837,23 +836,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="text-[11px] text-violet-300/90 mb-3">📌 عند بدء الخدمة واستلام الرابط لا يمكن إلغاؤه</p>
     <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2 mb-3">
      <button type="button" onclick="selectPaymentMethod('vodafone', '📱 فودافون كاش', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/1a88acc7e9424a1abced63737538d4f3.png" alt="فودافون كاش" class="max-w-full max-h-full object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg shadow" style="background:#e60000">V</span>
       <span class="text-[10px] font-medium text-white">فودافون كاش</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('etisalat', '🟢 اتصالات كاش', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/d6b52c657f7d440fa1f537e39c468f53.png" alt="اتصالات كاش" class="max-w-full max-h-full object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg shadow" style="background:#76b900">e</span>
       <span class="text-[10px] font-medium text-white">اتصالات كاش</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('instapay', '⚡ إنستاباي (InstaPay)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/8a96a54a89184292886113cb7101892b.webp" alt="إنستاباي" class="max-w-full max-h-full object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg shadow" style="background:linear-gradient(135deg,#7c3aed,#22d3ee)">⚡</span>
       <span class="text-[10px] font-medium text-white">إنستاباي</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('telda', '🟣 تيلدا (Telda)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/cb894ed3772047418d3385f47980696b.webp" alt="تيلدا Telda" class="max-w-full max-h-full object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg shadow" style="background:#7c3aed">T</span>
       <span class="text-[10px] font-medium text-white">تيلدا Telda</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('binance', '🟡 باينانس باي (Binance Pay)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/175cdc14e53246aaa4dff774d3f2e305.webp" alt="باينانس باي" class="max-w-full max-h-full object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg shadow" style="background:#0a1230">◆</span>
       <span class="text-[10px] font-medium text-white">Binance Pay</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('bybit', '🟡 باي بيت (Bybit Pay)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
@@ -866,7 +865,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      </button>
      
      <button type="button" onclick="selectPaymentMethod('cards', '💳 فيزا وماستركارد (Cards)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center gap-0.5 p-1 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/a77c9abe90fa4c60a247a2eb1d9162a0.png" alt="Visa" class="h-4 object-contain" loading="lazy"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/e0398dbfe0a44e1e9163500b46840348.png" alt="Mastercard" class="h-5 object-contain" loading="lazy"></span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-[10px] shadow" style="background:linear-gradient(135deg,#1a1f71,#7c3aed)">VISA</span>
       <span class="text-[10px] font-medium text-white">بطاقة بنكية</span>
      </button>
      <button type="button" onclick="document.getElementById('installmentsBox').classList.toggle('hidden')" class="sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
@@ -921,7 +920,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" id="confirmPaymentBtn" onclick="finalizeOrderWhatsApp()" class="hidden w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer font-mono-code">
      CONFIRM & SEND INVOICE VIA WHATSAPP 💬
     </button>
-    <a id="confirmWhatsAppLink" href="#" target="_blank" rel="noopener" class="hidden mt-2 text-center text-[11px] text-sky-300 underline cursor-pointer">أو أكّد طلبك عبر واتساب</a>
+    <a id="confirmWhatsAppLink" href="#" target="_blank" rel="noopener" class="hidden mt-2 text-center text-[11px] text-violet-700 underline cursor-pointer">أو أكّد طلبك عبر واتساب</a>
    </div>
   </div>
   <!-- Operational Core Scripts -->

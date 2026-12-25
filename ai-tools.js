@@ -269,7 +269,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
 (function () {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
-  var CDN = 'https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/';
+  var CDN = 'images/hero/';
 
   window.playBgAnim = function (el) {
     if (!el) return;
@@ -286,7 +286,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
   function cardHtml(a) {
     var pkgs = a.packages || [{ name: a.tag || a.name, price: a.price, duration: a.tag }];
     var p0 = calculateAutoPrice(pkgs[0].price);
-    var banner = a.banner || (CDN + '426e107c076a407fbd71e30b58253a4c.webp');
+    var banner = a.banner || (CDN + 'slide-ai.svg');
     var opts = pkgs.map(function (pkg, i) {
       return '<option value="' + i + '" data-price="' + pkg.price + '"' + (pkg.oos ? ' disabled' : '') + '>' + pkg.name + '</option>';
     }).join('');
