@@ -12,8 +12,8 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" as="style" href="tailwind.css?v=2026-12-25-white3">
-  <link rel="preload" as="style" href="site.css?v=2026-12-25-white3">
+  <link rel="preload" as="style" href="tailwind.css?v=2026-12-25-sliderfix1">
+  <link rel="preload" as="style" href="site.css?v=2026-12-25-sliderfix1">
   <meta name="title" content="Migo AI Solution | شحن ألعاب بالـ ID وكوينز تيك توك وبطاقات VCC">
   <meta name="description" content="اشتراكات وأدوات ذكاء اصطناعي (Gemini وChatGPT وClaude وغيرها) بأسعار منافسة وتسليم فوري، بالإضافة لشحن الألعاب بالـ ID وكوينز تيك توك ونجوم تليجرام وبطاقات VCC دولية — كل الأسعار بالجنيه المصري ودفع محلي مع دعم مباشر.">
   <link rel="canonical" href="https://migoai.shop/">
@@ -90,39 +90,59 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzGBCw.woff2">
-  <link rel="stylesheet" href="tailwind.css?v=2026-12-25-white3">
+  <link rel="stylesheet" href="tailwind.css?v=2026-12-25-sliderfix1">
   <!-- Font Awesome icons load -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="site.css?v=2026-12-25-white3">
+  <link rel="stylesheet" href="site.css?v=2026-12-25-sliderfix1">
  <style>
-  /* Dragon hero (home) */
-  .dragon-hero{position:relative;overflow:hidden;aspect-ratio:16 / 9;display:flex;align-items:center;justify-content:center}
-  .dragon-hero{background:radial-gradient(70% 90% at 85% 10%,rgba(124,58,237,.45),transparent 60%),radial-gradient(60% 80% at 10% 100%,rgba(34,211,238,.28),transparent 60%),linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(160deg,#0a1230,#050a1f);background-size:100% 100%,100% 100%,44px 44px,44px 44px,100% 100%}.dragon-hero .dh-img{position:absolute;inset:0;width:100%;height:100%}.dh-motif{display:flex;align-items:center;justify-content:flex-start;padding-inline-start:6%;opacity:.16}.dh-mark{width:min(46vw,300px);height:auto;filter:drop-shadow(0 0 24px rgba(124,58,237,.8))}
-  .dragon-hero .dh-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,31,.12),rgba(5,10,31,.42))}
-  .dragon-hero .dh-content{position:absolute;left:0;right:0;top:0;bottom:0;z-index:10;display:flex;flex-direction:column;justify-content:center}
-  .dragon-hero .dh-textveil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 65% at 50% 50%,rgba(5,10,31,.38),rgba(5,10,31,0) 74%)}
-  .dragon-hero .dh-slides{position:relative;min-height:175px;width:100%;max-width:36rem;margin-inline:auto}
-  .dragon-hero .dh-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;pointer-events:none}
-  .dragon-hero .dh-slide.is-active{opacity:1;pointer-events:auto}
-  @media (prefers-reduced-motion: reduce){.dragon-hero .dh-img{animation:none!important}}
-  /* Taller hero on phones so the slide copy (badge + title + description + price + button) is never clipped */
-  @media (max-width:640px){
-   .dragon-hero{aspect-ratio:auto;min-height:440px}
-   .dragon-hero .dh-img{object-position:55% 50%}
-   .dragon-hero .dh-slides{min-height:340px}
-   .dragon-hero .dh-slide{padding-inline:18px}
-  }
 
-  .dh-slide .dh-bg{position:absolute;inset:-40px -60vw;width:calc(100% + 120vw);height:calc(100% + 80px);object-fit:cover;z-index:-1;opacity:.95}
+  /* Migo hero slider v3 (2026-12-25): full rich banners, no empty dark box */
+  .dragon-hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(124,58,237,.35);box-shadow:0 24px 50px -24px rgba(10,18,48,.55);background:#050a1f}
+  .dragon-hero .dh-slides{position:relative;height:400px}
+  .dragon-hero .dh-slide{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:28px 34px;opacity:0;transition:opacity .7s ease;pointer-events:none;overflow:hidden}
+  .dragon-hero .dh-slide.is-active{opacity:1;pointer-events:auto}
+  .dh-slide::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 88% 8%,rgba(124,58,237,.75),transparent 62%),radial-gradient(55% 85% at 4% 100%,rgba(34,211,238,.55),transparent 60%),linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px),linear-gradient(150deg,#131c4d,#050a1f 70%);background-size:100% 100%,100% 100%,42px 42px,42px 42px,100% 100%}
+  .dh-slide.s2::before{background:radial-gradient(60% 90% at 10% 0%,rgba(34,211,238,.65),transparent 60%),radial-gradient(55% 85% at 95% 100%,rgba(124,58,237,.8),transparent 62%),linear-gradient(rgba(167,139,250,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.10) 1px,transparent 1px),linear-gradient(210deg,#1b1450,#050a1f 72%);background-size:100% 100%,100% 100%,42px 42px,42px 42px,100% 100%}
+  .dh-slide.s3::before{background:radial-gradient(65% 95% at 50% -10%,rgba(124,58,237,.85),transparent 65%),radial-gradient(50% 80% at 100% 110%,rgba(34,211,238,.6),transparent 60%),linear-gradient(rgba(34,211,238,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.09) 1px,transparent 1px),linear-gradient(170deg,#101a4a,#050a1f 75%);background-size:100% 100%,100% 100%,42px 42px,42px 42px,100% 100%}
+  .dh-slide.s4::before{background:radial-gradient(60% 90% at 92% 100%,rgba(34,211,238,.7),transparent 62%),radial-gradient(55% 85% at 0% 0%,rgba(124,58,237,.75),transparent 60%),linear-gradient(rgba(167,139,250,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.10) 1px,transparent 1px),linear-gradient(140deg,#0d1b4d,#050a1f 72%);background-size:100% 100%,100% 100%,42px 42px,42px 42px,100% 100%}
+  .dh-copy{position:relative;z-index:2;flex:1 1 auto;min-width:0;text-align:right}
+  .dh-badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;margin-bottom:14px}
+  .dh-title{color:#fff;font-size:42px;line-height:1.25;font-weight:900;margin:0 0 12px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+  .dh-title .grad{background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dh-desc{color:#e2e8f0;font-size:16px;line-height:1.9;margin:0 0 18px;max-width:34rem}
+  .dh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .dh-chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:800;backdrop-filter:blur(6px)}
+  .dh-chip b{color:#67e8f9}
+  .dh-cta{display:inline-block;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:900;font-size:16px;padding:13px 34px;border-radius:16px;box-shadow:0 14px 30px -10px rgba(34,211,238,.8);border:1px solid rgba(255,255,255,.35)}
+  .dh-visual{position:relative;z-index:1;flex:0 0 300px;display:flex;align-items:center;justify-content:center}
+  .dh-core{width:300px;height:300px;filter:drop-shadow(0 0 34px rgba(124,58,237,.85));animation:dhFloat 5s ease-in-out infinite}
+  @keyframes dhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .dh-orbit{transform-origin:150px 150px;animation:migoOrbit 14s linear infinite}
+  .dh-orbit2{transform-origin:150px 150px;animation:migoOrbit 22s linear infinite reverse}
+  .dragon-hero .dh-dots{position:absolute;bottom:16px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:7px}
+  .dragon-hero .dot{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.35);transition:all .3s}
+  .dragon-hero .dot.active{width:30px;background:linear-gradient(90deg,#7c3aed,#22d3ee)}
   @keyframes migoGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(124,58,237,.35))}50%{filter:drop-shadow(0 0 10px rgba(34,211,238,.85))}}
   @keyframes migoTwinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:1}50%{transform:scale(1.18) rotate(12deg);opacity:.85}}
   @keyframes migoOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   .migo-logo-anim{animation:migoGlow 3.2s ease-in-out infinite;overflow:visible}
   .migo-logo-anim .migo-spark{transform-origin:47px 20px;animation:migoTwinkle 2.4s ease-in-out infinite}
   .migo-logo-anim .migo-orbit{transform-origin:32px 32px;animation:migoOrbit 9s linear infinite}
-  .dh-motif{opacity:.22}.dh-mark{animation:migoGlow 4s ease-in-out infinite}
-  @media (prefers-reduced-motion: reduce){.migo-logo-anim,.migo-logo-anim .migo-spark,.migo-logo-anim .migo-orbit,.dh-mark{animation:none!important}}
+  @media (max-width:640px){
+   .dragon-hero .dh-slides{height:430px}
+   .dragon-hero .dh-slide{flex-direction:column;justify-content:center;text-align:center;padding:20px 20px 52px;gap:2px}
+   .dh-copy{text-align:center;flex:0 1 auto}
+   .dh-visual{flex:0 0 auto;order:-1}
+   .dh-core{width:128px;height:128px}
+   .dh-title{font-size:31px;margin-bottom:8px}
+   .dh-desc{font-size:14.5px;line-height:1.85;margin-bottom:14px}
+   .dh-chips{justify-content:center;margin-bottom:16px}
+   .dh-chip{font-size:13px;padding:6px 13px}
+   .dh-badge{margin-bottom:10px}
+   .dh-cta{font-size:15px;padding:12px 32px}
+  }
+  @media (prefers-reduced-motion: reduce){.dh-core,.dh-orbit,.dh-orbit2,.migo-logo-anim,.migo-logo-anim .migo-spark,.migo-logo-anim .migo-orbit{animation:none!important}}
 html,body{overflow-x:clip;max-width:100%}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3228415635545815" crossorigin="anonymous"></script>
@@ -141,7 +161,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="flex justify-between items-center gap-3">
      <div class="flex items-center gap-2.5 shrink-0">
       <button type="button" onclick="toggleSidebar()" aria-label="القائمة" class="w-9 h-9 rounded-xl border border-white/15 bg-[#0d1738] flex items-center justify-center text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
-       <i class="fa-solid fa-bars text-xs"></i>
+       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <button type="button" onclick="openCartModal()" aria-label="سلة المشتريات" class="relative w-9 h-9 flex items-center justify-center rounded-xl border border-white/15 bg-[#0d1738] text-slate-200 hover:text-white hover:border-white/30 transition cursor-pointer">
        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17 18C15.9 18 15 18.9 15 20C15 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM7 18C5.9 18 5 18.9 5 20C5 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18Z"/></svg>
@@ -171,8 +191,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mt-3 relative">
      <label for="liveSearchInput" class="sr-only">بحث شامل في المتجر</label>
      <div class="relative flex items-center">
-       <input type="text" id="liveSearchInput" oninput="handleSearchInput(this.value)" placeholder="ابحث في كافة الألعاب، كوينز تيك توك، بطاقات VCC، خدمات السوشيال، والأدوات..." class="w-full bg-[#0a1230] border border-white/10 focus:border-white/30 focus:bg-[#0d1738] rounded-xl px-4 py-2.5 pl-10 text-xs text-slate-100 placeholder-slate-500 outline-none transition">
-       <button type="button" aria-label="مسح البحث" onclick="document.getElementById('liveSearchInput').value=''; document.getElementById('searchResultsDropdown').classList.add('hidden');" class="absolute left-2 text-slate-400 hover:text-white text-sm w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
+       <input type="text" id="liveSearchInput" style="padding-right:42px;padding-left:42px" oninput="handleSearchInput(this.value)" placeholder="ابحث في كافة الألعاب، كوينز تيك توك، بطاقات VCC، خدمات السوشيال، والأدوات..." class="w-full bg-[#0a1230] border border-white/10 focus:border-white/30 focus:bg-[#0d1738] rounded-xl py-2.5 pl-10 pr-10 text-xs text-slate-100 placeholder-slate-500 outline-none transition">
+       <span aria-hidden="true" style="position:absolute;right:12px;color:#6d28d9;display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><button type="button" aria-label="مسح البحث" onclick="document.getElementById('liveSearchInput').value=''; document.getElementById('searchResultsDropdown').classList.add('hidden');" class="absolute left-2 text-slate-400 hover:text-white text-sm w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
      </div>
      <div id="searchResultsDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-[#0d1738] border border-white/15 rounded-2xl p-2 shadow-2xl z-50 max-h-80 overflow-y-auto custom-scrollbar backdrop-blur-xl"></div>
     </div>
@@ -226,44 +246,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
    </div>
       <!-- Brand hero: navy gradient + M-spark motif -->
-   <div id="dragonHero" class="dragon-hero w-full max-w-6xl mx-auto rounded-2xl mb-4 border border-white/10 bg-[#0a1230]" dir="rtl">
-    <div class="dh-img dh-motif" aria-hidden="true"><svg viewBox="0 0 100 100" class="dh-mark"><defs><linearGradient id="dhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M18 82V20l18 30 14-22 14 22 18-30v62H66V48L50 72 34 48v34z" fill="#ffffff" opacity=".92"/><path d="M78 8l3.5 10.5L92 22l-10.5 3.5L78 36l-3.5-10.5L64 22l10.5-3.5z" fill="url(#dhg)"/></svg></div>
-    <div class="dh-veil"></div>
-    <div class="dh-content">
-     <div class="dh-textveil"></div>
-     <div class="dh-slides max-w-xl mx-auto">
-      <div class="dh-slide is-active px-5 text-center"><img class="dh-bg" src="images/hero/slide-ai.svg" alt="">
-       <span class="inline-block pill-badge mb-3 font-mono-code">AI SUBSCRIPTIONS</span>
-       <h2 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight drop-shadow">اشتراكات الذكاء الاصطناعي</h2>
-       <p class="text-xs text-slate-200 mb-3 leading-relaxed">دعوات Gemini Pro وPlus على حسابك الشخصي، مساحة 5 تيرا وضمان 7 أيام لكل شهر.</p>
-       <a href="catalog-ai.html" class="agentql-btn-primary py-2 px-6 rounded-xl text-xs inline-block">تصفح الاشتراكات</a>
+   <div id="dragonHero" class="dragon-hero w-full max-w-6xl mx-auto mb-4" dir="rtl">
+     <div class="dh-slides">
+      <div class="dh-slide is-active">
+       <div class="dh-copy">
+        <span class="dh-badge">AI SUBSCRIPTIONS</span>
+        <h2 class="dh-title">اشتراكات <span class="grad">الذكاء الاصطناعي</span></h2>
+        <p class="dh-desc">دعوات Gemini Pro وPlus على حسابك الشخصي، مساحة 5 تيرا وضمان 7 أيام لكل شهر.</p>
+        <div class="dh-chips"><span class="dh-chip">Pro 3 شهور <b>250 جنيه</b></span><span class="dh-chip">Pro 6 شهور <b>350 جنيه</b></span><span class="dh-chip">Plus <b>75 جنيه</b></span></div>
+        <a href="catalog-ai.html" class="dh-cta">تصفح الاشتراكات</a>
+       </div><div class="dh-visual" aria-hidden="true"><svg class="dh-core" viewBox="0 0 300 300"><defs><linearGradient id="dhg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><radialGradient id="dhc1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="url(#dhc1)"/><g class="dh-orbit"><circle cx="150" cy="150" r="128" fill="none" stroke="url(#dhg1)" stroke-width="3" stroke-dasharray="70 734" stroke-linecap="round"/><circle cx="278" cy="150" r="9" fill="#22d3ee"/></g><g class="dh-orbit2"><circle cx="150" cy="150" r="102" fill="none" stroke="#67e8f9" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 14"/><circle cx="48" cy="150" r="7" fill="#a78bfa"/></g><circle cx="150" cy="150" r="82" fill="rgba(10,18,48,.55)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><path d="M102 202V102l30 48 18-30 18 30 30-48v100h-24V140l-24 38-24-38v62z" fill="#ffffff"/><path d="M208 74l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="url(#dhg1)"/></svg></div>
       </div>
-      <div class="dh-slide px-5 text-center"><img class="dh-bg" src="images/hero/slide-muse.svg" alt="">
-       <span class="inline-block pill-badge mb-3 font-mono-code">MUSE TOP-UP</span>
-       <h2 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight drop-shadow">شحن Muse ⚡</h2>
-       <p class="text-xs text-slate-200 mb-3 leading-relaxed">توكنز لحساب Muse بتاعك: 1B بـ25 · 3B بـ50 · 30B بـ250 جنيه.</p>
-       <a href="catalog-ai.html" class="agentql-btn-primary py-2 px-6 rounded-xl text-xs inline-block">اشحن دلوقتي</a>
+      <div class="dh-slide s2">
+       <div class="dh-copy">
+        <span class="dh-badge">MUSE TOP-UP</span>
+        <h2 class="dh-title">شحن <span class="grad">Muse</span> ⚡</h2>
+        <p class="dh-desc">توكنز لحساب Muse بتاعك، شحن بعد تأكيد الدفع على طول.</p>
+        <div class="dh-chips"><span class="dh-chip">مليار توكن <b>25 جنيه</b></span><span class="dh-chip">3 مليار <b>50 جنيه</b></span><span class="dh-chip">30 مليار <b>250 جنيه</b></span></div>
+        <a href="catalog-ai.html" class="dh-cta">اشحن دلوقتي</a>
+       </div><div class="dh-visual" aria-hidden="true"><svg class="dh-core" viewBox="0 0 300 300"><defs><linearGradient id="dhg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><radialGradient id="dhc2"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="url(#dhc2)"/><g class="dh-orbit"><circle cx="150" cy="150" r="128" fill="none" stroke="url(#dhg2)" stroke-width="3" stroke-dasharray="70 734" stroke-linecap="round"/><circle cx="278" cy="150" r="9" fill="#22d3ee"/></g><g class="dh-orbit2"><circle cx="150" cy="150" r="102" fill="none" stroke="#67e8f9" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 14"/><circle cx="48" cy="150" r="7" fill="#a78bfa"/></g><circle cx="150" cy="150" r="82" fill="rgba(10,18,48,.55)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><path d="M102 202V102l30 48 18-30 18 30 30-48v100h-24V140l-24 38-24-38v62z" fill="#ffffff"/><path d="M208 74l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="url(#dhg2)"/></svg></div>
       </div>
-      <div class="dh-slide px-5 text-center"><img class="dh-bg" src="images/hero/slide-assistant.svg" alt="">
-       <span class="inline-block pill-badge mb-3 font-mono-code">SMART ASSISTANT</span>
-       <h2 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight drop-shadow">مساعد ميجو الذكي 🤖</h2>
-       <p class="text-xs text-slate-200 mb-3 leading-relaxed">يجاوب ويكتب ويفهم الصور والمستندات، عربي أولًا ومتاح دائمًا.</p>
-       <a href="https://t.me/MigoSmartAssistantBot" target="_blank" rel="noopener" class="agentql-btn-primary py-2 px-6 rounded-xl text-xs inline-block">جرّبه دلوقتي</a>
+      <div class="dh-slide s3">
+       <div class="dh-copy">
+        <span class="dh-badge">SMART ASSISTANT</span>
+        <h2 class="dh-title">مساعد <span class="grad">ميجو الذكي</span> 🤖</h2>
+        <p class="dh-desc">يجاوب ويكتب ويفهم الصور والمستندات، عربي أولًا ومتاح دائمًا على تيليجرام.</p>
+        <div class="dh-chips"><span class="dh-chip">عربي أولًا</span><span class="dh-chip">صور ومستندات</span><span class="dh-chip">متاح 24 ساعة</span></div>
+        <a href="https://t.me/MigoSmartAssistantBot" target="_blank" rel="noopener" class="dh-cta">جرّبه دلوقتي</a>
+       </div><div class="dh-visual" aria-hidden="true"><svg class="dh-core" viewBox="0 0 300 300"><defs><linearGradient id="dhg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><radialGradient id="dhc3"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="url(#dhc3)"/><g class="dh-orbit"><circle cx="150" cy="150" r="128" fill="none" stroke="url(#dhg3)" stroke-width="3" stroke-dasharray="70 734" stroke-linecap="round"/><circle cx="278" cy="150" r="9" fill="#22d3ee"/></g><g class="dh-orbit2"><circle cx="150" cy="150" r="102" fill="none" stroke="#67e8f9" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 14"/><circle cx="48" cy="150" r="7" fill="#a78bfa"/></g><circle cx="150" cy="150" r="82" fill="rgba(10,18,48,.55)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><path d="M102 202V102l30 48 18-30 18 30 30-48v100h-24V140l-24 38-24-38v62z" fill="#ffffff"/><path d="M208 74l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="url(#dhg3)"/></svg></div>
       </div>
-      <div class="dh-slide px-5 text-center"><img class="dh-bg" src="images/hero/slide-games.svg" alt="">
-       <span class="inline-block pill-badge mb-3 font-mono-code">GAMES TOP-UP</span>
-       <h2 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight drop-shadow">شحن الألعاب بالـ ID</h2>
-       <p class="text-xs text-slate-200 mb-3 leading-relaxed">شحن معتمد ومباشر لحسابك برقم الآي دي، من غير ما تشارك باسوردك.</p>
-       <a href="#sec-games" class="agentql-btn-primary py-2 px-6 rounded-xl text-xs inline-block">اشحن لعبتك</a>
+      <div class="dh-slide s4">
+       <div class="dh-copy">
+        <span class="dh-badge">GAMES TOP-UP</span>
+        <h2 class="dh-title">شحن الألعاب <span class="grad">بالـ ID</span></h2>
+        <p class="dh-desc">شحن معتمد ومباشر لحسابك برقم الآي دي، من غير ما تشارك باسوردك مع حد.</p>
+        <div class="dh-chips"><span class="dh-chip">16 لعبة</span><span class="dh-chip">دفع إنستاباي</span><span class="dh-chip">فودافون كاش</span></div>
+        <a href="#sec-games" class="dh-cta">اشحن لعبتك</a>
+       </div><div class="dh-visual" aria-hidden="true"><svg class="dh-core" viewBox="0 0 300 300"><defs><linearGradient id="dhg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><radialGradient id="dhc4"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="url(#dhc4)"/><g class="dh-orbit"><circle cx="150" cy="150" r="128" fill="none" stroke="url(#dhg4)" stroke-width="3" stroke-dasharray="70 734" stroke-linecap="round"/><circle cx="278" cy="150" r="9" fill="#22d3ee"/></g><g class="dh-orbit2"><circle cx="150" cy="150" r="102" fill="none" stroke="#67e8f9" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 14"/><circle cx="48" cy="150" r="7" fill="#a78bfa"/></g><circle cx="150" cy="150" r="82" fill="rgba(10,18,48,.55)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><path d="M102 202V102l30 48 18-30 18 30 30-48v100h-24V140l-24 38-24-38v62z" fill="#ffffff"/><path d="M208 74l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="url(#dhg4)"/></svg></div>
       </div>
      </div>
-     <div class="flex justify-center gap-1.5 py-3" id="heroDots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-     </div>
-    </div>
+     <div class="dh-dots" id="heroDots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
    </div>
 </section>
   <!-- Complete Store Modules & -->
@@ -987,7 +1009,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       function loadChat() {
         if (done) return; done = true;
         var s = document.createElement('script');
-        s.src = 'chat-widget.js?v=2026-12-25-white3';
+        s.src = 'chat-widget.js?v=2026-12-25-sliderfix1';
         s.async = true;
         document.body.appendChild(s);
       }

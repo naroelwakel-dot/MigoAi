@@ -829,3 +829,11 @@ footer svg{width:13px !important;height:13px !important}
   h1{font-size:26px !important;line-height:1.45 !important}
   section h2{font-size:17px !important}
 }
+
+/* SLIDERFIX 2026-12-25: header icons visible on white, category grid no clipping */
+header.sticky button[aria-label="القائمة"],header.sticky button[aria-label="سلة المشتريات"]{background:#ffffff !important;color:#0a1230 !important;border:1px solid rgba(10,18,48,.16) !important;box-shadow:0 4px 14px -8px rgba(10,18,48,.35)}
+header.sticky button[aria-label="القائمة"]:hover,header.sticky button[aria-label="سلة المشتريات"]:hover{color:#6d28d9 !important;border-color:rgba(124,58,237,.45) !important}
+.sec-grid{display:grid !important;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible !important;padding:4px 0 8px}
+.sec-grid > a{width:auto !important;min-width:0}
+.sec-grid > a > span{overflow-wrap:anywhere}
+@media (min-width:900px){.sec-grid{grid-template-columns:repeat(9,1fr)}}
