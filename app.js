@@ -1177,7 +1177,7 @@ function submitVccModal(isExpress) {
 
 function renderProductivity() {
     const subList = (typeof subscriptionsData !== 'undefined') 
-        ? subscriptionsData.filter(s => s.category === 'design' || s.category === 'productivity')
+        ? subscriptionsData.filter(s => (s.category === 'design' || s.category === 'productivity') && !(s.packages && s.packages.length && s.packages.every(p => p.oos)))
         : [];
     const container = document.getElementById('productivityContainer');
     if (!container || !subList.length) return;
@@ -1223,7 +1223,7 @@ function renderProductivity() {
 
 function renderEntertainment() {
     const subList = (typeof subscriptionsData !== 'undefined') 
-        ? subscriptionsData.filter(s => s.category === 'entertainment')
+        ? subscriptionsData.filter(s => s.category === 'entertainment' && !(s.packages && s.packages.length && s.packages.every(p => p.oos)))
         : [];
     const container = document.getElementById('entertainmentCardsContainer');
     if (!container || !subList.length) return;
@@ -1270,7 +1270,7 @@ function renderEntertainment() {
 function renderAI() {
     let aiList = [];
     if (typeof aiProducts !== 'undefined' && aiProducts.length > 0) {
-        aiList = aiProducts;
+        aiList = aiProducts.filter(a => !(a.packages && a.packages.length && a.packages.every(p => p.oos)));
     } else if (typeof subscriptionsData !== 'undefined') {
         aiList = subscriptionsData.filter(s => s.category === 'ai');
     }

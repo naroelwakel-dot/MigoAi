@@ -182,10 +182,10 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "بدون إعلانات ▶️",
     banner: "images/subs/youtube_premium.webp", bannerAnim: "images/subs/youtube_premium-anim.webp",
-    description: "اشتراك YouTube Premium: مشاهدة بدون إعلانات وتشغيل في الخلفية وتنزيل الفيديوهات وYouTube Music. اختر شهر أو 3 أشهر، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف، ومش بنستقبل طلبات جديدة على YouTube Premium.",
     packages: [
-      { id: "yt_1m", name: "شهر واحد — 82 ج.م", duration: "شهر واحد", price: 82 },
-      { id: "yt_3m", name: "3 أشهر — 250 ج.م", duration: "3 أشهر", price: 250 }
+      { id: "yt_1m", name: "شهر واحد — غير متاح حاليًا", duration: "شهر واحد", price: 82, oos: true },
+      { id: "yt_3m", name: "3 أشهر — غير متاح حاليًا", duration: "3 أشهر", price: 250, oos: true }
     ]
   },
   {

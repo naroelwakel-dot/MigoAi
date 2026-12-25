@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Migo AI Solution">
   <defs>
-    <linearGradient id="migoGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f2d27a"/>
-      <stop offset="1" stop-color="#b8860b"/>
+    <linearGradient id="migoSpark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0b0d11" stroke="#b8860b" stroke-width="2"/>
-  <path fill="url(#migoGold)" d="M12 48 V16 H20 L32 34 L44 16 H52 V48 H44 V30 L32 46 L20 30 V48 Z"/>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <path fill="#0a1f44" d="M8 50 V14 H17 L29 34 L38 19 L41 24 L29 44 L17 24 V50 Z"/>
+  <path fill="url(#migoSpark)" d="M47 8 L50 17 L59 20 L50 23 L47 32 L44 23 L35 20 L44 17 Z"/>
+  <rect x="41" y="34" width="9" height="16" fill="#0a1f44"/>
 </svg>

@@ -7,6 +7,19 @@
 // ==============================================================================
 
 const aiProducts = [
+    // شحن Muse (توكنز) — باقات الشحن الرسمية
+    {
+        id: 'muse_topup',
+        name: 'شحن Muse',
+        tag: 'توكنز Muse ⚡',
+        banner: 'images/ai/ai_muse.webp', bannerAnim: 'images/ai/ai_muse-anim.webp',
+        desc: 'شحن رصيد توكنز لحساب Muse بتاعك: اختر الباقة، وبعد تأكيد الدفع بنشحن على حسابك مباشرة. الدفع إنستاباي أو فودافون كاش بالجنيه المصري.',
+        packages: [
+            { id: 'muse_topup_1b', name: '1 مليار توكن — 25 ج.م', duration: '1 مليار توكن', price: 25 },
+            { id: 'muse_topup_3b', name: '3 مليار توكن — 50 ج.م', duration: '3 مليار توكن', price: 50 },
+            { id: 'muse_topup_30b', name: '30 مليار توكن — 250 ج.م', duration: '30 مليار توكن', price: 250 }
+        ]
+    },
     // عائلة كلود (Claude AI) - بطاقة واحدة بكل الباقات
     {
         id: 'ai_claude',
@@ -42,10 +55,12 @@ const aiProducts = [
     {
         id: 'ai_chatgpt',
         name: 'ChatGPT Plus (شهر)',
-        tag: 'GPT-4o الأصلي',
-        price: 550,
-        desc: 'اشتراك ChatGPT Plus لمدة شهر واحد مع ضمان يوم واحد من التفعيل. التسليم على حسابك بعد تأكيد الدفع، وبيشمل مزايا بلس الرسمية زي النماذج المتقدمة وتوليد الصور حسب حدود الخطة.',
-        banner: 'images/ai/ai_chatgpt.webp', bannerAnim: 'images/ai/ai_chatgpt-anim.webp'
+        tag: 'غير متاح حاليًا',
+        desc: 'غير متاح حاليًا — حسابات ChatGPT Plus خلصت للأسف، ومش بنستقبل طلبات جديدة عليه. المتاح بداله رصيد API من قسم الذكاء الاصطناعي.',
+        banner: 'images/ai/ai_chatgpt.webp', bannerAnim: 'images/ai/ai_chatgpt-anim.webp',
+        packages: [
+            { id: 'ai_chatgpt_1m', name: 'ChatGPT Plus — غير متاح حاليًا', duration: 'GPT-4o الأصلي', price: 550, oos: true }
+        ]
     },
     {
         id: 'ai_perplexity_pro',
@@ -347,7 +362,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
       var sels = c.querySelectorAll('select[id^="ai_pkg_"]');
       for (var i = 0; i < sels.length; i++) prevSel[sels[i].id] = sels[i].value;
     });
-    aiC.innerHTML = ai.filter(function (p) { return !isApi(p); }).map(cardHtml).join('');
+    aiC.innerHTML = ai.filter(function (p) { return !isApi(p) && !(p.packages && p.packages.length && p.packages.every(function (x) { return x.oos; })); }).map(cardHtml).join('');
     apiC.innerHTML = ai.filter(isApi).map(cardHtml).join('');
     Object.keys(prevSel).forEach(function (id) {
       var s = document.getElementById(id);
