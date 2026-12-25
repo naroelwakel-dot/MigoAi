@@ -116,8 +116,34 @@ function calculateAutoPrice(basePrice) {
     return Math.round(Number(basePrice));
 }
 
+// عناوين قوائم نظيفة: اسم عربي قصير — السعر بالجنيه (تفاصيل الباقة على الصفحة)
+function cleanPkgLabel(pkg) {
+    let s = String((pkg && pkg.name) || '').trim();
+    s = s.split(' — ').filter(seg => !/ج\.م|جنيه/.test(seg)).join(' — ');
+    s = s.replace(/\s*\([^)]*(?:\/|جوهرة|Welkin)[^)]*\)/g, '');
+    const units = [
+        [/\bDiamonds?\b/gi, 'جوهرة'], [/\bCoins?\b/gi, 'عملة'],
+        [/\bRobux\b/gi, 'روبوكس'], [/\bFC Points\b/gi, 'نقطة FC'],
+        [/\bWild Cores\b/gi, 'وايلد كور'], [/\bEternal Orbs\b/gi, 'أورب'],
+        [/\bV-Bucks\b/gi, 'فيبوكس'], [/\bBonds\b/gi, 'بوند'],
+        [/\bTokens\b/gi, 'توكن'], [/جواهر/g, 'جوهرة'],
+        [/CapCut PRO (\d+) CREDITS/i, 'كاب كات برو $1 كريدت'],
+        [/تذكرة ذهبية Gold Pass/, 'التذكرة الذهبية'],
+        [/Brawl Pass الفوري/, 'براول باس الفوري'],
+        [/\bUC\b/g, 'شدّة'], [/\bCP\b/g, 'نقطة CP'], [/\bVP\b/g, 'نقطة VP']
+    ];
+    units.forEach(([re, ar]) => { s = s.replace(re, ar); });
+    s = s.replace(/\s+/g, ' ').trim();
+    if (s.length > 44) s = s.slice(0, 44).replace(/\s+\S*$/, '') + '…';
+    return s;
+}
+function pkgOptionLabel(pkg) {
+    if (pkg && pkg.oos) return cleanPkgLabel(pkg) + ' — غير متاح';
+    return cleanPkgLabel(pkg) + ' — ' + calculateAutoPrice(pkg.price).toLocaleString('en-US') + ' جنيه';
+}
+
 // سعر الوحدة لخدمات SMM: نحفظ الكسور بدل التقريب لعدد صحيح،
-// عشان الخدمات الرخيصة (أقل من 1 ج.م لكل 1000) ما تتحولش لصفر.
+// عشان الخدمات الرخيصة (أقل من 1 جنيه لكل 1000) ما تتحولش لصفر.
 // مثال: 0.14 تفضل 0.14، و63.72 تفضل 63.72.
 function smmUnitPrice(basePrice) {
     const n = Number(basePrice);
@@ -667,7 +693,7 @@ function updateCartUI() {
                         <div class="text-[10px] text-sky-400 truncate">${escapeHtml(item.details || '')}</div>
                     </div>
                     <div class="text-left shrink-0">
-                        <div class="text-xs font-black text-violet-400 font-mono">${Number(item.price).toLocaleString()} ج.م</div>
+                        <div class="text-xs font-black text-violet-400 font-mono">${Number(item.price).toLocaleString()} جنيه</div>
                         <button onclick="removeFromCart(${item.cartId})" class="text-[10px] text-red-400 hover:text-red-300 cursor-pointer">حذف</button>
                     </div>
                 </div>`;
@@ -686,7 +712,7 @@ function updateCartUI() {
                         </div>
                     </div>
                     <div class="text-left shrink-0">
-                        <div class="text-xs font-black text-violet-400 font-mono">${lineTotal.toLocaleString()} ج.م</div>
+                        <div class="text-xs font-black text-violet-400 font-mono">${lineTotal.toLocaleString()} جنيه</div>
                         <button onclick="removeCartLine(${gi})" class="text-[10px] text-red-400 hover:text-red-300 cursor-pointer">حذف</button>
                     </div>
                 </div>`;
@@ -761,7 +787,7 @@ async function revalidateAppliedCoupon() {
 function calculateCartTotal() {
     let subtotal = cart.reduce((sum, item) => sum + Number(item.price), 0);
     const subEl = document.getElementById('cartSubtotal');
-    if (subEl) subEl.innerText = subtotal.toLocaleString() + ' ج.م';
+    if (subEl) subEl.innerText = subtotal.toLocaleString() + ' جنيه';
     
     const discRow = document.getElementById('cartDiscountRow');
     const discAmtEl = document.getElementById('cartDiscountAmount');
@@ -770,11 +796,11 @@ function calculateCartTotal() {
     if (appliedCoupon && subtotal > 0) {
         let discountAmt = subtotal * appliedCoupon.discount;
         if (discRow) discRow.classList.remove('hidden');
-        if (discAmtEl) discAmtEl.innerText = '-' + discountAmt.toLocaleString() + ' ج.م';
-        if (totEl) totEl.innerText = (subtotal - discountAmt).toLocaleString() + ' ج.م';
+        if (discAmtEl) discAmtEl.innerText = '-' + discountAmt.toLocaleString() + ' جنيه';
+        if (totEl) totEl.innerText = (subtotal - discountAmt).toLocaleString() + ' جنيه';
     } else {
         if (discRow) discRow.classList.add('hidden');
-        if (totEl) totEl.innerText = subtotal.toLocaleString() + ' ج.م';
+        if (totEl) totEl.innerText = subtotal.toLocaleString() + ' جنيه';
     }
 }
 
@@ -787,7 +813,7 @@ function updateCardPriceDisplay(prefix, itemId) {
     const basePrice = parseFloat(selectedOption.getAttribute('data-price')) || 0;
     const finalPrice = calculateAutoPrice(basePrice);
     
-    priceDisplayEl.innerText = finalPrice.toLocaleString() + ' ج.م';
+    priceDisplayEl.innerText = finalPrice.toLocaleString() + ' جنيه';
 }
 
 function renderCoinsAndStars() {
@@ -812,12 +838,12 @@ function renderCoinsAndStars() {
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
                                 <label class="text-[11px] font-bold text-gray-300">اختر الباقة:</label>
-                                <span id="tt_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
+                                <span id="tt_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} جنيه</span>
                             </div>
                             <div class="coin-picker" id="tt_package_select" data-selected="0">
-                                <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tt')" aria-haspopup="listbox"><span id="tt_picker_label">${ttPkgs[0].coins.toLocaleString()} عملة (${defaultFinalPrice.toLocaleString()} ج.م)</span><span class="coin-picker-caret">▾</span></button>
+                                <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tt')" aria-haspopup="listbox"><span id="tt_picker_label">${ttPkgs[0].coins.toLocaleString()} عملة (${defaultFinalPrice.toLocaleString()} جنيه)</span><span class="coin-picker-caret">▾</span></button>
                                 <div class="coin-picker-list hidden" role="listbox">
-                                    ${ttPkgs.map((c, idx) => `<button type="button" role="option" class="coin-picker-opt${idx === 0 ? ' is-active' : ''}" data-idx="${idx}" data-price="${c.price}" onclick="selectCoinPkg('tt', ${idx})"><span>${c.coins.toLocaleString()} عملة</span><span class="coin-picker-price">${calculateAutoPrice(c.price).toLocaleString()} ج.م</span></button>`).join('')}
+                                    ${ttPkgs.map((c, idx) => `<button type="button" role="option" class="coin-picker-opt${idx === 0 ? ' is-active' : ''}" data-idx="${idx}" data-price="${c.price}" onclick="selectCoinPkg('tt', ${idx})"><span>${c.coins.toLocaleString()} عملة</span><span class="coin-picker-price">${calculateAutoPrice(c.price).toLocaleString()} جنيه</span></button>`).join('')}
                                 </div>
                             </div>
                         </div>
@@ -851,12 +877,12 @@ function renderCoinsAndStars() {
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
                                 <label class="text-[11px] font-bold text-gray-300">اختر الباقة:</label>
-                                <span id="tg_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
+                                <span id="tg_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} جنيه</span>
                             </div>
                             <div class="coin-picker" id="tg_package_select" data-selected="0">
-                                <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tg')" aria-haspopup="listbox"><span id="tg_picker_label">${tgPkgs[0].stars.toLocaleString()} نجمة (${defaultFinalPrice.toLocaleString()} ج.م)</span><span class="coin-picker-caret">▾</span></button>
+                                <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tg')" aria-haspopup="listbox"><span id="tg_picker_label">${tgPkgs[0].stars.toLocaleString()} نجمة (${defaultFinalPrice.toLocaleString()} جنيه)</span><span class="coin-picker-caret">▾</span></button>
                                 <div class="coin-picker-list hidden" role="listbox">
-                                    ${tgPkgs.map((s, idx) => `<button type="button" role="option" class="coin-picker-opt${idx === 0 ? ' is-active' : ''}" data-idx="${idx}" data-price="${s.price}" onclick="selectCoinPkg('tg', ${idx})"><span>${s.stars.toLocaleString()} نجمة</span><span class="coin-picker-price">${calculateAutoPrice(s.price).toLocaleString()} ج.م</span></button>`).join('')}
+                                    ${tgPkgs.map((s, idx) => `<button type="button" role="option" class="coin-picker-opt${idx === 0 ? ' is-active' : ''}" data-idx="${idx}" data-price="${s.price}" onclick="selectCoinPkg('tg', ${idx})"><span>${s.stars.toLocaleString()} نجمة</span><span class="coin-picker-price">${calculateAutoPrice(s.price).toLocaleString()} جنيه</span></button>`).join('')}
                                 </div>
                             </div>
                         </div>
@@ -879,10 +905,10 @@ function updateCoinPrice(type) {
     const opt = root.querySelector('.coin-picker-opt[data-idx="' + idx + '"]');
     const basePrice = opt ? parseFloat(opt.getAttribute('data-price')) : 0;
     const finalPrice = calculateAutoPrice(basePrice);
-    disp.innerText = finalPrice.toLocaleString() + ' ج.م';
+    disp.innerText = finalPrice.toLocaleString() + ' جنيه';
     const label = document.getElementById(type === 'tt' ? 'tt_picker_label' : 'tg_picker_label');
     if (label && opt && opt.querySelector('span')) {
-        label.innerText = opt.querySelector('span').textContent + ' (' + finalPrice.toLocaleString() + ' ج.م)';
+        label.innerText = opt.querySelector('span').textContent + ' (' + finalPrice.toLocaleString() + ' جنيه)';
     }
 }
 
@@ -969,10 +995,10 @@ function renderGames() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="game_pkg_${g.id}">اختر الباقة:</label>
-                            <span id="game_price_${g.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="game_price_${g.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="game_pkg_${g.id}" onchange="updateCardPriceDisplay('game', '${g.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-emerald-300 font-bold outline-none">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name} — ${calculateAutoPrice(pkg.price)} ج.م</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1025,10 +1051,10 @@ function renderLiveApps() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="live_pkg_${app.id}">اختر الباقة:</label>
-                            <span id="live_price_${app.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="live_price_${app.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="live_pkg_${app.id}" onchange="updateCardPriceDisplay('live', '${app.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-violet-300 font-bold outline-none">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name} — ${calculateAutoPrice(pkg.price)} ج.م</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
                     <div class="flex gap-2 pt-2 border-t border-slate-800">
@@ -1079,10 +1105,10 @@ function renderVccCards() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="vcc_pkg_${v.id}">اختر باقتك:</label>
-                            <span id="vcc_price_${v.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="vcc_price_${v.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="vcc_pkg_${v.id}" onchange="updateCardPriceDisplay('vcc', '${v.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-violet-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1132,7 +1158,7 @@ function openVccModalCustom(vccId) {
     const t = document.getElementById('vccModalTitle');
     const p = document.getElementById('vccModalPrice');
     if (t) t.innerText = `${vcc.name} (${selectedPkg.name})`;
-    if (p) p.innerText = `السعر الإجمالي: ${finalPrice.toLocaleString()} ج.م`;
+    if (p) p.innerText = `السعر الإجمالي: ${finalPrice.toLocaleString()} جنيه`;
 
     selectedVccItem = {
         id: vcc.id + '_' + Date.now(),
@@ -1204,10 +1230,10 @@ function renderProductivity() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="prod_pkg_${p.id}">الباقة:</label>
-                            <span id="prod_price_${p.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="prod_price_${p.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="prod_pkg_${p.id}" onchange="updateCardPriceDisplay('prod', '${p.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-cyan-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1250,10 +1276,10 @@ function renderEntertainment() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="ent_pkg_${e.id}">الباقة:</label>
-                            <span id="ent_price_${e.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="ent_price_${e.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="ent_pkg_${e.id}" onchange="updateCardPriceDisplay('ent', '${e.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-purple-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1300,10 +1326,10 @@ function renderAI() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="ai_pkg_${a.id}">اختر الباقة:</label>
-                            <span id="ai_price_${a.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="ai_price_${a.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} جنيه</span>
                         </div>
                         <select id="ai_pkg_${a.id}" onchange="updateCardPriceDisplay('ai', '${a.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-indigo-300 font-bold outline-none mb-2">
-                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
+                            ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkgOptionLabel(pkg)}</option>`).join('')}
                         </select>
                     </div>
 
@@ -1457,7 +1483,7 @@ function onSMMCategoryChange() {
     if (srvSelect) {
         srvSelect.innerHTML = availableServices.map(srv => {
             const adjustedSmmPrice = smmUnitPrice(srv.pricePer1k);
-            return `<option value="${srv.id}">#${srv.id} - ${srv.name} (${adjustedSmmPrice} ج.م / 1k)</option>`;
+            return `<option value="${srv.id}">${String(srv.name||'').length > 48 ? String(srv.name).slice(0,48).replace(/\s+\S*$/,'') + '…' : srv.name} — ${adjustedSmmPrice} جنيه لكل ألف</option>`;
         }).join('');
     }
     onSMMServiceChange();
@@ -1485,7 +1511,7 @@ function onSMMServiceChange() {
     if (limits) limits.innerText = `الحدود: ${srv.min.toLocaleString()} - ${srv.max.toLocaleString()}`;
     if (meta) {
         meta.innerHTML = `
-            <span class="bg-violet-500/15 text-violet-400 border border-violet-500/30 px-2.5 py-0.5 rounded-lg font-mono font-bold">لكل 1,000: ${adjustedSmmPrice} ج.م</span>
+            <span class="bg-violet-500/15 text-violet-400 border border-violet-500/30 px-2.5 py-0.5 rounded-lg font-mono font-bold">لكل 1,000: ${adjustedSmmPrice} جنيه</span>
             <span class="text-gray-400 text-[10px]">${srv.speed || 'بدء فوري وتلقائي ⚡'}</span>
         `;
     }
@@ -1504,7 +1530,7 @@ function calculateSMMCost() {
     const totalEGP = Math.round(((qty / 1000) * adjustedSmmPrice) * 100) / 100;
     
     const priceEl = document.getElementById('smmPriceEGP');
-    if (priceEl) priceEl.innerText = totalEGP.toFixed(2) + ' ج.م';
+    if (priceEl) priceEl.innerText = totalEGP.toFixed(2) + ' جنيه';
     return totalEGP;
 }
 
@@ -1558,10 +1584,10 @@ function populateModalGamesList() {
     
     let optionsHtml = '';
     if (typeof gamesData !== 'undefined') {
-        optionsHtml += gamesData.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+        optionsHtml += gamesData.map(g => `<option value="${g.id}">${g.name.replace(/\s*\([^)]*\)/g, '')}</option>`).join('');
     }
     if (typeof liveCoinsData !== 'undefined') {
-        optionsHtml += liveCoinsData.map(app => `<option value="${app.id}">${app.name}</option>`).join('');
+        optionsHtml += liveCoinsData.map(app => `<option value="${app.id}">${app.name.replace(/\s*\([^)]*\)/g, '')}</option>`).join('');
     }
     optionsHtml += `<option value="tiktok">تيك توك كوينز</option><option value="telegram">نجوم تليجرام</option>`;
     select.innerHTML = optionsHtml;
@@ -1589,7 +1615,7 @@ function heroPubgSelection() {
 function refreshHeroPubgPrice() {
     var el = document.getElementById('heroPubgPrice');
     var sel = heroPubgSelection();
-    if (el && sel) el.innerText = Number(sel.pkg.price).toLocaleString() + ' ج.م';
+    if (el && sel) el.innerText = Number(sel.pkg.price).toLocaleString() + ' جنيه';
 }
 function openHeroPubgModal() {
     var sel = heroPubgSelection();
@@ -1606,7 +1632,7 @@ function openPlayerIdModal(targetName, pkgLabel, price, isExpress = false, iconK
     const titleEl = document.getElementById('modalTargetTitle');
     const pkgEl = document.getElementById('modalTargetPkg');
     if (titleEl) titleEl.innerText = targetName;
-    if (pkgEl) pkgEl.innerText = `الباقة: ${pkgLabel} (${price.toLocaleString()} ج.م)`;
+    if (pkgEl) pkgEl.innerText = `الباقة: ${pkgLabel} (${price.toLocaleString()} جنيه)`;
     
     const select = document.getElementById('modalSelectGame');
     if (select) {
@@ -1642,7 +1668,7 @@ function openPlayerIdModal(targetName, pkgLabel, price, isExpress = false, iconK
     if (btn) {
         if (isExpress) {
             btn.className = "w-full bg-violet-500 hover:bg-violet-400 text-slate-950 font-extrabold py-3 rounded-xl text-xs sm:text-sm cursor-pointer shadow";
-            btn.innerHTML = `متابعة الدفع الفوري ⚡ (${price.toLocaleString()} ج.م)`;
+            btn.innerHTML = `متابعة الدفع الفوري ⚡ (${price.toLocaleString()} جنيه)`;
         } else {
             btn.className = "w-full sky-btn font-extrabold py-3 rounded-xl text-xs sm:text-sm cursor-pointer shadow";
             btn.innerHTML = `تأكيد وإضافة للسلة 🛒`;
@@ -1890,7 +1916,7 @@ function finalizeOrderWhatsApp() {
     msg += `*الحساب المُحوّل منه:* ${senderAcc}\n\n`;
     msg += `*--- تفاصيل الطلب ---*\n`;
     cart.forEach((item, index) => {
-        msg += `${index + 1}. *${item.name}*\n   - السعر: ${Number(item.price).toLocaleString()} ج.م\n   - البيانات: [${item.details || ''}]\n`;
+        msg += `${index + 1}. *${item.name}*\n   - السعر: ${Number(item.price).toLocaleString()} جنيه\n   - البيانات: [${item.details || ''}]\n`;
     });
     msg += `\n*الإجمالي المطلوب:* ${totEl ? totEl.innerText : ''}`;
     if (appliedCoupon) msg += `\n*(كود الخصم المطبق: ${appliedCoupon.code})*`;
@@ -2005,7 +2031,7 @@ function handleLiveSearch(query) {
             <div class="p-2 hover:bg-slate-800 rounded-xl flex items-center justify-between text-xs transition border-b border-slate-700/50 last:border-0">
                 <div class="text-right">
                     <span class="font-bold text-white block">${res.name}</span>
-                    <span class="text-violet-400 font-mono font-bold">${Number(res.price).toLocaleString()} ج.م</span>
+                    <span class="text-violet-400 font-mono font-bold">${Number(res.price).toLocaleString()} جنيه</span>
                 </div>
                 <button onclick="onGlobalSearchClick('${encodeURIComponent(JSON.stringify(res))}')" class="sky-btn text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer">طلب ⚡</button>
             </div>
@@ -2251,7 +2277,7 @@ let __walletState = { loggedIn: false, email: '', balance: null, pending: 0 };
 
 function __walletFmt(n) {
     const v = Number(n);
-    return isNaN(v) ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ج.م';
+    return isNaN(v) ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' جنيه';
 }
 
 // بيظهر/يخفي بطاقة المحفظة في نافذة الحساب وزر الدفع بالمحفظة في
