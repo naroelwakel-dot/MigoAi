@@ -713,3 +713,89 @@ header.sticky.is-scrolled.search-open #searchRow {
 .text-cyan-300{color:#67e8f9}.text-cyan-400{color:#22d3ee}.text-cyan-500{color:#06b6d4}
 .bg-violet-400{background-color:#a78bfa}.bg-violet-500{background-color:#7c3aed}.bg-cyan-500{background-color:#06b6d4}
 .border-violet-300{border-color:#c4b5fd}.border-violet-400{border-color:#a78bfa}.border-violet-500{border-color:#7c3aed}.border-cyan-500{border-color:#06b6d4}
+
+/* ============================================================
+   WHITE THEME (Saher, 2026-12-25): overall page background
+   behind everything is clean white. Navy text, white cards,
+   violet->cyan logo accents. Hero stays a contained navy
+   panel. This layer is last so it wins the cascade.
+   ============================================================ */
+:root{
+  --bg-void:#ffffff; --bg-panel:#ffffff; --bg-card:#ffffff; --bg-elev:#f4f6fb;
+  --border-subtle:rgba(10,18,48,.10); --border-hover:rgba(124,58,237,.45);
+  --accent:#7c3aed; --accent-bright:#6d28d9; --accent-deep:#6d28d9;
+  --accent-glow:rgba(124,58,237,.16); --text-soft:#5b6b84;
+}
+html{background:#ffffff}
+body{
+  background-color:#ffffff !important;
+  background-image:
+    radial-gradient(90% 55% at 50% -10%, rgba(124,58,237,.07), transparent 62%),
+    radial-gradient(70% 45% at 102% 0%, rgba(34,211,238,.07), transparent 66%) !important;
+  background-size:100% 100%,100% 100% !important;
+  background-repeat:no-repeat !important;
+  background-attachment:scroll !important;
+  color:#0a1230 !important;
+}
+/* text */
+.text-white{color:#0a1230 !important}
+.text-slate-100,.text-slate-200,.text-slate-300,.text-gray-200,.text-gray-300{color:#26355c !important}
+.text-slate-400,.text-slate-500,.text-gray-400,.text-gray-500{color:#5b6b84 !important}
+.text-slate-950{color:#0a1230 !important}
+.hover\:text-white:hover{color:#6d28d9 !important}
+/* white text stays white on coloured/dark surfaces */
+.dragon-hero .text-white,.dragon-hero h1,.dragon-hero h2,.dragon-hero p,
+.agentql-btn-primary,.agentql-btn-primary *,
+.bg-violet-500,.bg-violet-400,.bg-blue-500,#cartBadge,
+a[aria-label="تواصل مع الدعم الفني"],.sec-ic,.sky-active-tab{color:#ffffff !important}
+.dragon-hero .text-slate-300,.dragon-hero .text-slate-400{color:#c7d2e8 !important}
+.dragon-hero .hover\:text-white:hover{color:#ffffff !important}
+/* surfaces */
+.bg-\[\#050a1f\]{background-color:#ffffff !important}
+.bg-\[\#050a1f\]\/85{background-color:rgba(255,255,255,.92) !important}
+.bg-\[\#0a1230\]{background-color:#f4f6fb !important}
+.bg-\[\#0d1738\]{background-color:#ffffff !important}
+.bg-\[\#16224d\]{background-color:#eef1f8 !important}
+.bg-slate-950,.bg-slate-900,.bg-gray-900,.bg-gray-800{background-color:#ffffff !important}
+.bg-slate-950\/90,.bg-slate-900\/60{background-color:rgba(255,255,255,.96) !important}
+.bg-slate-800,.bg-slate-800\/80,.bg-slate-700{background-color:#eef1f8 !important}
+.border-slate-700,.border-slate-800,.border-slate-600,.border-slate-700\/50{border-color:rgba(10,18,48,.12) !important}
+.border-white\/10,.border-white\/15,.border-white\/20{border-color:rgba(10,18,48,.12) !important}
+.dragon-hero{border-color:rgba(10,18,48,.15) !important;box-shadow:0 24px 50px -24px rgba(10,18,48,.45)}
+.sky-surface{background:#ffffff !important;border:1px solid rgba(10,18,48,.10) !important;box-shadow:0 18px 40px -24px rgba(10,18,48,.25) !important;backdrop-filter:none !important}
+.sky-card{background:#ffffff !important;border:1px solid rgba(10,18,48,.10) !important;box-shadow:0 10px 26px -18px rgba(10,18,48,.28) !important;backdrop-filter:none !important}
+.sky-card:hover{background:#fbfcff !important;border-color:rgba(124,58,237,.40) !important;box-shadow:0 18px 36px -18px rgba(10,18,48,.30),0 0 0 1px rgba(124,58,237,.12) !important}
+.sec-grid > a:hover{box-shadow:0 18px 34px -18px rgba(10,18,48,.32),0 0 22px -6px rgba(124,58,237,.35) !important}
+.sky-btn{background:#ffffff !important;border:1px solid rgba(10,18,48,.14) !important;color:#0a1230 !important}
+.sky-btn:hover{background:#f4f6fb !important}
+.sky-active-tab{background:linear-gradient(135deg,#7c3aed,#22d3ee) !important}
+.pill-badge{background:#f4f6fb !important;border:1px solid rgba(10,18,48,.12) !important;color:#41527a !important}
+.dot{background-color:#cbd5e1}
+.dot.active{background-color:var(--accent)}
+/* header / footer */
+header.sticky{background:rgba(255,255,255,.92) !important;border-bottom:1px solid rgba(10,18,48,.08) !important;backdrop-filter:blur(16px)}
+footer{color:#5b6b84 !important}
+/* forms */
+select,select option{background-color:#ffffff !important;color:#0a1230 !important}
+input,textarea{background-color:#ffffff !important;color:#0a1230 !important;border-color:rgba(10,18,48,.16) !important}
+input::placeholder,textarea::placeholder{color:#8a97ad !important}
+.otp-input{background:#ffffff !important;color:#0a1230 !important}
+.otp-hint{color:#5b6b84 !important}
+/* coin picker */
+.coin-picker-btn{background:#ffffff !important;border-color:rgba(10,18,48,.16) !important;color:#6d28d9 !important}
+.coin-picker-list{background:#ffffff !important;border-color:rgba(10,18,48,.14) !important;box-shadow:0 16px 34px -14px rgba(10,18,48,.30) !important}
+.coin-picker-opt{color:#0a1230 !important;border-bottom-color:rgba(10,18,48,.07) !important}
+.coin-picker-opt.is-active{background:rgba(124,58,237,.10) !important;color:#6d28d9 !important}
+.coin-picker-opt:hover{background:#f4f6fb !important}
+.coin-picker-price{color:#0891b2 !important}
+/* sidebar drawer */
+#sidebarContainer aside{background:#ffffff !important;color:#0a1230 !important}
+#sidebarContainer aside .space-y-1 > a{background:#f8f9fd !important;border:1px solid rgba(10,18,48,.09) !important;box-shadow:none !important}
+#sidebarContainer aside .space-y-1 > a:hover{background:#eef1f8 !important;box-shadow:0 12px 24px -18px rgba(10,18,48,.35) !important}
+/* accent text readable on white */
+.text-violet-400,.text-violet-300{color:#6d28d9 !important}
+.text-sky-400,.text-sky-300,.text-sky-600,.text-cyan-300,.text-cyan-400{color:#0891b2 !important}
+.text-indigo-300,.text-purple-300,.text-cyan-300,.text-emerald-300,.text-pink-400,.text-pink-300,.text-indigo-400,.text-purple-400{color:#6d28d9 !important}
+.border-indigo-500\/40,.border-purple-500\/40,.border-cyan-500\/40,.border-violet-500\/40,.border-emerald-500\/40,.border-pink-500\/40{border-color:rgba(124,58,237,.30) !important}
+.custom-scrollbar::-webkit-scrollbar-track{background:#f4f6fb}
+.custom-scrollbar::-webkit-scrollbar-thumb{background:#cbd5e1}
