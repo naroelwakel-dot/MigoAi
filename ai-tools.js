@@ -281,7 +281,7 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
     if (badge) badge.remove();
   };
 
-  var ANIM_BADGE = '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">\u25B6</span>';
+  var ANIM_BADGE = '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">\u25B6</span>';
 
   function cardHtml(a) {
     var pkgs = a.packages || [{ name: a.tag || a.name, price: a.price, duration: a.tag }];
@@ -302,12 +302,12 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
         '<div>' +
           '<div class="flex justify-between items-center mb-1.5">' +
             '<label class="text-[11px] font-bold text-gray-300" for="ai_pkg_' + a.id + '">اختر الباقة:</label>' +
-            '<span id="ai_price_' + a.id + '" class="text-xs font-extrabold text-amber-400 font-mono">' + p0.toLocaleString() + ' ج.م</span>' +
+            '<span id="ai_price_' + a.id + '" class="text-xs font-extrabold text-violet-400 font-mono">' + p0.toLocaleString() + ' ج.م</span>' +
           '</div>' +
           '<select id="ai_pkg_' + a.id + '" onchange="updateCardPriceDisplay(\'ai\', \'' + a.id + '\')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-indigo-300 font-bold outline-none mb-2">' + opts + '</select>' +
         '</div>' +
         '<div class="pt-2 border-t border-slate-800 flex gap-2">' +
-          '<button onclick="handleAIAction(\'' + a.id + '\', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشترِ الآن ⚡</button>' +
+          '<button onclick="handleAIAction(\'' + a.id + '\', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشترِ الآن ⚡</button>' +
           '<button onclick="handleAIAction(\'' + a.id + '\', false)" class="sky-btn font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>' +
         '</div>' +
       '</div></div>';

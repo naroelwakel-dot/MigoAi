@@ -12,8 +12,8 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" as="style" href="tailwind.css?v=2026-10-31-3">
-  <link rel="preload" as="style" href="site.css?v=2026-12-20-2">
+  <link rel="preload" as="style" href="tailwind.css?v=2026-12-25-colors2">
+  <link rel="preload" as="style" href="site.css?v=2026-12-25-colors2">
   <meta name="title" content="Migo AI Solution | شحن ألعاب بالـ ID وكوينز تيك توك وبطاقات VCC">
   <meta name="description" content="اشتراكات وأدوات ذكاء اصطناعي (Gemini وChatGPT وClaude وغيرها) بأسعار منافسة وتسليم فوري، بالإضافة لشحن الألعاب بالـ ID وكوينز تيك توك ونجوم تليجرام وبطاقات VCC دولية — كل الأسعار بالجنيه المصري ودفع محلي مع دعم مباشر.">
   <link rel="canonical" href="https://migoai.shop/">
@@ -86,23 +86,22 @@ if(d.readyState==='complete')setTimeout(load,0);else{w.addEventListener('load',l
   <link rel="preconnect" href="https://cdn-public.eesel.ai">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <!-- Preload the above the -->
-  <link rel="preload" as="image" href="images/hero/dragon-alt1-poster.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzSBC45I.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzGBCw.woff2">
-  <link rel="stylesheet" href="tailwind.css?v=2026-10-31-3">
+  <link rel="stylesheet" href="tailwind.css?v=2026-12-25-colors2">
   <!-- Font Awesome icons load -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="site.css?v=2026-12-20-2">
+  <link rel="stylesheet" href="site.css?v=2026-12-25-colors2">
  <style>
   /* Dragon hero (home) */
   .dragon-hero{position:relative;overflow:hidden;aspect-ratio:16 / 9;display:flex;align-items:center;justify-content:center}
-  .dragon-hero .dh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center}
-  .dragon-hero .dh-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,17,.45),rgba(11,13,17,.82))}
+  .dragon-hero{background:radial-gradient(70% 90% at 85% 10%,rgba(124,58,237,.45),transparent 60%),radial-gradient(60% 80% at 10% 100%,rgba(34,211,238,.28),transparent 60%),linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(160deg,#0a1230,#050a1f);background-size:100% 100%,100% 100%,44px 44px,44px 44px,100% 100%}.dragon-hero .dh-img{position:absolute;inset:0;width:100%;height:100%}.dh-motif{display:flex;align-items:center;justify-content:flex-start;padding-inline-start:6%;opacity:.16}.dh-mark{width:min(46vw,300px);height:auto;filter:drop-shadow(0 0 24px rgba(124,58,237,.8))}
+  .dragon-hero .dh-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5, 10, 31,.45),rgba(5, 10, 31,.82))}
   .dragon-hero .dh-content{position:absolute;left:0;right:0;top:0;bottom:0;z-index:10;display:flex;flex-direction:column;justify-content:center}
-  .dragon-hero .dh-textveil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 65% at 50% 50%,rgba(11,13,17,.66),rgba(11,13,17,0) 74%)}
+  .dragon-hero .dh-textveil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 65% at 50% 50%,rgba(5, 10, 31,.66),rgba(5, 10, 31,0) 74%)}
   .dragon-hero .dh-slides{position:relative;min-height:175px;width:100%;max-width:36rem;margin-inline:auto}
   .dragon-hero .dh-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;pointer-events:none}
   .dragon-hero .dh-slide.is-active{opacity:1;pointer-events:auto}
@@ -128,7 +127,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id="toastContainer" class="fixed top-5 left-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
   <!-- Global Header Engine -->
   <header class="border-b border-white/10 sticky top-0 z-50 backdrop-blur-2xl bg-[#050a1f]/85 transition-all relative">
-   <div class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none" style="background-image:url('https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/fc5ae269c18e408ea0865ba815576344.webp');"></div>
    <div class="max-w-6xl mx-auto px-4 py-3 relative z-10">
     <div class="flex justify-between items-center gap-3">
      <div class="flex items-center gap-2.5 shrink-0">
@@ -217,9 +215,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <span class="text-[10px] text-slate-400">مشاهدة وموسيقى</span>
     </a>
    </div>
-      <!-- Dragon Hero fixed dragon -->
+      <!-- Brand hero: navy gradient + M-spark motif -->
    <div id="dragonHero" class="dragon-hero w-full max-w-6xl mx-auto rounded-2xl mb-4 border border-white/10 bg-[#0a1230]" dir="rtl">
-    <img class="dh-img" src="images/hero/dragon-alt1-poster.webp" data-anim="images/hero/dragon-alt1-anim.webp" data-static="images/hero/dragon-alt1-poster.webp" alt="شحن الألعاب والخدمات الرقمية بسرعة النار" loading="eager" fetchpriority="high" decoding="async">
+    <div class="dh-img dh-motif" aria-hidden="true"><svg viewBox="0 0 100 100" class="dh-mark"><defs><linearGradient id="dhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M18 82V20l18 30 14-22 14 22 18-30v62H66V48L50 72 34 48v34z" fill="#ffffff" opacity=".92"/><path d="M78 8l3.5 10.5L92 22l-10.5 3.5L78 36l-3.5-10.5L64 22l10.5-3.5z" fill="url(#dhg)"/></svg></div>
     <div class="dh-veil"></div>
     <div class="dh-content">
      <div class="dh-textveil"></div>
@@ -685,7 +683,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        <button type="button" onclick="submitVerifiedReview()" class="w-full py-2 rounded-lg text-xs font-bold text-[#0a1230] cursor-pointer" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">إرسال التقييم</button>
        <p id="rvMsg" class="text-[10px] leading-relaxed"></p>
       </div>
-      <a href="invoice.html" class="inline-block mt-3 text-[11px] text-amber-300 hover:text-amber-200">🧾 عاوز فاتورة طلبك؟ افتح الفاتورة الرقمية</a>
+      <a href="invoice.html" class="inline-block mt-3 text-[11px] text-violet-300 hover:text-violet-200">🧾 عاوز فاتورة طلبك؟ افتح الفاتورة الرقمية</a>
      </div>
     </section>
    </aside>
@@ -765,9 +763,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          when a real Supabase session exists. Data loads via
          refreshWalletUI()/loadWalletData() in app.js. -->
     <div id="walletPanel" class="hidden space-y-3">
-     <div class="bg-[#16224d] border border-amber-400/30 rounded-xl p-3.5 text-center">
+     <div class="bg-[#16224d] border border-violet-400/30 rounded-xl p-3.5 text-center">
       <p class="text-[11px] text-slate-400 mb-0.5">رصيد محفظتك</p>
-      <p id="walletBalanceText" class="text-lg font-extrabold text-amber-300 font-mono-code">—</p>
+      <p id="walletBalanceText" class="text-lg font-extrabold text-violet-300 font-mono-code">—</p>
       <p id="walletPendingText" class="hidden text-[10px] text-sky-300 mt-1"></p>
      </div>
      <!-- Auto top-up (Package 10): Binance / Bybit USDT deposits
@@ -786,7 +784,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        <p class="text-[11px] text-slate-400">إلى العنوان/المعرّف:</p>
        <div class="flex items-center justify-between gap-2"><span id="walletAutoAddress" class="font-mono-code text-[11px] text-white break-all">—</span><button type="button" onclick="copyWalletAutoText('walletAutoAddress')" class="text-[10px] text-sky-300 border border-white/10 rounded-lg px-2 py-1 cursor-pointer shrink-0">نسخ</button></div>
        <p class="text-[10px] text-slate-400 leading-relaxed">التحويل الداخلي بين حسابات نفس المنصة (Binance ← Binance أو Bybit ← Bybit) بيوصل كامل وبدون رسوم شبكة — وهو الأفضل. لو حوّلت من محفظة خارجية، اتأكد إن اللي هيوصل بعد رسوم الشبكة يساوي المبلغ الدقيق بالظبط.</p>
-       <p class="text-[11px] text-amber-300">الوقت المتبقي: <span id="walletAutoCountdown" class="font-mono-code">—</span></p>
+       <p class="text-[11px] text-violet-300">الوقت المتبقي: <span id="walletAutoCountdown" class="font-mono-code">—</span></p>
       </div>
       <div id="walletAutoIntents" class="space-y-1.5 text-[11px] text-slate-300"></div>
      </div>
@@ -856,7 +854,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <button type="button" onclick="closeCheckoutModal()" aria-label="إغلاق" class="text-slate-400 hover:text-white border border-white/10 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
     </div>
     <p class="text-xs text-slate-400 mb-3 font-mono-code">Total Amount: <b id="checkoutTotalText" class="text-white font-bold font-mono-code"></b></p>
-    <p class="text-[11px] text-amber-300/90 mb-3">📌 عند بدء الخدمة واستلام الرابط لا يمكن إلغاؤه</p>
+    <p class="text-[11px] text-violet-300/90 mb-3">📌 عند بدء الخدمة واستلام الرابط لا يمكن إلغاؤه</p>
     <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2 mb-3">
      <button type="button" onclick="selectPaymentMethod('vodafone', '📱 فودافون كاش', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
       <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-1.5 shadow"><img src="https://cdn-public.eesel.ai/0cbaf9ba-8014-447a-b542-35590921b469/f5283076-5741-4392-be55-32f19bc3b411/1a88acc7e9424a1abced63737538d4f3.png" alt="فودافون كاش" class="max-w-full max-h-full object-contain" loading="lazy"></span>
@@ -883,7 +881,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="text-[10px] font-medium text-white">Bybit Pay</span>
      </button>
      <button type="button" onclick="selectPaymentMethod('redotpay', '🔴 ريدوت باي (RedotPay)', this)" class="pay-method-btn sky-card p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 cursor-pointer">
-      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow" style="background:#e11d48">R</span>
+      <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow" style="background:#8b5cf6">R</span>
       <span class="text-[10px] font-medium text-white">RedotPay</span>
      </button>
      
@@ -939,7 +937,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <label class="block text-xs font-medium text-slate-400 mb-1" for="senderAccountInput">رقم المحفظة / الحساب الذي قمت بالتحويل منه: <span class="text-red-400">*</span></label>
       <input type="text" id="senderAccountInput" placeholder="مثال: 010xxxxxxxx أو يوزر إنستاباي / باينانس" class="w-full bg-[#16224d] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono-code outline-none focus:border-white/30">
     </div>
-    <div id="confirmRetryHint" class="hidden mb-3 text-center text-[11px] leading-relaxed text-amber-300 bg-amber-400/10 border border-amber-300/20 rounded-xl px-3 py-2"></div>
+    <div id="confirmRetryHint" class="hidden mb-3 text-center text-[11px] leading-relaxed text-violet-300 bg-violet-400/10 border border-violet-300/20 rounded-xl px-3 py-2"></div>
     <button type="button" id="confirmPaymentBtn" onclick="finalizeOrderWhatsApp()" class="hidden w-full agentql-btn-primary py-2.5 rounded-xl text-xs cursor-pointer font-mono-code">
      CONFIRM & SEND INVOICE VIA WHATSAPP 💬
     </button>
@@ -985,7 +983,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       function loadChat() {
         if (done) return; done = true;
         var s = document.createElement('script');
-        s.src = 'chat-widget.js?v=2026-12-24-1';
+        s.src = 'chat-widget.js?v=2026-12-25-colors2';
         s.async = true;
         document.body.appendChild(s);
       }
@@ -1921,7 +1919,7 @@ else window.addEventListener('load', function () { __wrapRecorder(0); });
                 box.classList.remove('hidden');
                 titleEl.innerText = title;
                 content.innerHTML = '<p class="mb-1 text-white font-bold">الدفع الفوري من رصيد محفظتك — من غير تحويل ولا انتظار تأكيد.</p>'
-                    + '<p id="walletCheckoutBalance" class="text-[11px] text-amber-300 font-mono-code"></p>'
+                    + '<p id="walletCheckoutBalance" class="text-[11px] text-violet-300 font-mono-code"></p>'
                     + '<p class="text-[11px] text-slate-400 leading-relaxed">هيتخصم مبلغ الطلب من رصيدك وهيتأكد الدفع فورًا. لو الرصيد مش كافي، الطلب هيتحفظ وتقدر تكمله بتحويل عادي.</p>';
             }
             if (sender) { sender.value = email; sender.readOnly = true; sender.dataset.walletAutofill = '1'; }

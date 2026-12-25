@@ -24,20 +24,20 @@ let selectedPayment = null;
 const SMM_ICONS = {
     tiktok: "fab fa-tiktok text-pink-400",
     facebook: "fab fa-facebook text-blue-500",
-    instagram: "fab fa-instagram text-rose-400",
+    instagram: "fab fa-instagram text-violet-400",
     youtube: "fab fa-youtube text-red-500",
     telegram: "fab fa-telegram text-sky-400",
     twitter: "fab fa-x-twitter text-gray-200",
-    snapchat: "fab fa-snapchat text-yellow-400",
+    snapchat: "fab fa-snapchat text-cyan-400",
     twitch: "fab fa-twitch text-purple-400",
-    kwai: "fas fa-video text-orange-400",
+    kwai: "fas fa-video text-cyan-400",
     linkedin: "fab fa-linkedin text-sky-600",
     discord: "fab fa-discord text-indigo-400",
     spotify_smm: "fab fa-spotify text-emerald-400",
-    soundcloud: "fab fa-soundcloud text-amber-500",
+    soundcloud: "fab fa-soundcloud text-violet-500",
     pinterest: "fab fa-pinterest text-red-600",
     threads: "fas fa-at text-gray-200",
-    reddit: "fab fa-reddit text-orange-500",
+    reddit: "fab fa-reddit text-cyan-500",
     kick: "fas fa-play-circle text-emerald-400",
     trovo: "fas fa-gamepad text-green-500"
 };
@@ -654,7 +654,7 @@ function updateCartUI() {
         if (cart.length === 0) {
             var hasSnap = false;
             try { var snap0 = JSON.parse(localStorage.getItem('migo_last_order_v1') || 'null'); hasSnap = !!(snap0 && Array.isArray(snap0.cart) && snap0.cart.length); } catch (e) {}
-            container.innerHTML = '<div class="text-center text-gray-400 py-6 text-xs">سلة المشتريات فارغة</div>' + (hasSnap ? '<button onclick="restoreLastOrder()" class="block mx-auto mb-4 text-[11px] font-bold text-amber-400 border border-amber-500/40 rounded-lg px-3 py-1.5 cursor-pointer">استعادة آخر طلب</button>' : '');
+            container.innerHTML = '<div class="text-center text-gray-400 py-6 text-xs">سلة المشتريات فارغة</div>' + (hasSnap ? '<button onclick="restoreLastOrder()" class="block mx-auto mb-4 text-[11px] font-bold text-violet-400 border border-violet-500/40 rounded-lg px-3 py-1.5 cursor-pointer">استعادة آخر طلب</button>' : '');
         } else {
             cartLineGroups = buildCartLineGroups();
             container.innerHTML = cartLineGroups.map((g, gi) => {
@@ -667,7 +667,7 @@ function updateCartUI() {
                         <div class="text-[10px] text-sky-400 truncate">${escapeHtml(item.details || '')}</div>
                     </div>
                     <div class="text-left shrink-0">
-                        <div class="text-xs font-black text-amber-400 font-mono">${Number(item.price).toLocaleString()} ج.م</div>
+                        <div class="text-xs font-black text-violet-400 font-mono">${Number(item.price).toLocaleString()} ج.م</div>
                         <button onclick="removeFromCart(${item.cartId})" class="text-[10px] text-red-400 hover:text-red-300 cursor-pointer">حذف</button>
                     </div>
                 </div>`;
@@ -686,7 +686,7 @@ function updateCartUI() {
                         </div>
                     </div>
                     <div class="text-left shrink-0">
-                        <div class="text-xs font-black text-amber-400 font-mono">${lineTotal.toLocaleString()} ج.م</div>
+                        <div class="text-xs font-black text-violet-400 font-mono">${lineTotal.toLocaleString()} ج.م</div>
                         <button onclick="removeCartLine(${gi})" class="text-[10px] text-red-400 hover:text-red-300 cursor-pointer">حذف</button>
                     </div>
                 </div>`;
@@ -801,7 +801,7 @@ function renderCoinsAndStars() {
             ttContainer.innerHTML = `
                 <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
                     <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
-                        <img src="${ttBanner}"${ttAnim ? ` data-anim="${ttAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${ttAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                        <img src="${ttBanner}"${ttAnim ? ` data-anim="${ttAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${ttAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                             <div class="flex justify-between items-start">
                                 <span class="text-xs font-bold text-pink-400 bg-pink-500/20 px-2.5 py-0.5 rounded-full border border-pink-500/40 backdrop-blur-md">عملات تيك توك</span>
@@ -812,7 +812,7 @@ function renderCoinsAndStars() {
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
                                 <label class="text-[11px] font-bold text-gray-300">اختر الباقة:</label>
-                                <span id="tt_price_display" class="text-xs font-extrabold text-amber-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
+                                <span id="tt_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
                             </div>
                             <div class="coin-picker" id="tt_package_select" data-selected="0">
                                 <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tt')" aria-haspopup="listbox"><span id="tt_picker_label">${ttPkgs[0].coins.toLocaleString()} عملة (${defaultFinalPrice.toLocaleString()} ج.م)</span><span class="coin-picker-caret">▾</span></button>
@@ -822,7 +822,7 @@ function renderCoinsAndStars() {
                             </div>
                         </div>
                         <div class="flex gap-2 pt-2 border-t border-slate-800/80">
-                            <button onclick="handleCoinAction('tiktok', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
+                            <button onclick="handleCoinAction('tiktok', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
                             <button onclick="handleCoinAction('tiktok', false)" class="sky-btn font-bold text-xs px-4 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                         </div>
                     </div>
@@ -840,7 +840,7 @@ function renderCoinsAndStars() {
             tgContainer.innerHTML = `
                 <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
                     <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);">
-                        <img src="${tgBanner}"${tgAnim ? ` data-anim="${tgAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${tgAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                        <img src="${tgBanner}"${tgAnim ? ` data-anim="${tgAnim}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${tgAnim ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                             <div class="flex justify-between items-start">
                                 <span class="text-xs font-bold text-sky-400 bg-sky-500/20 px-2.5 py-0.5 rounded-full border border-sky-500/40 backdrop-blur-md">نجوم تليجرام</span>
@@ -851,7 +851,7 @@ function renderCoinsAndStars() {
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
                                 <label class="text-[11px] font-bold text-gray-300">اختر الباقة:</label>
-                                <span id="tg_price_display" class="text-xs font-extrabold text-amber-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
+                                <span id="tg_price_display" class="text-xs font-extrabold text-violet-400 font-mono">${defaultFinalPrice.toLocaleString()} ج.م</span>
                             </div>
                             <div class="coin-picker" id="tg_package_select" data-selected="0">
                                 <button type="button" class="coin-picker-btn" onclick="toggleCoinPicker('tg')" aria-haspopup="listbox"><span id="tg_picker_label">${tgPkgs[0].stars.toLocaleString()} نجمة (${defaultFinalPrice.toLocaleString()} ج.م)</span><span class="coin-picker-caret">▾</span></button>
@@ -861,7 +861,7 @@ function renderCoinsAndStars() {
                             </div>
                         </div>
                         <div class="flex gap-2 pt-2 border-t border-slate-800/80">
-                            <button onclick="handleCoinAction('telegram', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
+                            <button onclick="handleCoinAction('telegram', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
                             <button onclick="handleCoinAction('telegram', false)" class="sky-btn font-bold text-xs px-4 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                         </div>
                     </div>
@@ -954,7 +954,7 @@ function renderGames() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <div class="flex justify-between items-start">
                             <span class="text-[9px] font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-500/40 backdrop-blur-md">
@@ -969,7 +969,7 @@ function renderGames() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="game_pkg_${g.id}">اختر الباقة:</label>
-                            <span id="game_price_${g.id}" class="text-xs font-extrabold text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="game_price_${g.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="game_pkg_${g.id}" onchange="updateCardPriceDisplay('game', '${g.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-emerald-300 font-bold outline-none">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name} — ${calculateAutoPrice(pkg.price)} ج.م</option>`).join('')}
@@ -977,7 +977,7 @@ function renderGames() {
                     </div>
 
                     <div class="flex gap-2 pt-2 border-t border-slate-800">
-                        <button onclick="handleGameAction('${g.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
+                        <button onclick="handleGameAction('${g.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
                         <button onclick="handleGameAction('${g.id}', false)" class="sky-btn font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1011,10 +1011,10 @@ function renderLiveApps() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <div>
-                            <span class="text-[9px] font-bold text-rose-300 bg-rose-500/20 px-2.5 py-0.5 rounded-full border border-rose-500/40 backdrop-blur-md">
+                            <span class="text-[9px] font-bold text-violet-300 bg-violet-500/20 px-2.5 py-0.5 rounded-full border border-violet-500/40 backdrop-blur-md">
                                 ${badgeText}
                             </span>
                         </div>
@@ -1025,14 +1025,14 @@ function renderLiveApps() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="live_pkg_${app.id}">اختر الباقة:</label>
-                            <span id="live_price_${app.id}" class="text-xs font-extrabold text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="live_price_${app.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
-                        <select id="live_pkg_${app.id}" onchange="updateCardPriceDisplay('live', '${app.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-rose-300 font-bold outline-none">
+                        <select id="live_pkg_${app.id}" onchange="updateCardPriceDisplay('live', '${app.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-violet-300 font-bold outline-none">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}">${pkg.name} — ${calculateAutoPrice(pkg.price)} ج.م</option>`).join('')}
                         </select>
                     </div>
                     <div class="flex gap-2 pt-2 border-t border-slate-800">
-                        <button onclick="handleLiveAction('${app.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
+                        <button onclick="handleLiveAction('${app.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشحن الآن ⚡</button>
                         <button onclick="handleLiveAction('${app.id}', false)" class="sky-btn font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1065,9 +1065,9 @@ function renderVccCards() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
-                        <span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full font-bold w-fit">
+                        <span class="text-[9px] bg-violet-500/20 text-violet-300 border border-violet-500/40 px-2.5 py-0.5 rounded-full font-bold w-fit">
                             ${v.badge || 'فيزا دولية'}
                         </span>
                         <h3 class="font-bold text-sm text-white">${v.name}</h3>
@@ -1079,15 +1079,15 @@ function renderVccCards() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="vcc_pkg_${v.id}">اختر باقتك:</label>
-                            <span id="vcc_price_${v.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="vcc_price_${v.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
-                        <select id="vcc_pkg_${v.id}" onchange="updateCardPriceDisplay('vcc', '${v.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-amber-300 font-bold outline-none mb-2">
+                        <select id="vcc_pkg_${v.id}" onchange="updateCardPriceDisplay('vcc', '${v.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-violet-300 font-bold outline-none mb-2">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
                         </select>
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
-                        <button onclick="handleVccAction('${v.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow mr-1">اطلب البطاقة 💳</button>
+                        <button onclick="handleVccAction('${v.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow mr-1">اطلب البطاقة 💳</button>
                         <button onclick="handleVccAction('${v.id}', false)" class="sky-btn font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1190,7 +1190,7 @@ function renderProductivity() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-2.5 flex flex-col justify-between">
                         <span class="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded-full font-bold w-fit">
                             ${p.badge || 'إنتاجية'}
@@ -1204,7 +1204,7 @@ function renderProductivity() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="prod_pkg_${p.id}">الباقة:</label>
-                            <span id="prod_price_${p.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="prod_price_${p.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="prod_pkg_${p.id}" onchange="updateCardPriceDisplay('prod', '${p.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-cyan-300 font-bold outline-none mb-2">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
@@ -1212,7 +1212,7 @@ function renderProductivity() {
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex gap-2">
-                        <button onclick="handleSubscriptionAction('${p.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] py-1.5 rounded-lg cursor-pointer">اشترِ الآن ⚡</button>
+                        <button onclick="handleSubscriptionAction('${p.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-[10px] py-1.5 rounded-lg cursor-pointer">اشترِ الآن ⚡</button>
                         <button onclick="handleSubscriptionAction('${p.id}', false)" class="sky-btn font-bold text-[10px] px-3 py-1.5 rounded-lg cursor-pointer">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1236,7 +1236,7 @@ function renderEntertainment() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-24 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-2.5 flex flex-col justify-between">
                         <span class="text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2 py-0.5 rounded-full font-bold w-fit">
                             ${e.badge || 'ترفيه وبث'}
@@ -1250,7 +1250,7 @@ function renderEntertainment() {
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-[10px] font-bold text-gray-300" for="ent_pkg_${e.id}">الباقة:</label>
-                            <span id="ent_price_${e.id}" class="text-xs font-black text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="ent_price_${e.id}" class="text-xs font-black text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="ent_pkg_${e.id}" onchange="updateCardPriceDisplay('ent', '${e.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 text-[10px] text-purple-300 font-bold outline-none mb-2">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
@@ -1258,7 +1258,7 @@ function renderEntertainment() {
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex gap-2">
-                        <button onclick="handleSubscriptionAction('${e.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] py-1.5 rounded-lg cursor-pointer">اشترِ الآن ⚡</button>
+                        <button onclick="handleSubscriptionAction('${e.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-[10px] py-1.5 rounded-lg cursor-pointer">اشترِ الآن ⚡</button>
                         <button onclick="handleSubscriptionAction('${e.id}', false)" class="sky-btn font-bold text-[10px] px-3 py-1.5 rounded-lg cursor-pointer">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1286,7 +1286,7 @@ function renderAI() {
 
         return `
             <div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">
-                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
+                <div class="h-28 sm:h-32 relative overflow-hidden bg-[#0a1230]" onclick="var i=this.querySelector('img[data-anim]'); if(i) playCardAnim(i);"><img src="${bannerUrl}"${animUrl ? ` data-anim="${animUrl}"` : ''} alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">${animUrl ? '<span class="migo-anim-badge" style="position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)">▶</span>' : ''}
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-3 flex flex-col justify-between">
                         <span class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full font-bold w-fit">
                             ${a.badge || a.tag || 'ذكاء اصطناعي'}
@@ -1300,7 +1300,7 @@ function renderAI() {
                     <div>
                         <div class="flex justify-between items-center mb-1.5">
                             <label class="text-[11px] font-bold text-gray-300" for="ai_pkg_${a.id}">اختر الباقة:</label>
-                            <span id="ai_price_${a.id}" class="text-xs font-extrabold text-amber-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
+                            <span id="ai_price_${a.id}" class="text-xs font-extrabold text-violet-400 font-mono">${defaultPrice.toLocaleString()} ج.م</span>
                         </div>
                         <select id="ai_pkg_${a.id}" onchange="updateCardPriceDisplay('ai', '${a.id}')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-xs text-indigo-300 font-bold outline-none mb-2">
                             ${pkgs.map((pkg, idx) => `<option value="${idx}" data-price="${pkg.price}"${pkg.oos ? ' disabled' : ''}>${pkg.name}${pkg.oos ? ' — نفد المخزون' : ''}</option>`).join('')}
@@ -1308,7 +1308,7 @@ function renderAI() {
                     </div>
 
                     <div class="pt-2 border-t border-slate-800 flex gap-2">
-                        <button onclick="handleAIAction('${a.id}', true)" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشترِ الآن ⚡</button>
+                        <button onclick="handleAIAction('${a.id}', true)" class="flex-1 bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold text-xs py-2 rounded-xl cursor-pointer shadow">اشترِ الآن ⚡</button>
                         <button onclick="handleAIAction('${a.id}', false)" class="sky-btn font-bold text-xs px-3 py-2 rounded-xl cursor-pointer shadow">أضف للسلة 🛒</button>
                     </div>
                 </div>
@@ -1425,7 +1425,7 @@ function selectSMMPlatform(pid) {
                 smmBadge = document.createElement('span');
                 smmBadge.id = 'smmAnimBadge';
                 smmBadge.className = 'migo-anim-badge';
-                smmBadge.setAttribute('style', 'position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(11,13,17,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)');
+                smmBadge.setAttribute('style', 'position:absolute;inset-inline-end:8px;bottom:8px;z-index:30;width:30px;height:30px;border-radius:9999px;background:rgba(5, 10, 31,.72);border:1px solid #7c3aed;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;pointer-events:none;backdrop-filter:blur(4px)');
                 smmBadge.textContent = '▶';
                 holder.appendChild(smmBadge);
             }
@@ -1485,7 +1485,7 @@ function onSMMServiceChange() {
     if (limits) limits.innerText = `الحدود: ${srv.min.toLocaleString()} - ${srv.max.toLocaleString()}`;
     if (meta) {
         meta.innerHTML = `
-            <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-lg font-mono font-bold">لكل 1,000: ${adjustedSmmPrice} ج.م</span>
+            <span class="bg-violet-500/15 text-violet-400 border border-violet-500/30 px-2.5 py-0.5 rounded-lg font-mono font-bold">لكل 1,000: ${adjustedSmmPrice} ج.م</span>
             <span class="text-gray-400 text-[10px]">${srv.speed || 'بدء فوري وتلقائي ⚡'}</span>
         `;
     }
@@ -1641,7 +1641,7 @@ function openPlayerIdModal(targetName, pkgLabel, price, isExpress = false, iconK
     const btn = document.getElementById('modalSubmitBtn');
     if (btn) {
         if (isExpress) {
-            btn.className = "w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl text-xs sm:text-sm cursor-pointer shadow";
+            btn.className = "w-full bg-violet-500 hover:bg-violet-400 text-slate-950 font-extrabold py-3 rounded-xl text-xs sm:text-sm cursor-pointer shadow";
             btn.innerHTML = `متابعة الدفع الفوري ⚡ (${price.toLocaleString()} ج.م)`;
         } else {
             btn.className = "w-full sky-btn font-extrabold py-3 rounded-xl text-xs sm:text-sm cursor-pointer shadow";
@@ -1738,7 +1738,7 @@ async function verifyPlayerAccount() {
     } catch (err) {
         if (!stillCurrent()) return;
         if (statusBox) {
-            statusBox.className = "p-2.5 rounded-xl text-xs font-bold text-center border bg-amber-500/20 border-amber-500/50 text-amber-300";
+            statusBox.className = "p-2.5 rounded-xl text-xs font-bold text-center border bg-violet-500/20 border-violet-500/50 text-violet-300";
             statusBox.innerText = "⚠️ تعذر الفحص اللحظي، يمكنك كتابة اسم حسابك يدوياً وإتمام طلبك مباشرة.";
         }
     } finally {
@@ -2005,7 +2005,7 @@ function handleLiveSearch(query) {
             <div class="p-2 hover:bg-slate-800 rounded-xl flex items-center justify-between text-xs transition border-b border-slate-700/50 last:border-0">
                 <div class="text-right">
                     <span class="font-bold text-white block">${res.name}</span>
-                    <span class="text-amber-400 font-mono font-bold">${Number(res.price).toLocaleString()} ج.م</span>
+                    <span class="text-violet-400 font-mono font-bold">${Number(res.price).toLocaleString()} ج.م</span>
                 </div>
                 <button onclick="onGlobalSearchClick('${encodeURIComponent(JSON.stringify(res))}')" class="sky-btn text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer">طلب ⚡</button>
             </div>
@@ -2064,12 +2064,12 @@ function renderReviews() {
             <div>
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="font-bold text-xs text-white">${__escHtml(r.name)}</span>
-                    <span class="text-amber-400 text-[10px]">${stars}</span>
+                    <span class="text-violet-400 text-[10px]">${stars}</span>
                 </div>
                 <p class="text-[11px] text-gray-300 mb-2">"${__escHtml(r.text)}"</p>
             </div>
             <div class="pt-1.5 border-t border-slate-700 flex items-center justify-between text-[9px] text-gray-400">
-                <span class="text-amber-400">${__escHtml(r.service || '')}</span>
+                <span class="text-violet-400">${__escHtml(r.service || '')}</span>
                 <span>${when}</span>
             </div>
             <div class="text-[9px] text-emerald-400 mt-1">✓ عملية شراء موثقة برقم الطلب</div>
@@ -2337,7 +2337,7 @@ function renderWalletHistory(data) {
     (data.topups || []).forEach(function (t) {
         html += '<div class="flex justify-between items-center bg-[#0a1230] border border-white/10 rounded-lg px-2.5 py-1.5">'
             + '<span>طلب شحن — ' + (stAr[t.status] || t.status) + '</span>'
-            + '<span class="font-mono-code text-amber-300">' + __walletFmt(t.amount_egp) + '</span></div>';
+            + '<span class="font-mono-code text-violet-300">' + __walletFmt(t.amount_egp) + '</span></div>';
     });
     (data.transactions || []).forEach(function (t) {
         const amt = Number(t.amount_egp || 0);
