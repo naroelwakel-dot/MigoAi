@@ -288,7 +288,10 @@ if (typeof subscriptionsData !== 'undefined' && Array.isArray(subscriptionsData)
     var p0 = calculateAutoPrice(pkgs[0].price);
     var banner = a.banner || (CDN + 'slide-ai.svg');
     var opts = pkgs.map(function (pkg, i) {
-      return '<option value="' + i + '" data-price="' + pkg.price + '"' + (pkg.oos ? ' disabled' : '') + '>' + pkg.name + '</option>';
+      var lbl = String(pkg.name || '').split(' — ').filter(function (seg) { return !/ج\.م|جنيه/.test(seg); }).join(' — ')
+        .replace(/\bTokens\b/gi, 'توكن').replace(/CapCut PRO (\d+) CREDITS/i, 'كاب كات برو $1 كريدت');
+      lbl = pkg.oos ? lbl + ' — غير متاح' : lbl + ' — ' + calculateAutoPrice(pkg.price).toLocaleString('en-US') + ' جنيه';
+      return '<option value="' + i + '" data-price="' + pkg.price + '"' + (pkg.oos ? ' disabled' : '') + '>' + lbl + '</option>';
     }).join('');
     return '<div class="sky-card border rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg">' +
       '<div class="h-28 sm:h-32 relative bg-cover bg-center" style="background-image: url(\'' + banner + '\');" ' + (a.bannerAnim ? 'data-anim="' + a.bannerAnim + '" onclick="playBgAnim(this)"' : '') + '>' + (a.bannerAnim ? ANIM_BADGE : '') +
