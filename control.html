@@ -1099,6 +1099,28 @@
   </section>
 </main>
 
+<main id="assistantMain" class="hidden">
+  <button class="btn secondary back view-back-btn" type="button" data-back-from="assistant">رجوع</button>
+  <div class="msg" id="astMsg"></div>
+
+  <section class="card">
+    <h2>عملاء المساعد</h2>
+    <div class="sub" style="color:var(--muted); font-size:12px;">كل عميل اتكلم مع بوت مساعد ميجو الذكي: رصيده وصاحب جلسته وآخر نشاطه. اضغط على عميل عشان تفتح ملفه كامل — رسائله وملفاته. الشاشة دي قراءة بس، مفيش حاجة بتتبعت لحد.</div>
+    <div id="astSummary" style="margin-top:8px;"></div>
+  </section>
+
+  <section class="card" id="astListCard">
+    <div id="astBody"></div>
+    <button class="btn secondary" id="astReloadBtn" type="button" style="margin-top:12px;">تحديث</button>
+    <div class="updated" id="astUpdated"></div>
+  </section>
+
+  <section class="card hidden" id="astDetailCard">
+    <button class="btn secondary" id="astBackBtn" type="button">رجوع لقائمة العملاء</button>
+    <div id="astDetail" style="margin-top:10px;"></div>
+  </section>
+</main>
+
 <main id="reviewsMain" class="hidden">
   <button class="btn secondary back view-back-btn" type="button" data-back-from="reviews">رجوع</button>
   <div class="msg" id="revMsg"></div>
@@ -1738,7 +1760,7 @@ $("homeChatsBtn").addEventListener("click", function(){
 // شغالين، و«المزيد» فيها أسعار الموقع (م٣) والكتالوج والموردون
 // (م٣-ب) والأحداث والمكونات (م٤).
 var navNames = { more: "المزيد" };
-var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", whatsapp: "واتساب", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", reviews: "التقييمات", adminUsers: "حسابات الموقع", browsers: "المتصفحات" };
+var viewTitles = { home: "مهامي", customers: "العملاء", orders: "الطلبات", chats: "المحادثات", prices: "أسعار الموقع", catalog: "الكتالوج", suppliers: "الموردون", gemini: "بوت جيميني", whatsapp: "واتساب", page: "رسايل الصفحة", payments: "الدفع", servers: "السيرفرات", fleet: "المتابعات", connect: "البريد والملفات", partners: "توريد الشركاء", events: "الأحداث", settings: "إعدادات البوت", channel: "قناة التليجرام", coupons: "الكوبونات", merchants: "التجار", site: "الموقع", visitors: "زوار البوت", preview: "شوف كما يراه العميل", health: "صحة النظام", guards: "الحراس", assistant: "عملاء المساعد", reviews: "التقييمات", adminUsers: "حسابات الموقع", browsers: "المتصفحات" };
 var viewBackTo = {};
 var viewNavBack = false;
 function showView(name){
@@ -1773,13 +1795,14 @@ function showView(name){
   $("previewMain").classList.toggle("hidden", name !== "preview");
   $("healthMain").classList.toggle("hidden", name !== "health");
   $("guardsMain").classList.toggle("hidden", name !== "guards");
+  $("assistantMain").classList.toggle("hidden", name !== "assistant");
   $("reviewsMain").classList.toggle("hidden", name !== "reviews");
   $("adminUsersMain").classList.toggle("hidden", name !== "adminUsers");
   $("pageTitle").textContent = viewTitles[name] || "";
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     var nav = b.getAttribute("data-nav");
     // أسعار الموقع والكتالوج والموردون والإعدادات والقناة والكوبونات والتجار بيتفتحوا من «المزيد» فزرها هو اللي بيتلوّن وهم مفتوحين.
-    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "whatsapp" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors" || name === "browsers") && nav === "more"));
+    b.classList.toggle("active", nav === name || ((name === "prices" || name === "catalog" || name === "suppliers" || name === "gemini" || name === "whatsapp" || name === "page" || name === "payments" || name === "servers" || name === "fleet" || name === "connect" || name === "partners" || name === "settings" || name === "channel" || name === "coupons" || name === "merchants" || name === "site" || name === "preview" || name === "health" || name === "guards" || name === "assistant" || name === "reviews" || name === "adminUsers" || name === "events" || name === "visitors" || name === "browsers") && nav === "more"));
   });
   if (name !== "chats" && typeof stopChatPolling === "function") stopChatPolling();
   window.scrollTo({ top: 0 });
@@ -1862,6 +1885,11 @@ function refreshVisibleView(){
     if (typeof loadGuards !== "function") return;
     viewRefreshedAt[name] = now;
     loadGuards();
+  } else if (name === "assistant") {
+    if (typeof astState === "undefined" || !astState.loaded) return;
+    if (typeof loadAssistantCustomers !== "function") return;
+    viewRefreshedAt[name] = now;
+    loadAssistantCustomers();
   } else if (name === "customers") {
     if (typeof moneyState === "undefined" || !moneyState.loaded) return;
     if (typeof loadMoneySettings !== "function") return;
@@ -2023,7 +2051,7 @@ $("sheetBody").addEventListener("click", function(ev){
     channel: ensureChannelLoaded, site: ensureSiteLoaded,
     reviews: ensureReviewsLoaded, adminUsers: ensureAdminUsersLoaded,
     preview: ensurePreviewLoaded, visitors: ensureVisitorsLoaded,
-    health: ensureHealthLoaded, guards: ensureGuardsLoaded,
+    health: ensureHealthLoaded, guards: ensureGuardsLoaded, assistant: ensureAssistantLoaded,
     settings: function(){ ensureSettingsLoaded(); if (typeof loadAdmins === "function") loadAdmins(); }
   };
   if (ensureMap[view]) ensureMap[view]();
@@ -2087,6 +2115,7 @@ function errText(e, ctx){
   if (code === "already_reversed") return "الحركة دي اتراجع عنها قبل كده.";
   if (code === "customer_not_found" && ctx === "merchants") return "الرقم ده مش عميل عند البوت — مفيش له محفظة ولا محادثة ولا طلبات. راجع رقم الآيدي وحاول تاني.";
   if (code === "customer_not_found") return "العميل مش موجود.";
+  if (code === "assistant_unavailable") return "بيانات عملاء المساعد غير متاحة دلوقتي — خدمة المساعد مش بترد. حدّث بعد شوية.";
   if (code === "merchant_suspended") return "التاجر ده موقوف حاليًا — فعّله الأول من تفاصيل التاجر وبعدين افتح له المفتاح.";
   if (code === "bad_ref" && ctx === "merchants") return "رقم الآيدي لازم يكون أرقام بس — ده رقم الشات بتاع العميل على تليجرام.";
   if (code === "review_not_found") return "التقييم ده مش موجود — يمكن اتمسح. حدّث القائمة.";
@@ -2317,7 +2346,7 @@ var MORE_GROUPS = [
     ["coupons", "الكوبونات"], ["merchants", "التجار"] ] },
   { title: "العملاء والقنوات", screens: [
     ["whatsapp", "واتساب"], ["page", "رسايل الصفحة"], ["channel", "القناة"], ["events", "الأحداث"],
-    ["reviews", "التقييمات"], ["adminUsers", "حسابات الموقع"],
+    ["reviews", "التقييمات"], ["assistant", "عملاء المساعد"], ["adminUsers", "حسابات الموقع"],
     ["preview", "شوف كما يراه العميل"], ["visitors", "الزوار"] ] },
   { title: "الفلوس", screens: [
     ["payments", "الدفع"] ] },
@@ -2674,7 +2703,7 @@ function notifBadgeOf(readOk, count){
    بيسجّل وجهة جديدة — فمفيش لفة رجوع-لقدام. */
 var SUB_VIEWS = {
   prices: 1, catalog: 1, suppliers: 1, partners: 1, events: 1, settings: 1,
-  channel: 1, visitors: 1, preview: 1, health: 1, guards: 1,
+  channel: 1, visitors: 1, preview: 1, health: 1, guards: 1, assistant: 1,
   reviews: 1, adminUsers: 1, coupons: 1, merchants: 1, site: 1,
   gemini: 1, whatsapp: 1, page: 1, payments: 1, servers: 1, connect: 1, fleet: 1, browsers: 1
 };
@@ -12835,6 +12864,134 @@ $("grdWakeBtn").addEventListener("click", function(){
     if (e && e.noKey) showGuardsMsg("err", "لازم تكتب مفتاح الأدمن الأول.", true);
     else if (!(e && e.status === 401)) showGuardsMsg("err", esc(errText(e, "guards")));
   }).then(function(){ btn.disabled = false; });
+});
+
+
+// ---------------- عملاء المساعد ----------------
+/*PURE-ASSISTANT-BEGIN*/
+// منطق شاشة عملاء المساعد النقي — الاختبارات
+// (control/assistant_panel.test.ts) بتقراه من هنا حرفيًا.
+// صاحب الجلسة بيترجم لاسم مفهوم، والرصيد بيظهر زي ما هو
+// من غير تقريب يخفي كسور، والوقت من طابع الخادم بس.
+function astOwnerWord(owner){
+  if (owner === "jonathan") return "جوناثان";
+  if (owner === "karim") return "كريم";
+  return owner ? String(owner) : "لسه مفيش صاحب جلسة";
+}
+function astCreditText(credit){
+  var n = Number(credit);
+  if (!isFinite(n)) return "الرصيد: مش معروف";
+  return "الرصيد: " + n.toFixed(4).replace(/0+$/, "").replace(/\.$/, ".0") + " كريدت";
+}
+function astWhenText(epochSec){
+  if (!epochSec) return "مش معروف";
+  return new Date(epochSec * 1000).toLocaleString("en-GB");
+}
+function astRoleWord(role){
+  return role === "assistant" ? "المساعد" : "العميل";
+}
+function astSummaryOf(payload){
+  var list = (payload && payload.customers) || [];
+  var msgs = 0, files = 0;
+  list.forEach(function(c){ msgs += Number(c.messages) || 0; files += Number(c.files) || 0; });
+  return { customers: list.length, messages: msgs, files: files };
+}
+/*PURE-ASSISTANT-END*/
+
+var astState = { data: null, loaded: false, failed: false, openUid: null };
+
+function showAstMsg(kind, html, withKeyBtn){
+  var box = $("astMsg");
+  box.className = "msg " + kind;
+  box.innerHTML = html + (withKeyBtn
+    ? '<button class="btn" id="astKeyBtn" type="button">كتابة المفتاح</button>' : "");
+  if (withKeyBtn) $("astKeyBtn").addEventListener("click", askKey);
+}
+function hideAstMsg(){ $("astMsg").className = "msg"; $("astMsg").innerHTML = ""; }
+
+function astCustomerRowHtml(c){
+  var last = c.last_message;
+  var lastText = last ? (astRoleWord(last.role) + ": " + String(last.text || "").slice(0, 90)) : "مفيش رسائل مسجلة";
+  return '<div class="comp-row"><span class="name">' +
+    '<button class="btn secondary small" type="button" data-ast-uid="' + esc(c.uid) + '">عميل ' + esc(c.uid) + "</button>" +
+    '<br><span style="color:var(--muted); font-size:12px; font-weight:400;">' + esc(lastText) + "</span></span>" +
+    '<span class="meta"><b>' + esc(astCreditText(c.credit)) + "</b><br>" +
+    "صاحب الجلسة: " + esc(astOwnerWord(c.owner)) + "<br>" +
+    "رسائل: " + esc(c.messages) + " · ملفات: " + esc(c.files) + "<br>" +
+    "آخر ظهور: " + esc(astWhenText(c.last_seen)) + "</span></div>";
+}
+function renderAssistantCustomers(){
+  var box = $("astBody");
+  if (astState.failed || !astState.data){
+    box.innerHTML = '<div class="empty">بيانات عملاء المساعد غير متاحة الآن — خدمة المساعد مش بترد. اضغط تحديث بعد شوية.</div>';
+    $("astSummary").innerHTML = "";
+    return;
+  }
+  var counts = astSummaryOf(astState.data);
+  $("astSummary").innerHTML = '<span style="color:var(--muted); font-size:12px;">عملاء: <b>' +
+    counts.customers + "</b> · رسائل مسجلة: <b>" + counts.messages +
+    "</b> · ملفات: <b>" + counts.files + "</b></span>";
+  var list = astState.data.customers || [];
+  box.innerHTML = list.length ? list.map(astCustomerRowHtml).join("")
+    : '<div class="empty">لسه مفيش عملاء اتكلموا مع المساعد.</div>';
+  box.querySelectorAll("[data-ast-uid]").forEach(function(b){
+    b.addEventListener("click", function(){ openAssistantCustomer(b.getAttribute("data-ast-uid")); });
+  });
+  $("astUpdated").textContent = "آخر تحديث: دلوقتي";
+}
+function loadAssistantCustomers(){
+  hideAstMsg();
+  api("/control/assistant-customers").then(function(d){
+    astState.data = d;
+    astState.failed = false;
+    astState.loaded = true;
+    renderAssistantCustomers();
+  }).catch(function(e){
+    astState.data = null;
+    astState.failed = true;
+    astState.loaded = true;
+    renderAssistantCustomers();
+    if (e && e.noKey) showAstMsg("err", "لازم تكتب مفتاح الأدمن الأول.", true);
+    else if (!(e && e.status === 401)) showAstMsg("err", esc(errText(e, "assistant")));
+  });
+}
+function ensureAssistantLoaded(){ if (!astState.loaded) loadAssistantCustomers(); }
+function openAssistantCustomer(uid){
+  hideAstMsg();
+  api("/control/assistant-customer?uid=" + encodeURIComponent(uid)).then(function(d){
+    astState.openUid = uid;
+    var c = d.customer || {};
+    var html = "<h3 style=\"margin:0 0 6px;\">عميل " + esc(c.uid) + "</h3>" +
+      '<div style="color:var(--muted); font-size:12px;">' +
+      esc(astCreditText(c.credit)) + " · صاحب الجلسة: " + esc(astOwnerWord(c.owner)) + "<br>" +
+      "أول ظهور: " + esc(astWhenText(c.first_seen)) + " · آخر ظهور: " + esc(astWhenText(c.last_seen)) + "</div>";
+    var files = d.files || [];
+    html += "<h4 style=\"margin:14px 0 6px;\">الملفات (" + files.length + ")</h4>" +
+      (files.length ? files.map(function(f){
+        return '<div class="comp-row"><span class="name" style="font-weight:400; font-size:12px;">' + esc(f.file_ref) +
+          '</span><span class="meta">' + esc(astWhenText(f.ts)) + "</span></div>";
+      }).join("") : '<div class="empty">مفيش ملفات من العميل ده.</div>');
+    var msgs = d.messages || [];
+    html += "<h4 style=\"margin:14px 0 6px;\">الرسائل (" + msgs.length + ")</h4>" +
+      (msgs.length ? msgs.map(function(m){
+        return '<div class="comp-row"><span class="name" style="font-weight:400; font-size:13px;"><b>' +
+          esc(astRoleWord(m.role)) + ":</b> " + esc(m.text) +
+          '</span><span class="meta">' + esc(astWhenText(m.ts)) + "</span></div>";
+      }).join("") : '<div class="empty">مفيش رسائل مسجلة للعميل ده.</div>');
+    $("astDetail").innerHTML = html;
+    $("astListCard").classList.add("hidden");
+    $("astDetailCard").classList.remove("hidden");
+    window.scrollTo({ top: 0 });
+  }).catch(function(e){
+    if (e && e.noKey) showAstMsg("err", "لازم تكتب مفتاح الأدمن الأول.", true);
+    else if (!(e && e.status === 401)) showAstMsg("err", esc(errText(e, "assistant")));
+  });
+}
+$("astReloadBtn").addEventListener("click", loadAssistantCustomers);
+$("astBackBtn").addEventListener("click", function(){
+  astState.openUid = null;
+  $("astDetailCard").classList.add("hidden");
+  $("astListCard").classList.remove("hidden");
 });
 
 // ---------------- التقييمات ----------------

@@ -179,6 +179,11 @@ import {
   handleControlAdminsRequest,
   PostgrestAdminsClient,
 } from "./control/admins.ts";
+import {
+  type ControlAssistantDeps,
+  handleControlAssistantRequest,
+  LocalAssistantClient,
+} from "./control/assistant.ts";
 import { bridgeBaseUrl } from "./sheerid/config.ts";
 import {
   isSessionShaped,
@@ -1092,6 +1097,23 @@ function getControlAdminsDeps(): ControlAdminsDeps {
     logError,
   };
   return _controlAdminsDeps;
+}
+
+// ---------------------------------------------------------------------------
+// لوحة التحكم: شاشة «عملاء المساعد» (2026-12-26) — قراءة بس
+// لعملاء بوت المساعد الذكي من خدمته المحلية على نفس الخادم،
+// ومفتاح الجندي بيُقرأ خادميًا من ملفه ومبيوصلش للمتصفح.
+// ---------------------------------------------------------------------------
+let _controlAssistantDeps: ControlAssistantDeps | null = null;
+function getControlAssistantDeps(): ControlAssistantDeps {
+  if (_controlAssistantDeps) return _controlAssistantDeps;
+  _controlAssistantDeps = {
+    client: new LocalAssistantClient(),
+    isAdmin,
+    corsOf: (r: Request) => corsHeaders(r),
+    logError,
+  };
+  return _controlAssistantDeps;
 }
 
 // ---------------------------------------------------------------------------
@@ -2895,6 +2917,11 @@ Deno.serve(async (req: Request) => {
         getControlAdminsDeps(),
       );
       if (adminsRes) return adminsRes;
+      const assistantRes = await handleControlAssistantRequest(
+        req,
+        getControlAssistantDeps(),
+      );
+      if (assistantRes) return assistantRes;
     } catch (e) {
       logError("control.customers.route", "unhandled customers route error", e);
     }
