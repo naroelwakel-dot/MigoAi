@@ -169,10 +169,10 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "بث ترفيهي عربي 📺",
     banner: "images/subs/shahid_vip.webp", bannerAnim: "images/subs/shahid_vip-anim.webp",
-    description: "اشتراك شاهد VIP لمتابعة المسلسلات والأعمال العربية الحصرية بدون إعلانات حسب الخطة. اختر المدة المناسبة، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "اشتراك شاهد VIP لمدة 7 أشهر: مسلسلات وأعمال عربية حصرية من MBC بدون إعلانات حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة تبدأ من يوم التفعيل.",
     packages: [
-      { id: "shahid_7m", name: "Shahid VIP 7M — 144 ج.م", duration: "7 أشهر", price: 144 },
-      { id: "shahid_1m", name: "شهر واحد — 205 ج.م", duration: "شهر واحد", price: 205 }
+      { id: "shahid_7m", name: "7 أشهر — 248 ج.م", duration: "7 أشهر", price: 248 },
+      { id: "shahid_1m", name: "شهر واحد — غير متاح حاليًا", duration: "شهر واحد", price: 205, oos: true }
     ]
   },
   {
@@ -195,9 +195,10 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "أفلام ومسلسلات 🍿",
     banner: "images/subs/prime_video.webp", bannerAnim: "images/subs/prime_video-anim.webp",
-    description: "اشتراك Amazon Prime Video لمدة 6 أشهر: أفلام ومسلسلات بجودة عالية حسب المحتوى المتاح في منطقتك. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "اشتراك Amazon Prime Video: أفلام ومسلسلات بجودة عالية حسب المحتوى المتاح في منطقتك. اختر شهر واحد أو 6 أشهر، والتسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة تبدأ من يوم التفعيل.",
     packages: [
-      { id: "prime_6m", name: "Prime Video 6M — 251 ج.م", duration: "6 أشهر", price: 251 }
+      { id: "prime_1m", name: "شهر واحد — 66 ج.م", duration: "شهر واحد", price: 66 },
+      { id: "prime_6m", name: "6 أشهر — 251 ج.م", duration: "6 أشهر", price: 251 }
     ]
   },
   {
@@ -207,7 +208,7 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "صوت مكاني فائق 🎧",
     banner: "images/subs/apple_music.webp", bannerAnim: "images/subs/apple_music-anim.webp",
-    description: "اشتراك Apple Music لمدة 5 أشهر: ملايين الأغاني بدون إعلانات وبجودة صوت عالية وSpatial Audio للأجهزة الداعمة. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "اشتراك Apple Music لمدة 5 أشهر: ملايين الأغاني بدون إعلانات وبجودة صوت عالية وSpatial Audio للأجهزة الداعمة. التسليم رابط تفعيل بعد تأكيد الدفع، والمدة 5 أشهر تبدأ من يوم التفعيل.",
     packages: [
       { id: "apple_music_5m", name: "5 أشهر — 161 ج.م", duration: "5 أشهر", price: 161 }
     ]
@@ -219,11 +220,11 @@ const subscriptionsData = [
     category: "entertainment",
     badge: "موسيقى بدون قيود 🎵",
     banner: "images/subs/spotify_premium.webp", bannerAnim: "images/subs/spotify_premium-anim.webp",
-    description: "اشتراك Spotify Premium: استماع بدون إعلانات وتحميل للاستماع بدون إنترنت وتخطي غير محدود. اختر باقة الرابط أو الحساب، والتسليم بعد تأكيد الدفع.",
+    description: "اشتراك Spotify Premium لمدة 3 أشهر برابط تفعيل: استماع بدون إعلانات وتحميل للاستماع بدون إنترنت وتخطي غير محدود. التسليم رابط التفعيل بعد تأكيد الدفع، والمدة 3 أشهر تبدأ من يوم التفعيل.",
     packages: [
-      { id: "spotify_1m", name: "Spotify premium 1M — 94 ج.م", duration: "شهر واحد", price: 94 },
-      { id: "spotify_3m_link", name: "3 أشهر (رابط) — 83 ج.م", duration: "3 أشهر (رابط)", price: 83 },
-      { id: "spotify_1m_acc", name: "شهر واحد (حساب) — 125 ج.م", duration: "شهر واحد (حساب)", price: 125 }
+      { id: "spotify_1m", name: "شهر واحد — غير متاح حاليًا", duration: "شهر واحد", price: 94, oos: true },
+      { id: "spotify_3m_link", name: "3 أشهر (رابط تفعيل) — 83 ج.م", duration: "3 أشهر (رابط تفعيل)", price: 83 },
+      { id: "spotify_1m_acc", name: "شهر واحد (حساب) — غير متاح حاليًا", duration: "شهر واحد (حساب)", price: 125, oos: true }
     ]
   },
   {
@@ -231,11 +232,25 @@ const subscriptionsData = [
     name: "Netflix Premium",
     provider: "Netflix الرسمي",
     category: "entertainment",
-    badge: "حساب Admin بضمان 🎬",
+    badge: "أفلام ومسلسلات 4K 🎬",
     banner: "images/subs/netflix_premium.webp", bannerAnim: "images/subs/netflix_premium-anim.webp",
-    description: "حساب Netflix Premium كامل بدقة Ultra HD 4K حسب دعم جهازك وسرعة اتصالك. التسليم بيانات الحساب بعد تأكيد الدفع.",
+    description: "اشتراك Netflix Premium بدقة Ultra HD 4K حسب دعم جهازك وسرعة اتصالك. باقة الرابط: رابط تفعيل لمدة شهر واحد. باقة الحساب الكامل: بيانات حساب جاهز تُسلَّم بعد تأكيد الدفع. اختر الباقة المناسبة قبل الطلب.",
     packages: [
+      { id: "netflix_1m_link", name: "شهر واحد (رابط تفعيل) — 125 ج.م", duration: "شهر واحد (رابط تفعيل)", price: 125 },
       { id: "netflix_full", name: "حساب كامل — 310 ج.م", duration: "حساب كامل", price: 310 }
+    ]
+  },
+
+  {
+    id: "crunchyroll_premium",
+    name: "Crunchyroll Premium",
+    provider: "Crunchyroll الرسمي",
+    category: "entertainment",
+    badge: "أنمي بدون إعلانات 🍥",
+    banner: "images/subs/crunchyroll_premium.svg", bannerAnim: "images/subs/crunchyroll_premium-anim.svg",
+    description: "اشتراك Crunchyroll Premium لمدة شهر واحد برابط تفعيل: مكتبة أنمي ضخمة بدون إعلانات وحلقات جديدة بعد عرضها في اليابان حسب الخطة. التسليم رابط التفعيل بعد تأكيد الدفع، والمدة شهر واحد تبدأ من يوم التفعيل.",
+    packages: [
+      { id: "crunchyroll_1m_link", name: "شهر واحد (رابط تفعيل) — 55 ج.م", duration: "شهر واحد (رابط تفعيل)", price: 55 }
     ]
   },
 
