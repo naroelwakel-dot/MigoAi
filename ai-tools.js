@@ -180,9 +180,9 @@ const aiProducts = [
         banner: 'images/ai/capcut_pro.webp', bannerAnim: 'images/ai/capcut_pro-anim.webp',
         desc: 'اشتراك CapCut Pro للمونتاج الاحترافي وأدوات الذكاء الاصطناعي زي إزالة الخلفية والقوالب المدفوعة. اختر المدة أو باقة الكريديت المناسبة، والتسليم تفعيل على حسابك بعد تأكيد الدفع.',
         packages: [
-            { id: 'capcut_7d', name: '7 أيام — 62 ج.م', duration: '7 أيام', price: 62 },
+            { id: 'capcut_7d', name: '7 أيام — غير متاح حاليًا', duration: '7 أيام', price: 62, oos: true },
             { id: 'capcut_1m', name: 'شهر واحد — 187 ج.م', duration: 'شهر واحد', price: 187 },
-            { id: 'capcut_credits', name: 'CapCut PRO 1600 CREDITS — 249 ج.م', duration: 'رصيد رويال', price: 249 }
+            { id: 'capcut_credits', name: 'CapCut PRO 1600 CREDITS — غير متاح حاليًا', duration: 'رصيد رويال', price: 249, oos: true }
         ]
     },
     {

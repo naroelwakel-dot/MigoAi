@@ -29,9 +29,10 @@ const subscriptionsData = [
     category: "design",
     badge: "تفعيل رسمي مباشر ✒️",
     banner: "images/subs/adobe_express.webp", bannerAnim: "images/subs/adobe_express-anim.webp",
-    description: "اشتراك Adobe Express لمدة 12 شهر برابط تفعيل رسمي: تصاميم سوشيال ميديا وفيديوهات قصيرة وقوالب جاهزة. التسليم رابط التفعيل بعد تأكيد الدفع.",
+    description: "اشتراك Adobe Express برابط تفعيل رسمي: تصاميم سوشيال ميديا وفيديوهات قصيرة وقوالب جاهزة. اختر 6 أشهر أو 12 شهر، والتسليم رابط التفعيل بعد تأكيد الدفع، والمدة تبدأ من يوم التفعيل.",
     packages: [
-      { id: "adobe_exp_12m", name: "12 شهر (Adobe Express 12M) — 107 ج.م", duration: "12 شهر", price: 107 }
+      { id: "adobe_exp_6m", name: "6 أشهر — 66 ج.م", duration: "6 أشهر", price: 66 },
+      { id: "adobe_exp_12m", name: "12 شهر — 132 ج.م", duration: "12 شهر", price: 132 }
     ]
   },
   {
@@ -41,9 +42,9 @@ const subscriptionsData = [
     category: "design",
     badge: "تصميم واجهات UI/UX 📐",
     banner: "images/subs/figma_pro.webp", bannerAnim: "images/subs/figma_pro-anim.webp",
-    description: "خطة Figma Pro Edu لمدة سنتين لتصميم واجهات المواقع والتطبيقات والعمل الجماعي على الملفات. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف. خطة Figma Pro Edu التعليمية لمدة سنتين لتصميم واجهات المواقع والتطبيقات، ودي خطة طلاب بتحتاج أهلية تعليمية عند التفعيل.",
     packages: [
-      { id: "figma_2y", name: "Figma Pro Edu 2yrs — 330 ج.م", duration: "سنتان", price: 330 }
+      { id: "figma_2y", name: "سنتان — غير متاح حاليًا", duration: "سنتان", price: 330, oos: true }
     ]
   },
   {
@@ -53,14 +54,14 @@ const subscriptionsData = [
     category: "design",
     badge: "الأكثر مبيعاً 🖌️",
     banner: "images/subs/canva_pro.webp", bannerAnim: "images/subs/canva_pro-anim.webp",
-    description: "اشتراك Canva Pro لفتح القوالب والعناصر المدفوعة وأدوات التصميم الاحترافية. اختر المدة وطريقة التفعيل المناسبة من الباقات، والتسليم بعد تأكيد الدفع.",
+    description: "اشتراك Canva Pro لفتح القوالب والعناصر المدفوعة وأدوات التصميم الاحترافية. الباقة المتاحة حاليًا هي سنتان FW: تفعيل على حسابك الشخصي بضمان كامل لمدة سنتين. باقات فريق Edu والـ Admin والدعوة السنوية غير متاحة حاليًا، وEdu دي خطط تعليمية بصلاحيات فريق، وAdmin حساب بصلاحية إدارة فريق ودعوات.",
     packages: [
-      { id: "canva_2yrs", name: "سنتان (انضمام فريق Edu) — 56 ج.م", duration: "سنتان", price: 56 },
+      { id: "canva_2yrs", name: "سنتان (انضمام فريق Edu) — غير متاح حاليًا", duration: "سنتان", price: 56, oos: true },
       { id: "canva_2y_fw", name: "سنتان (تفعيل بضمان كامل FW) — 119 ج.م", duration: "سنتان (FW)", price: 119 },
-      { id: "canva_1m_pers", name: "شهر واحد (حساب شخصي خاص) — 119 ج.م", duration: "شهر شخصي", price: 119 },
-      { id: "canva_admin", name: "حساب Canva Admin — 313 ج.م", duration: "حساب Admin", price: 313 },
-      { id: "canva_pro_inv_1y", name: "سنة كاملة (دعوة رسمية Invitation) — 439 ج.م", duration: "سنة (Invitation Full)", price: 439 },
-      { id: "canva_edu_admin_500", name: "حساب Edu Admin (500 دعوة) — 313 ج.م", duration: "Edu Admin (500 دعوة)", price: 313 }
+      { id: "canva_1m_pers", name: "شهر واحد (حساب شخصي خاص) — غير متاح حاليًا", duration: "شهر شخصي", price: 119, oos: true },
+      { id: "canva_admin", name: "حساب Canva Admin — غير متاح حاليًا", duration: "حساب Admin", price: 313, oos: true },
+      { id: "canva_pro_inv_1y", name: "سنة كاملة (دعوة رسمية Invitation) — غير متاح حاليًا", duration: "سنة (Invitation Full)", price: 439, oos: true },
+      { id: "canva_edu_admin_500", name: "حساب Edu Admin (500 دعوة) — غير متاح حاليًا", duration: "Edu Admin (500 دعوة)", price: 313, oos: true }
     ]
   },
   {
@@ -70,10 +71,11 @@ const subscriptionsData = [
     category: "productivity",
     badge: "إدارة المشاريع 📖",
     banner: "images/subs/notion_plus.webp", bannerAnim: "images/subs/notion_plus-anim.webp",
-    description: "اشتراك Notion لإدارة المهام والملاحظات وقواعد البيانات والمشاريع. اختر Plus لمدة سنة أو Business Coupon لمدة 3 شهور، والتسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "اشتراك Notion لإدارة المهام والملاحظات وقواعد البيانات والمشاريع. اختر Plus لمدة سنة أو Business لمدة 3 أو 6 شهور، والتسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة تبدأ من يوم التفعيل.",
     packages: [
       { id: "notion_1y", name: "Notion Plus 12M — 231 ج.م", duration: "سنة واحدة", price: 231 },
-      { id: "notion_biz_coupon_3m", name: "Notion Business Coupon — 3 شهور — 68 ج.م", duration: "3 شهور", price: 68 }
+      { id: "notion_biz_coupon_3m", name: "Notion Business — 3 شهور — 132 ج.م", duration: "3 شهور", price: 132 },
+      { id: "notion_biz_6m", name: "Notion Business — 6 شهور — 132 ج.م", duration: "6 شهور", price: 132 }
     ]
   },
   {
@@ -119,9 +121,9 @@ const subscriptionsData = [
     category: "productivity",
     badge: "تعلم لغات 🗣️",
     banner: "images/subs/duolingo_super.webp", bannerAnim: "images/subs/duolingo_super-anim.webp",
-    description: "اشتراك Duolingo Super لمدة 12 شهر: تعلم لغات بدون إعلانات وبقلوب غير محدودة ومراجعة أخطاء. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف، ومش بنستقبل طلبات جديدة على Duolingo Super.",
     packages: [
-      { id: "duolingo_12m", name: "12 شهر — 123 ج.م", duration: "12 شهر", price: 123 }
+      { id: "duolingo_12m", name: "12 شهر — غير متاح حاليًا", duration: "12 شهر", price: 123, oos: true }
     ]
   },
   {
@@ -131,9 +133,9 @@ const subscriptionsData = [
     category: "productivity",
     badge: "لوحة عمل مدى الحياة 📋",
     banner: "images/subs/miro_panel.webp", bannerAnim: "images/subs/miro_panel-anim.webp",
-    description: "لوحة Miro للعمل المرئي والعصف الذهني الجماعي بخطة مدى الحياة حسب شروط الباقة. التسليم بعد تأكيد الدفع.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف، ومش بنستقبل طلبات جديدة على Miro.",
     packages: [
-      { id: "miro_life", name: "Miro Lifetime Panel — 628 ج.م", duration: "مدى الحياة", price: 628 }
+      { id: "miro_life", name: "Miro Lifetime Panel — غير متاح حاليًا", duration: "مدى الحياة", price: 628, oos: true }
     ]
   },
   {
@@ -143,9 +145,9 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حساب موثق ✉️",
     banner: "images/subs/gmail_accounts.webp", bannerAnim: "images/subs/gmail_accounts-anim.webp",
-    description: "حساب Gmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. غيّر كلمة السر وبيانات الاسترداد فور الاستلام عشان الحساب يبقى بتاعك بالكامل.",
+    description: "حساب Gmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. بلد الحساب وعمره بيختلفوا حسب المتوفر وقت الطلب، فاسألنا قبل الشراء لو محتاج بلد معين. غيّر كلمة السر وبيانات الاسترداد فور الاستلام عشان الحساب يبقى بتاعك بالكامل.",
     packages: [
-      { id: "gmail_1acc", name: "Gmails Accounts — 62 ج.م", duration: "حساب دائم", price: 62 }
+      { id: "gmail_1acc", name: "حساب Gmail جاهز — 99 ج.م", duration: "حساب دائم", price: 99 }
     ]
   },
   {
@@ -155,7 +157,7 @@ const subscriptionsData = [
     category: "productivity",
     badge: "تفعيل فوري 📭",
     banner: "images/subs/outlook_accounts.webp", bannerAnim: "images/subs/outlook_accounts-anim.webp",
-    description: "حساب Outlook / Hotmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. غيّر كلمة السر وبيانات الاسترداد فور الاستلام.",
+    description: "حساب Outlook / Hotmail جاهز للاستخدام المباشر، يُسلَّم ببيانات الدخول بعد تأكيد الدفع. بلد الحساب وعمره بيختلفوا حسب المتوفر وقت الطلب. غيّر كلمة السر وبيانات الاسترداد فور الاستلام.",
     packages: [
       { id: "outlook_1acc", name: "Emails Outlook/hotmail — 6 ج.م", duration: "حساب دائم", price: 6 }
     ]
@@ -264,7 +266,7 @@ const subscriptionsData = [
     banner: "images/subs/express_vpn.webp", bannerAnim: "images/subs/express_vpn-anim.webp",
     description: "اشتراك ExpressVPN لمدة شهر واحد: تصفح آمن ومشفر وخوادم في دول كتير حول العالم. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
     packages: [
-      { id: "express_1m", name: "ExpressVPN 1M — 100 ج.م", duration: "شهر واحد", price: 100 }
+      { id: "express_1m", name: "شهر واحد — 165 ج.م", duration: "شهر واحد", price: 165 }
     ]
   },
   {
@@ -274,11 +276,119 @@ const subscriptionsData = [
     category: "productivity",
     badge: "حماية وVPN 🔒",
     banner: "images/subs/nordvpn.webp", bannerAnim: "images/subs/nordvpn-anim.webp",
-    description: "اشتراك NordVPN لمدة 3 أشهر بكود تفعيل أو باقة Basic: تصفح آمن ومشفر وحماية على شبكات الواي فاي العامة. التسليم بعد تأكيد الدفع.",
+    description: "غير متاح حاليًا — المخزون خلص للأسف. للتوضيح: باقة الكوبون كانت كود تفعيل بتفعّله على حسابك، وباقة Basic كانت اشتراك بخطة Basic الأساسية لمدة 3 أشهر.",
     packages: [
-      { id: "nordvpn_coupon_3m", name: "NordVPN Coupon — 3 شهور — 289 ج.م", duration: "3 شهور (Coupon)", price: 289 },
-      { id: "nordvpn_basic_3m", name: "NordVPN Basic — 3 شهور — 289 ج.م", duration: "3 شهور (Basic)", price: 289 }
+      { id: "nordvpn_coupon_3m", name: "NordVPN Coupon — 3 شهور — غير متاح حاليًا", duration: "3 شهور (Coupon)", price: 289, oos: true },
+      { id: "nordvpn_basic_3m", name: "NordVPN Basic — 3 شهور — غير متاح حاليًا", duration: "3 شهور (Basic)", price: 289, oos: true }
     ]
+  },
+  {
+    id: "udemy_personal", name: "Udemy Personal", provider: "Udemy الرسمي", category: "productivity", badge: "كورسات عالمية 🎓",
+    banner: "images/subs/udemy_personal.svg", bannerAnim: "images/subs/udemy_personal-anim.svg",
+    description: "اشتراك Udemy Personal لمدة شهر واحد: مكتبة كورسات ضخمة في البرمجة والتسويق والتصميم وغيرها حسب خطة Personal. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة شهر واحد تبدأ من يوم التفعيل.",
+    packages: [ { id: "udemy_1m", name: "شهر واحد — 116 ج.م", duration: "شهر واحد", price: 116 } ]
+  },
+  {
+    id: "edx_premium", name: "edX Premium", provider: "edX الرسمي", category: "productivity", badge: "تعلم جامعي 📚",
+    banner: "images/subs/edx_premium.svg", bannerAnim: "images/subs/edx_premium-anim.svg",
+    description: "اشتراك edX Premium لمدة 12 شهر: كورسات من جامعات عالمية مع مزايا الخطة المدفوعة حسب المتاح على المنصة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة 12 شهر تبدأ من يوم التفعيل.",
+    packages: [ { id: "edx_12m", name: "12 شهر — 132 ج.م", duration: "12 شهر", price: 132 } ]
+  },
+  {
+    id: "scribd_premium", name: "Scribd Premium", provider: "Scribd الرسمي", category: "productivity", badge: "كتب ومستندات 📖",
+    banner: "images/subs/scribd_premium.svg", bannerAnim: "images/subs/scribd_premium-anim.svg",
+    description: "اشتراك Scribd Premium لمدة شهر واحد: قراءة كتب وكتب صوتية ومستندات بدون حدود الخطة المجانية حسب المحتوى المتاح. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة شهر واحد تبدأ من يوم التفعيل.",
+    packages: [ { id: "scribd_1m", name: "شهر واحد — 124 ج.م", duration: "شهر واحد", price: 124 } ]
+  },
+  {
+    id: "grammarly_pro", name: "Grammarly AI Pro", provider: "Grammarly الرسمي", category: "productivity", badge: "كتابة احترافية ✍️",
+    banner: "images/subs/grammarly_pro.svg", bannerAnim: "images/subs/grammarly_pro-anim.svg",
+    description: "اشتراك Grammarly AI Pro لمدة شهر واحد: تصحيح قواعد وإملاء واقتراحات أسلوب وذكاء اصطناعي للكتابة بالإنجليزية. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة شهر واحد تبدأ من يوم التفعيل.",
+    packages: [ { id: "grammarly_1m", name: "شهر واحد — 165 ج.م", duration: "شهر واحد", price: 165 } ]
+  },
+  {
+    id: "windows_pro_key", name: "Windows 10/11 Pro", provider: "Microsoft الرسمي", category: "productivity", badge: "مفتاح تفعيل 🪟",
+    banner: "images/subs/windows_pro_key.svg", bannerAnim: "images/subs/windows_pro_key-anim.svg",
+    description: "مفتاح تفعيل Windows 10/11 Pro لجهاز واحد: تفعيل نسخة Pro بكل مزاياها. التسليم مفتاح التفعيل بعد تأكيد الدفع، وتفعّله بنفسك من إعدادات الويندوز.",
+    packages: [ { id: "windows_pro_1key", name: "مفتاح تفعيل Pro — 164 ج.م", duration: "مفتاح تفعيل", price: 164 } ]
+  },
+  {
+    id: "surfshark_vpn", name: "Surfshark VPN", provider: "Surfshark الرسمي", category: "productivity", badge: "حماية وVPN 🦈",
+    banner: "images/subs/surfshark_vpn.svg", bannerAnim: "images/subs/surfshark_vpn-anim.svg",
+    description: "اشتراك Surfshark VPN لمدة شهرين: تصفح آمن ومشفر وخوادم في دول كتير. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة شهرين تبدأ من يوم التفعيل.",
+    packages: [ { id: "surfshark_2m", name: "شهرين — 111 ج.م", duration: "شهرين", price: 111 } ]
+  },
+  {
+    id: "picsart_pro", name: "Picsart Pro", provider: "Picsart الرسمي", category: "design", badge: "تعديل صور 🎨",
+    banner: "images/subs/picsart_pro.svg", bannerAnim: "images/subs/picsart_pro-anim.svg",
+    description: "اشتراك Picsart Pro لمدة 6 أشهر: أدوات تعديل صور وفيديو وقوالب وعناصر مدفوعة وذكاء اصطناعي. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة 6 أشهر تبدأ من يوم التفعيل.",
+    packages: [ { id: "picsart_6m", name: "6 أشهر — 351 ج.م", duration: "6 أشهر", price: 351 } ]
+  },
+  {
+    id: "jetbrains_edu", name: "JetBrains Edu", provider: "JetBrains الرسمي", category: "productivity", badge: "أدوات مطورين 💻",
+    banner: "images/subs/jetbrains_edu.svg", bannerAnim: "images/subs/jetbrains_edu-anim.svg",
+    description: "اشتراك JetBrains التعليمي لمدة 12 شهر: بيئات تطوير احترافية زي IntelliJ وPyCharm وWebStorm حسب الخطة التعليمية، ودي خطة طلاب بتحتاج أهلية تعليمية عند التفعيل. التسليم تفعيل على حسابك بعد تأكيد الدفع.",
+    packages: [ { id: "jetbrains_12m", name: "12 شهر (تعليمي) — 247 ج.م", duration: "12 شهر", price: 247 } ]
+  },
+  {
+    id: "autodesk_apps", name: "Autodesk All Apps", provider: "Autodesk الرسمي", category: "design", badge: "هندسة وتصميم 🏗️",
+    banner: "images/subs/autodesk_apps.svg", bannerAnim: "images/subs/autodesk_apps-anim.svg",
+    description: "اشتراك Autodesk لكل التطبيقات لمدة سنة واحدة: AutoCAD وRevit وMaya وغيرها حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة سنة تبدأ من يوم التفعيل.",
+    packages: [ { id: "autodesk_1y", name: "سنة واحدة — 124 ج.م", duration: "سنة واحدة", price: 124 } ]
+  },
+  {
+    id: "proton_vpn", name: "Proton VPN Unlimited", provider: "Proton الرسمي", category: "productivity", badge: "خصوصية سويسرية 🔒",
+    banner: "images/subs/proton_vpn.svg", bannerAnim: "images/subs/proton_vpn-anim.svg",
+    description: "اشتراك Proton VPN Unlimited لمدة شهر واحد: تصفح آمن ومشفر وخوادم سريعة حول العالم. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة شهر واحد تبدأ من يوم التفعيل.",
+    packages: [ { id: "proton_1m", name: "شهر واحد — 206 ج.م", duration: "شهر واحد", price: 206 } ]
+  },
+  {
+    id: "zoom_pro", name: "Zoom Pro", provider: "Zoom الرسمي", category: "productivity", badge: "اجتماعات أونلاين 🎥",
+    banner: "images/subs/zoom_pro.svg", bannerAnim: "images/subs/zoom_pro-anim.svg",
+    description: "اشتراك Zoom Pro لمدة 28 يوم: اجتماعات أطول من الخطة المجانية ومزايا المضيف المدفوعة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة 28 يوم تبدأ من يوم التفعيل.",
+    packages: [ { id: "zoom_28d", name: "28 يوم — 237 ج.م", duration: "28 يوم", price: 237 } ]
+  },
+  {
+    id: "alight_motion", name: "Alight Motion Premium", provider: "Alight Motion الرسمي", category: "design", badge: "مونتاج موبايل 🎞️",
+    banner: "images/subs/alight_motion.svg", bannerAnim: "images/subs/alight_motion-anim.svg",
+    description: "اشتراك Alight Motion Premium لمدة سنة واحدة: مونتاج وموشن جرافيك على الموبايل بدون علامة مائية وبكل الأدوات المدفوعة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة سنة تبدأ من يوم التفعيل.",
+    packages: [ { id: "alight_1y", name: "سنة واحدة — 79 ج.م", duration: "سنة واحدة", price: 79 } ]
+  },
+  {
+    id: "eleven_reader", name: "Eleven Reader Ultra", provider: "ElevenLabs الرسمي", category: "productivity", badge: "قراءة صوتية 🔊",
+    banner: "images/subs/eleven_reader.svg", bannerAnim: "images/subs/eleven_reader-anim.svg",
+    description: "اشتراك Eleven Reader Ultra لمدة 12 شهر: تحويل المقالات والملفات لصوت طبيعي بأصوات ذكاء اصطناعي. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة 12 شهر تبدأ من يوم التفعيل.",
+    packages: [ { id: "eleven_reader_12m", name: "12 شهر — 103 ج.م", duration: "12 شهر", price: 103 } ]
+  },
+  {
+    id: "coreldraw_2026", name: "CorelDRAW 2026", provider: "Corel الرسمي", category: "design", badge: "تصميم جرافيك 🖌️",
+    banner: "images/subs/coreldraw_2026.svg", bannerAnim: "images/subs/coreldraw_2026-anim.svg",
+    description: "مفتاح تفعيل CorelDRAW 2026: تصميم شعارات ومطبوعات ورسومات فيكتور بأدوات احترافية. التسليم مفتاح التفعيل بعد تأكيد الدفع، وتفعّله بنفسك داخل البرنامج.",
+    packages: [ { id: "coreldraw_key", name: "مفتاح تفعيل 2026 — 157 ج.م", duration: "مفتاح تفعيل", price: 157 } ]
+  },
+  {
+    id: "camtasia_lifetime", name: "Camtasia Lifetime", provider: "TechSmith الرسمي", category: "design", badge: "تسجيل شاشة 🎥",
+    banner: "images/subs/camtasia_lifetime.svg", bannerAnim: "images/subs/camtasia_lifetime-anim.svg",
+    description: "ترخيص Camtasia مدى الحياة: تسجيل شاشة ومونتاج فيديوهات شرح ودروس بأدوات احترافية. التسليم مفتاح التفعيل بعد تأكيد الدفع، وتفعّله بنفسك داخل البرنامج.",
+    packages: [ { id: "camtasia_life", name: "ترخيص مدى الحياة — 157 ج.م", duration: "مدى الحياة", price: 157 } ]
+  },
+  {
+    id: "pdf2go_premium", name: "PDF2Go Premium", provider: "PDF2Go الرسمي", category: "productivity", badge: "أدوات PDF 📄",
+    banner: "images/subs/pdf2go_premium.svg", bannerAnim: "images/subs/pdf2go_premium-anim.svg",
+    description: "اشتراك PDF2Go Premium لمدة سنة واحدة: تحويل وتعديل ودمج وضغط ملفات PDF أونلاين بحدود الخطة المدفوعة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة سنة تبدأ من يوم التفعيل.",
+    packages: [ { id: "pdf2go_1y", name: "سنة واحدة — 124 ج.م", duration: "سنة واحدة", price: 124 } ]
+  },
+  {
+    id: "avira_prime", name: "Avira Prime", provider: "Avira الرسمي", category: "productivity", badge: "حماية شاملة 🛡️",
+    banner: "images/subs/avira_prime.svg", bannerAnim: "images/subs/avira_prime-anim.svg",
+    description: "اشتراك Avira Prime لمدة 3 أشهر: حماية من الفيروسات وVPN وأدوات خصوصية حسب الخطة. التسليم تفعيل على حسابك بعد تأكيد الدفع، والمدة 3 أشهر تبدأ من يوم التفعيل.",
+    packages: [ { id: "avira_3m", name: "3 أشهر — 124 ج.م", duration: "3 أشهر", price: 124 } ]
+  },
+  {
+    id: "v2ray_150gb", name: "V2Ray 150GB", provider: "خدمة V2Ray", category: "productivity", badge: "اتصال سريع 🌐",
+    banner: "images/subs/v2ray_150gb.svg", bannerAnim: "images/subs/v2ray_150gb-anim.svg",
+    description: "اشتراك V2Ray بباقة 150 جيجا لمدة شهر واحد: اتصال مشفر وسريع للتصفح والتطبيقات. التسليم بيانات الاشتراك بعد تأكيد الدفع، والمدة شهر واحد أو لحد استهلاك الباقة أيهما أول.",
+    packages: [ { id: "v2ray_1m", name: "شهر واحد 150 جيجا — 157 ج.م", duration: "شهر واحد", price: 157 } ]
   },
   {
     id: "coursera_premium",
