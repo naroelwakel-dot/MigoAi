@@ -105,6 +105,12 @@ User-agent: MistralAI-Training
 Allow: /
 User-agent: Google-Agent
 Allow: /
+User-agent: KimiBot
+Allow: /
+User-agent: Kimi-SearchBot
+Allow: /
+User-agent: Kimi-User
+Allow: /
 
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
