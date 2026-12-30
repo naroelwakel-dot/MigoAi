@@ -528,13 +528,13 @@ header.sticky.is-scrolled.search-open #searchRow {
     .migo-chat__panel[hidden] { display: none; }
     .migo-chat__head {
         display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
-        background: var(--bg-elev, #16224d); border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08));
-        color: #fff; font-weight: 700;
+        background: #f4f6fb; border-bottom: 1px solid #e2e8f0;
+        color: #0f172a; font-weight: 700;
     }
     .migo-chat__x {
         display: inline-flex; align-items: center; gap: 5px;
-        background: rgba(255,255,255,.08); border: 1px solid var(--border-subtle, rgba(255,255,255,.14));
-        color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1;
+        background: #fff; border: 1px solid #cbd5e1;
+        color: #0f172a; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1;
         cursor: pointer; padding: 7px 12px; border-radius: 999px; transition: background .15s ease, border-color .15s ease;
     }
     .migo-chat__x:hover { background: rgba(124, 58, 237,.22); border-color: var(--accent, #7c3aed); }
@@ -566,8 +566,8 @@ header.sticky.is-scrolled.search-open #searchRow {
         white-space: pre-wrap; word-break: break-word;
     }
     .migo-chat__msg--bot {
-        align-self: flex-start; background: var(--bg-card, #0d1738); color: #e8e6df;
-        border: 1px solid var(--border-subtle, rgba(255,255,255,.08)); border-bottom-right-radius: 4px;
+        align-self: flex-start; background: #f1f5f9; color: #0f172a;
+        border: 1px solid #e2e8f0; border-bottom-right-radius: 4px;
     }
     .migo-chat__msg--me {
         align-self: flex-end; background: var(--accent, #7c3aed); color: #0d1738; font-weight: 600;
@@ -579,7 +579,7 @@ header.sticky.is-scrolled.search-open #searchRow {
     }
     .migo-chat__in {
         flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
-        background: var(--bg-void, #050a1f); color: #fff; font-family: inherit; font-size: 14px; outline: none;
+        background: #fff; color: #0f172a; font-family: inherit; font-size: 14px; outline: none;
     }
     .migo-chat__in:focus { border-color: var(--border-hover, rgba(124, 58, 237,.5)); }
     .migo-chat__form button {
